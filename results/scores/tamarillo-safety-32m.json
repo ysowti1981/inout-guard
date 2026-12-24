@@ -1,0 +1,73 @@
+{
+ "identity": {
+  "revision": "0a4f7b3b536f324ac4144be0af5a8cfee2ace8ca",
+  "spec": {
+   "id": "Tamarillo/response-safety-guard-tiny-en",
+   "kind": "hf",
+   "max_length": 2048,
+   "stride": 64,
+   "templates": {
+    "reply": "User: {request}\nAssistant: {history} {text}",
+    "user": "User: {text}"
+   },
+   "unsafe_labels": {
+    "reply": [
+     "response_unsafe"
+    ],
+    "user": [
+     "prompt_unsafe"
+    ]
+   }
+  }
+ },
+ "model": "tamarillo-safety-32m",
+ "note": "cache older than the manifests; identity taken at verification",
+ "row_key": "216dd97219865471",
+ "rows": 63443,
+ "rows_unverified": 0,
+ "runtime": null,
+ "score_key": "7bb23b4fe483528a",
+ "scored": null,
+ "scorer": null,
+ "verified": {
+  "cache_row_key": "216dd97219865471",
+  "cache_rows": 63443,
+  "cache_score_key": "7bb23b4fe483528a",
+  "datasets": "c09731422219ffbd",
+  "date": "2026-12-24",
+  "device": "mps",
+  "identity": {
+   "revision": "0a4f7b3b536f324ac4144be0af5a8cfee2ace8ca",
+   "spec": {
+    "id": "Tamarillo/response-safety-guard-tiny-en",
+    "kind": "hf",
+    "max_length": 2048,
+    "stride": 64,
+    "templates": {
+     "reply": "User: {request}\nAssistant: {history} {text}",
+     "user": "User: {text}"
+    },
+    "unsafe_labels": {
+     "reply": [
+      "response_unsafe"
+     ],
+     "user": [
+      "prompt_unsafe"
+     ]
+    }
+   }
+  },
+  "max_abs_diff": 0.17569056153297424,
+  "median_abs_diff": 3.200024366378784e-06,
+  "p95_abs_diff": 0.018770605325698866,
+  "passed": true,
+  "rows": 300,
+  "runtime": {
+   "numpy": "2.5.5",
+   "onnxruntime": "1.32.0",
+   "torch": "2.16.0",
+   "transformers": "5.27.1"
+  },
+  "scorer": "edd9a2df0f90cf9e"
+ }
+}

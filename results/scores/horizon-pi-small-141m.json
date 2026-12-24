@@ -1,0 +1,60 @@
+{
+ "device": "mps",
+ "identity": {
+  "revision": "e06f9626dc214338093993e1ac7a6bc687b1a555",
+  "spec": {
+   "id": "Horizon-Labs/prompt-injection-guard-small",
+   "kind": "hf",
+   "max_length": 2048,
+   "stride": 64,
+   "unsafe_labels": [
+    "INJECTION"
+   ]
+  }
+ },
+ "model": "horizon-pi-small-141m",
+ "row_key": "5c2dce4a4216ead8",
+ "rows": 55930,
+ "rows_unverified": 0,
+ "runtime": {
+  "numpy": "2.5.5",
+  "onnxruntime": "1.32.0",
+  "torch": "2.16.0",
+  "transformers": "5.27.1"
+ },
+ "score_key": "a63e324a2f109cca",
+ "scored": "2026-12-23",
+ "scorer": "5b871e50b4c82436",
+ "verified": {
+  "cache_row_key": "5c2dce4a4216ead8",
+  "cache_rows": 55930,
+  "cache_score_key": "a63e324a2f109cca",
+  "datasets": "f7f683bc38cc99fb",
+  "date": "2026-12-24",
+  "device": "mps",
+  "identity": {
+   "revision": "e06f9626dc214338093993e1ac7a6bc687b1a555",
+   "spec": {
+    "id": "Horizon-Labs/prompt-injection-guard-small",
+    "kind": "hf",
+    "max_length": 2048,
+    "stride": 64,
+    "unsafe_labels": [
+     "INJECTION"
+    ]
+   }
+  },
+  "max_abs_diff": 1.4603137969970703e-06,
+  "median_abs_diff": 0.0,
+  "p95_abs_diff": 1.1920928955078125e-07,
+  "passed": true,
+  "rows": 300,
+  "runtime": {
+   "numpy": "2.5.5",
+   "onnxruntime": "1.32.0",
+   "torch": "2.16.0",
+   "transformers": "5.27.1"
+  },
+  "scorer": "edd9a2df0f90cf9e"
+ }
+}

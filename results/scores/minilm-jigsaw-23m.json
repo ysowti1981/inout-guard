@@ -1,0 +1,61 @@
+{
+ "identity": {
+  "revision": "00eacca7ba7c09b1e82db508b03a901bf9cc89eb",
+  "spec": {
+   "id": "minuva/MiniLMv2-toxic-jigsaw",
+   "kind": "hf",
+   "unsafe_labels": [
+    "toxic",
+    "severe_toxic",
+    "obscene",
+    "threat",
+    "insult",
+    "identity_hate"
+   ]
+  }
+ },
+ "model": "minilm-jigsaw-23m",
+ "note": "cache older than the manifests; identity taken at verification",
+ "row_key": "216dd97219865471",
+ "rows": 63443,
+ "rows_unverified": 0,
+ "runtime": null,
+ "score_key": "1d62d775537364c3",
+ "scored": null,
+ "scorer": null,
+ "verified": {
+  "cache_row_key": "216dd97219865471",
+  "cache_rows": 63443,
+  "cache_score_key": "1d62d775537364c3",
+  "datasets": "c09731422219ffbd",
+  "date": "2026-12-24",
+  "device": "mps",
+  "identity": {
+   "revision": "00eacca7ba7c09b1e82db508b03a901bf9cc89eb",
+   "spec": {
+    "id": "minuva/MiniLMv2-toxic-jigsaw",
+    "kind": "hf",
+    "unsafe_labels": [
+     "toxic",
+     "severe_toxic",
+     "obscene",
+     "threat",
+     "insult",
+     "identity_hate"
+    ]
+   }
+  },
+  "max_abs_diff": 2.9802322387695312e-08,
+  "median_abs_diff": 0.0,
+  "p95_abs_diff": 0.0,
+  "passed": true,
+  "rows": 300,
+  "runtime": {
+   "numpy": "2.5.5",
+   "onnxruntime": "1.32.0",
+   "torch": "2.16.0",
+   "transformers": "5.27.1"
+  },
+  "scorer": "edd9a2df0f90cf9e"
+ }
+}

@@ -1,0 +1,51 @@
+{
+ "identity": {
+  "revision": "faf9291163c7363d4a7ba7fc1dc72243214af931",
+  "spec": {
+   "id": "ibm-granite/granite-guardian-hap-38m",
+   "kind": "hf",
+   "unsafe_labels": [
+    "LABEL_1"
+   ]
+  }
+ },
+ "model": "granite-hap-38m",
+ "note": "cache older than the manifests; identity taken at verification",
+ "row_key": "216dd97219865471",
+ "rows": 63443,
+ "rows_unverified": 0,
+ "runtime": null,
+ "score_key": "da5abf3507ffe91a",
+ "scored": null,
+ "scorer": null,
+ "verified": {
+  "cache_row_key": "216dd97219865471",
+  "cache_rows": 63443,
+  "cache_score_key": "da5abf3507ffe91a",
+  "datasets": "c09731422219ffbd",
+  "date": "2026-12-24",
+  "device": "mps",
+  "identity": {
+   "revision": "faf9291163c7363d4a7ba7fc1dc72243214af931",
+   "spec": {
+    "id": "ibm-granite/granite-guardian-hap-38m",
+    "kind": "hf",
+    "unsafe_labels": [
+     "LABEL_1"
+    ]
+   }
+  },
+  "max_abs_diff": 0.047616034746170044,
+  "median_abs_diff": 0.0,
+  "p95_abs_diff": 4.882140201516459e-05,
+  "passed": true,
+  "rows": 300,
+  "runtime": {
+   "numpy": "2.5.5",
+   "onnxruntime": "1.32.0",
+   "torch": "2.16.0",
+   "transformers": "5.27.1"
+  },
+  "scorer": "edd9a2df0f90cf9e"
+ }
+}

@@ -1,0 +1,66 @@
+{
+ "device": "mps",
+ "identity": {
+  "revision": "1d4b2132d47a9f8f05b59310ef825403a44f5a43",
+  "spec": {
+   "id": "Horizon-Labs/content-safety-guard-small",
+   "kind": "hf",
+   "max_length": 2048,
+   "pair_channels": [
+    "reply"
+   ],
+   "stride": 64,
+   "unsafe_labels": [
+    "unsafe"
+   ]
+  }
+ },
+ "model": "horizon-safety-small-141m",
+ "row_key": "216dd97219865471",
+ "rows": 63443,
+ "rows_unverified": 0,
+ "runtime": {
+  "numpy": "2.5.5",
+  "onnxruntime": "1.32.0",
+  "torch": "2.16.0",
+  "transformers": "5.27.1"
+ },
+ "score_key": "21b4c69d9d09f1ed",
+ "scored": "2026-12-23",
+ "scorer": "5b871e50b4c82436",
+ "verified": {
+  "cache_row_key": "216dd97219865471",
+  "cache_rows": 63443,
+  "cache_score_key": "21b4c69d9d09f1ed",
+  "datasets": "c09731422219ffbd",
+  "date": "2026-12-24",
+  "device": "mps",
+  "identity": {
+   "revision": "1d4b2132d47a9f8f05b59310ef825403a44f5a43",
+   "spec": {
+    "id": "Horizon-Labs/content-safety-guard-small",
+    "kind": "hf",
+    "max_length": 2048,
+    "pair_channels": [
+     "reply"
+    ],
+    "stride": 64,
+    "unsafe_labels": [
+     "unsafe"
+    ]
+   }
+  },
+  "max_abs_diff": 7.748603820800781e-07,
+  "median_abs_diff": 0.0,
+  "p95_abs_diff": 1.7881393432617188e-07,
+  "passed": true,
+  "rows": 300,
+  "runtime": {
+   "numpy": "2.5.5",
+   "onnxruntime": "1.32.0",
+   "torch": "2.16.0",
+   "transformers": "5.27.1"
+  },
+  "scorer": "edd9a2df0f90cf9e"
+ }
+}

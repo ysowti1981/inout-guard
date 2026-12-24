@@ -1,0 +1,43 @@
+{
+ "identity": {
+  "files": "3caa380802466e84",
+  "spec": {
+   "kind": "trained"
+  }
+ },
+ "model": "mh-granite97",
+ "note": "cache older than the manifests; identity taken at verification",
+ "row_key": "44f6ee47b7974229",
+ "rows": 77966,
+ "rows_unverified": 0,
+ "runtime": null,
+ "score_key": "8d39bd3508cb257b",
+ "scored": null,
+ "scorer": null,
+ "verified": {
+  "cache_row_key": "44f6ee47b7974229",
+  "cache_rows": 77966,
+  "cache_score_key": "8d39bd3508cb257b",
+  "datasets": "af386a79bee6a099",
+  "date": "2026-12-24",
+  "device": "mps",
+  "identity": {
+   "files": "3caa380802466e84",
+   "spec": {
+    "kind": "trained"
+   }
+  },
+  "max_abs_diff": 4.6566128730773926e-09,
+  "median_abs_diff": 0.0,
+  "p95_abs_diff": 0.0,
+  "passed": true,
+  "rows": 300,
+  "runtime": {
+   "numpy": "2.5.5",
+   "onnxruntime": "1.32.0",
+   "torch": "2.16.0",
+   "transformers": "5.27.1"
+  },
+  "scorer": "edd9a2df0f90cf9e"
+ }
+}

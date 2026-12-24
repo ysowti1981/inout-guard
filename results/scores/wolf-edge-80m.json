@@ -1,0 +1,55 @@
+{
+ "identity": {
+  "revision": "5ad6f87229f61dc293d0c7dee2e8ce09396adf81",
+  "spec": {
+   "id": "patronus-studio/wolf-defender-prompt-injection-edge",
+   "kind": "hf",
+   "max_length": 2048,
+   "stride": 64,
+   "unsafe_labels": [
+    "INJECTION"
+   ]
+  }
+ },
+ "model": "wolf-edge-80m",
+ "note": "cache older than the manifests; identity taken at verification",
+ "row_key": "5c2dce4a4216ead8",
+ "rows": 55930,
+ "rows_unverified": 0,
+ "runtime": null,
+ "score_key": "e897934af73803f7",
+ "scored": null,
+ "scorer": null,
+ "verified": {
+  "cache_row_key": "5c2dce4a4216ead8",
+  "cache_rows": 55930,
+  "cache_score_key": "e897934af73803f7",
+  "datasets": "f7f683bc38cc99fb",
+  "date": "2026-12-24",
+  "device": "mps",
+  "identity": {
+   "revision": "5ad6f87229f61dc293d0c7dee2e8ce09396adf81",
+   "spec": {
+    "id": "patronus-studio/wolf-defender-prompt-injection-edge",
+    "kind": "hf",
+    "max_length": 2048,
+    "stride": 64,
+    "unsafe_labels": [
+     "INJECTION"
+    ]
+   }
+  },
+  "max_abs_diff": 0.021241615526378155,
+  "median_abs_diff": 0.0,
+  "p95_abs_diff": 1.9372237147763392e-10,
+  "passed": true,
+  "rows": 300,
+  "runtime": {
+   "numpy": "2.5.5",
+   "onnxruntime": "1.32.0",
+   "torch": "2.16.0",
+   "transformers": "5.27.1"
+  },
+  "scorer": "edd9a2df0f90cf9e"
+ }
+}

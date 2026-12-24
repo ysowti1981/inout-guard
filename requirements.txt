@@ -1,0 +1,28 @@
+# The environment of the benchmark.
+# Create with:  python -m venv .venv && .venv/bin/pip install -r requirements.txt
+#
+# These are the versions every reported number was produced with (2026-12-23). They are pinned
+# because scores depend on them: transformers 4.x cannot import DeBERTa under this torch and cannot
+# load tokenizers saved by 5.x, and a tokenizer or runtime update can move a score across a threshold.
+# Change a pin on purpose, then run `guardbench.run --verify` to see whether the cached scores still hold.
+torch==2.16.0
+transformers==5.27.1
+tokenizers==0.23.3
+sentencepiece==0.2.3
+protobuf==7.37.1
+tiktoken==0.14.0
+datasets==5.0.1
+huggingface_hub==2.8.0
+scikit-learn==1.10.0
+numpy==2.5.5
+pandas==3.1.2
+pyarrow==27.0.0
+onnx==1.24.0
+onnxruntime==1.32.0
+onnxscript==0.7.2
+sentence-transformers==5.7.0
+model2vec==0.9.0
+pyyaml==6.0.5
+tqdm==4.70.2
+pytest==9.2.0
+flake8==7.5.0

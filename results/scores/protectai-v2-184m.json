@@ -1,0 +1,51 @@
+{
+ "identity": {
+  "revision": "90c9989b1a342275dd0d1a95aad283c04e075671",
+  "spec": {
+   "id": "protectai/deberta-v3-base-prompt-injection-v2",
+   "kind": "hf",
+   "unsafe_labels": [
+    "INJECTION"
+   ]
+  }
+ },
+ "model": "protectai-v2-184m",
+ "note": "cache older than the manifests; identity taken at verification",
+ "row_key": "5c2dce4a4216ead8",
+ "rows": 55930,
+ "rows_unverified": 0,
+ "runtime": null,
+ "score_key": "eb1a69e8f5a4cd43",
+ "scored": null,
+ "scorer": null,
+ "verified": {
+  "cache_row_key": "5c2dce4a4216ead8",
+  "cache_rows": 55930,
+  "cache_score_key": "eb1a69e8f5a4cd43",
+  "datasets": "f7f683bc38cc99fb",
+  "date": "2026-12-24",
+  "device": "mps",
+  "identity": {
+   "revision": "90c9989b1a342275dd0d1a95aad283c04e075671",
+   "spec": {
+    "id": "protectai/deberta-v3-base-prompt-injection-v2",
+    "kind": "hf",
+    "unsafe_labels": [
+     "INJECTION"
+    ]
+   }
+  },
+  "max_abs_diff": 9.760260581970215e-07,
+  "median_abs_diff": 0.0,
+  "p95_abs_diff": 6.457412382587811e-12,
+  "passed": true,
+  "rows": 300,
+  "runtime": {
+   "numpy": "2.5.5",
+   "onnxruntime": "1.32.0",
+   "torch": "2.16.0",
+   "transformers": "5.27.1"
+  },
+  "scorer": "edd9a2df0f90cf9e"
+ }
+}

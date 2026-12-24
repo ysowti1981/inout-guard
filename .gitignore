@@ -1,0 +1,12 @@
+.DS_Store
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# downloaded datasets and model files: rebuilt by guardbench.datasets, guardbench.train, guardbench.export
+data
+models
+
+# per-row scores stay local; the manifests of what produced them and the metrics are kept
+results/scores/*.parquet

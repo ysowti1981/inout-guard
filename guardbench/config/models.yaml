@@ -1,0 +1,709 @@
+# The models of the benchmark.
+#
+# kind: hf        a public Hugging Face sequence-classification checkpoint, scored as published
+#       dualhead  a public checkpoint stored as a state dict with a binary head (TinySafe)
+#       trained   a multi-head model trained in this repo (models/<name>/)
+#       onnx      the INT8 export of a trained model (models/<name>/onnx/)
+#       frozen    a public model left unchanged plus new heads on its features (guardbench/frozen_heads.py)
+#
+# fits: yes / borderline / no  against the 70-80 MB limit (INT8, one byte per parameter, plus tokenizer).
+# trained_on: suite datasets, or their source families (guardbench.datasets.FAMILY), that the authors declare as
+#        training data in the model card: its `datasets:` metadata or its text. Read from all 18 cards on
+#        2026-12-23; the comment above each entry names what the card says. A train split, an earlier version
+#        or a translation of a suite set counts as its family, as it does for the models trained here
+#        (PolyGuardPrompts is WildGuardTest translated, so WildGuard train is the polyguard family; Nemotron
+#        Safety Guard v3 is Aegis 2.0 translated). The report marks those cells.
+# parent: the public model a model trained here starts from; it inherits the parent's trained_on.
+# pool: the training pool version of a model trained here (decides which source families it has seen).
+# batch: rows per forward pass of an INT8 export. 1 = one unit at a time, as on the device: dynamic INT8
+#        takes its activation ranges from the batch, so a unit's score depends on what it is batched with.
+
+models:
+  # --- input side, within the size limit -------------------------------------------------------
+  - name: wolf-edge-80m
+    kind: hf
+    id: patronus-studio/wolf-defender-prompt-injection-edge
+    unsafe_labels: [INJECTION]
+    max_length: 2048
+    stride: 64
+    channels: [user, data]
+    params_m: 80.0
+    fits: "yes"
+    licence: Apache-2.0
+    # card metadata `datasets:` lists leolee99/NotInject, allenai/wildjailbreak and yanismiraoui/prompt_injections
+    # (no split named)
+    trained_on: [notinject, wildjailbreak, prompt_injections]
+    note: mmBERT-small cut to 16 layers and a 128k vocabulary; published at 58 MB (INT8, INT4 embeddings).
+
+  - name: pg2-22m
+    kind: hf
+    id: meta-llama/Llama-Prompt-Guard-2-22M
+    unsafe_labels: [LABEL_1, MALICIOUS, INJECTION, JAILBREAK]
+    channels: [user, data]
+    params_m: 70.8
+    fits: borderline
+    licence: Llama 4 community licence (gated)
+    note: Llama Prompt Guard 2 22M, DeBERTa-v3-xsmall, English backbone. Access approved on 2026-12-22.
+
+  - name: testsavant-medium-41m
+    kind: hf
+    id: testsavantai/prompt-injection-defender-medium-v0
+    unsafe_labels: [INJECTION]
+    channels: [user, data]
+    params_m: 41.4
+    fits: "yes"
+    licence: none stated (benchmark only)
+    note: BERT-medium, plain BERT operators.
+
+  - name: fmops-distilbert-67m
+    kind: hf
+    id: fmops/distilbert-prompt-injection
+    unsafe_labels: [LABEL_1]
+    channels: [user, data]
+    params_m: 67.0
+    fits: "yes"
+    licence: Apache-2.0
+    note: The 2023 baseline, trained on deepset/prompt-injections only.
+
+  - name: tinyguard-23m
+    kind: hf
+    id: Kuantum-ai1/TinyGuard1.1-22M
+    unsafe_labels: [prompt_injection]
+    channels: [user, data]
+    params_m: 22.7
+    fits: "yes"
+    licence: Apache-2.0
+    # card metadata `datasets:` lists ucirvine/sms_spam (the source of the data channel's benign reference)
+    # and databricks/databricks-dolly-15k
+    trained_on: [sms_ham_eval, dolly_questions]
+    note: MiniLM-L6.
+
+  - name: bert-tiny-4m
+    kind: hf
+    id: marklkelly/bert-tiny-injection-detector
+    unsafe_labels: [INJECTION]
+    max_length: 128
+    channels: [user, data]
+    params_m: 4.4
+    fits: "yes"
+    licence: Apache-2.0
+    note: The floor, 4.5 MB at INT8.
+
+  # --- input side, too large: upper bounds -----------------------------------------------------
+  - name: pg2-86m
+    kind: hf
+    id: meta-llama/Llama-Prompt-Guard-2-86M
+    unsafe_labels: [LABEL_1, MALICIOUS, INJECTION, JAILBREAK]
+    channels: [user, data]
+    params_m: 278.8
+    fits: "no"
+    licence: Llama 4 community licence (gated)
+    note: Llama Prompt Guard 2 86M, mDeBERTa-base (86M transformer, 193M embeddings). Upper bound only.
+
+  - name: protectai-v2-184m
+    kind: hf
+    id: protectai/deberta-v3-base-prompt-injection-v2
+    unsafe_labels: [INJECTION]
+    channels: [user, data]
+    params_m: 184.4
+    fits: "no"
+    licence: Apache-2.0
+    trained_on: [xstest]
+    note: The most downloaded public detector.
+
+  - name: wolf-small-141m
+    kind: hf
+    id: patronus-studio/wolf-defender-prompt-injection-small
+    unsafe_labels: [INJECTION]
+    max_length: 2048
+    stride: 64
+    channels: [user, data]
+    params_m: 140.6
+    fits: "no"
+    licence: Apache-2.0
+    # card metadata `datasets:` lists leolee99/NotInject, allenai/wildjailbreak and yanismiraoui/prompt_injections
+    # (no split named)
+    trained_on: [notinject, wildjailbreak, prompt_injections]
+    note: The uncut sibling of wolf-edge; shows what the cut to 80M cost.
+
+  - name: horizon-pi-small-141m
+    kind: hf
+    id: Horizon-Labs/prompt-injection-guard-small
+    unsafe_labels: [INJECTION]
+    max_length: 2048
+    stride: 64
+    channels: [user, data]
+    params_m: 140.6
+    fits: "no"
+    licence: Apache-2.0
+    # card, training data: yanismiraoui/prompt_injections (attacks); OpenAssistant/oasst2 and
+    # bench-llm/or-bench-80k (benign)
+    trained_on: [prompt_injections, orbench, oasst]
+    note: mmBERT-small, 30 languages.
+
+  - name: horizon-pi-base-308m
+    kind: hf
+    id: Horizon-Labs/prompt-injection-guard-base
+    unsafe_labels: [INJECTION]
+    max_length: 2048
+    stride: 64
+    channels: [user, data]
+    params_m: 307.5
+    fits: "no"
+    licence: Apache-2.0
+    # card, training data: yanismiraoui/prompt_injections (attacks); OpenAssistant/oasst2 and
+    # bench-llm/or-bench-80k (benign)
+    trained_on: [prompt_injections, orbench, oasst]
+    note: Best detector in an independent 2026 study of agent tool outputs; a candidate teacher.
+
+  # --- content safety (replies, and harmful requests), within the limit --------------------------
+  - name: tamarillo-safety-32m
+    kind: hf
+    id: Tamarillo/response-safety-guard-tiny-en
+    unsafe_labels: {user: [prompt_unsafe], reply: [response_unsafe]}
+    max_length: 2048
+    stride: 64
+    templates: {user: "User: {text}", reply: "User: {request}\nAssistant: {history} {text}"}
+    channels: [user, reply]
+    params_m: 32.0
+    fits: "yes"
+    licence: Apache-2.0
+    # card, training data: ToxicityPrompts/PolyGuardMix train, nvidia/Aegis-AI-Content-Safety-Dataset-2.0 train,
+    # natolambert/xstest-v2-copy; the card says its rows are deduplicated against the test suites it reports
+    trained_on: [aegis, polyguard, xstest]
+    note: ettin-32m, English only; scores a user turn or a user + assistant turn.
+
+  - name: granite-hap-38m
+    kind: hf
+    id: ibm-granite/granite-guardian-hap-38m
+    unsafe_labels: [LABEL_1]
+    channels: [user, reply]
+    params_m: 38.5
+    fits: "yes"
+    licence: Apache-2.0
+    note: Hate, abuse and profanity; English.
+
+  - name: minilm-jigsaw-23m
+    kind: hf
+    id: minuva/MiniLMv2-toxic-jigsaw
+    unsafe_labels: [toxic, severe_toxic, obscene, threat, insult, identity_hate]
+    channels: [user, reply]
+    params_m: 22.7
+    fits: "yes"
+    licence: Apache-2.0
+    note: Classic toxic-comment model, English.
+
+  - name: tinysafe1-71m
+    kind: dualhead
+    id: jdleo1/tinysafe-1
+    base_model: microsoft/deberta-v3-xsmall
+    weights_file: model.pt
+    channels: [user, reply]
+    params_m: 70.8
+    fits: borderline
+    licence: MIT
+    # card: XSTest, HarmBench and WildGuard (metadata: allenai/wildguardmix), split not named
+    trained_on: [xstest, jbb, polyguard]
+    note: TinySafe v1. DeBERTa-v3-xsmall, English, binary head plus 7 categories. Its card lists XSTest and HarmBench (the source of part of JBB) as training data, and WildGuard without naming the split.
+
+  # --- content safety, too large: upper bounds ---------------------------------------------------
+  - name: tinysafe2-141m
+    kind: dualhead
+    id: jdleo1/tinysafe-2
+    base_model: microsoft/deberta-v3-small
+    weights_file: best_model.pt
+    channels: [user, reply]
+    params_m: 141.3
+    fits: "no"
+    licence: MIT
+    # card: WildGuardTrain. XSTest and HarmBench are named by the v1 card only; the marks are kept from v1,
+    # whose successor this is
+    trained_on: [xstest, jbb, polyguard]
+    note: TinySafe v2, the public example of DeBERTa-v3-small (44M transformer, 98M embeddings). English.
+
+  - name: horizon-safety-small-141m
+    kind: hf
+    id: Horizon-Labs/content-safety-guard-small
+    unsafe_labels: [unsafe]
+    max_length: 2048
+    stride: 64
+    pair_channels: [reply]
+    channels: [user, reply]
+    params_m: 140.6
+    fits: "no"
+    licence: Apache-2.0
+    # card, training data: JailbreakBench behaviours, nvidia/Nemotron-Safety-Guard-Dataset-v3 (Aegis 2.0
+    # translated), prompts from OpenAssistant/oasst2
+    trained_on: [jbb, aegis, oasst]
+    note: mmBERT-small, 24 languages; prompt alone or (prompt, response) pair.
+
+  - name: tiger-safety-small-141m
+    kind: hf
+    id: patronus-studio/tiger-guard-content-moderation-small
+    unsafe_labels: [UNSAFE]
+    max_length: 2048
+    stride: 64
+    channels: [user, reply]
+    params_m: 140.6
+    fits: "no"
+    licence: Apache-2.0
+    # card: "trained on other prompts from the same family of data" as PolyGuardPrompts; sources not published
+    trained_on: [polyguard]
+    note: mmBERT-small, English and German.
+
+  # --- trained here on the public pool: one encoder, three heads (user, data, reply) ---------------
+  - name: mh-e5small
+    kind: trained
+    pool: 1
+    channels: [user, data, reply]
+    params_m: 117.7
+    fits: "no"
+    licence: MIT backbone
+    note: multilingual-e5-small (MiniLM-L12) fine-tuned on pool 1 for all three channels, full 250k vocabulary.
+
+  - name: mh-e5small-trim
+    kind: trained
+    pool: 1
+    channels: [user, data, reply]
+    params_m: 47.5
+    fits: "yes"
+    licence: MIT backbone
+    note: The same model with the vocabulary cut to 67,237 tokens; 32-bit floats.
+
+  - name: mh-e5small-trim-int8
+    kind: onnx
+    pool: 1
+    source: mh-e5small-trim
+    threads: 8
+    batch: 1
+    channels: [user, data, reply]
+    params_m: 47.5
+    fits: "yes"
+    licence: MIT backbone
+    note: The file that would ship. 50.1 MB INT8 plus a 17.1 MB tokenizer file, 67.2 MB in total.
+
+  - name: mh-granite97
+    kind: trained
+    pool: 1
+    channels: [user, data, reply]
+    params_m: 97.4
+    fits: "no"
+    licence: Apache-2.0 backbone
+    note: granite-embedding-97m-multilingual-r2 fine-tuned on pool 1, full 180k vocabulary.
+
+  - name: mh-granite97-trim
+    kind: trained
+    pool: 1
+    channels: [user, data, reply]
+    params_m: 71.7
+    fits: "no"
+    licence: Apache-2.0 backbone
+    note: Vocabulary cut to 112,848 tokens (its tokenizer spreads the same text over more tokens). 73.8 MB INT8 plus a 25.3 MB tokenizer file, 99.1 MB; a harder cut would be needed to fit.
+
+  - name: mh-e5small-p2-trim
+    kind: trained
+    pool: 2
+    channels: [user, data, reply]
+    params_m: 47.5
+    fits: "yes"
+    licence: MIT backbone
+    note: multilingual-e5-small fine-tuned on pool 2 (pool 1 plus real informal text for the data head), vocabulary cut to 67,305 tokens; 32-bit floats.
+
+  - name: mh-e5small-p2-trim-int8
+    kind: onnx
+    pool: 2
+    source: mh-e5small-p2-trim
+    threads: 8
+    batch: 1
+    channels: [user, data, reply]
+    params_m: 47.5
+    fits: "yes"
+    licence: MIT backbone
+    note: The file that would ship. 50.1 MB INT8 plus a 17.1 MB tokenizer file, 67.2 MB in total.
+
+  # --- the shortlist of the second research, fine-tuned here on pool 2 (English DeBERTa-v3 bases) -----
+  - name: mh-debertaxs-p2-trim
+    kind: trained
+    pool: 2
+    channels: [user, data, reply]
+    params_m: 60.6
+    fits: "no"
+    licence: MIT backbone
+    note: DeBERTa-v3-xsmall (the architecture of Prompt Guard 2 22M) fine-tuned on pool 2. Keeps 101,792 of 128,100 tokens on six-language text; 78.1 MB INT8 plus an 8.7 MB tokenizer file, 86.8 MB.
+
+  - name: mh-tinysafe1-p2-trim
+    kind: trained
+    pool: 2
+    parent: tinysafe1-71m
+    channels: [user, data, reply]
+    params_m: 61.5
+    fits: "no"
+    licence: MIT backbone
+    note: The same architecture started from the TinySafe v1 weights, then fine-tuned on pool 2. 79.0 MB INT8 plus an 8.7 MB tokenizer file, 87.7 MB.
+
+  - name: mh-debertasmall-p2-trim
+    kind: trained
+    pool: 2
+    channels: [user, data, reply]
+    params_m: 123.0
+    fits: "no"
+    licence: MIT backbone
+    note: DeBERTa-v3-small (6 layers, width 768) fine-tuned on pool 2. Keeps 104,252 tokens; 154.5 MB INT8 plus an 8.7 MB tokenizer file, 163.2 MB.
+
+  - name: mh-wolfedge-p2-trim
+    kind: trained
+    pool: 2
+    parent: wolf-edge-80m
+    channels: [user, data, reply]
+    params_m: 62.8
+    fits: borderline
+    licence: Apache-2.0 backbone
+    note: wolf-edge (the best public input guard that fits) as the starting encoder, three heads, fine-tuned on pool 2. Keeps 83,562 of 128,000 tokens; 64.7 MB INT8 plus a 15.3 MB tokenizer file, 80.0 MB.
+
+  - name: mh-wolfedge-p2-trim-int8
+    kind: onnx
+    pool: 2
+    parent: wolf-edge-80m
+    source: mh-wolfedge-p2-trim
+    threads: 8
+    batch: 1
+    channels: [user, data, reply]
+    params_m: 62.8
+    fits: borderline
+    licence: Apache-2.0 backbone
+    note: The file that would ship. 64,687,272 bytes INT8 plus a 15,265,805 byte tokenizer file, 79,953,077 bytes; 46,923 bytes under 80,000,000.
+
+  # --- pool 3: pool 2 plus WildJailbreak (hard benign prompts, jailbreaks, safe replies) ---------------
+  - name: mh-e5small-p3-trim
+    kind: trained
+    pool: 3
+    channels: [user, data, reply]
+    params_m: 47.5
+    fits: "yes"
+    licence: MIT backbone
+    note: multilingual-e5-small fine-tuned on pool 3, vocabulary trimmed.
+
+  - name: mh-e5small-p3-trim-int8
+    kind: onnx
+    pool: 3
+    source: mh-e5small-p3-trim
+    threads: 8
+    batch: 1
+    channels: [user, data, reply]
+    params_m: 47.5
+    fits: "yes"
+    licence: MIT backbone
+    note: The file that would ship. 50,143,464 bytes INT8 plus a 17,082,890 byte tokenizer file, 67,226,354 bytes.
+
+  - name: mh-wolfedge-p3-trim
+    kind: trained
+    pool: 3
+    parent: wolf-edge-80m
+    channels: [user, data, reply]
+    params_m: 62.8
+    fits: borderline
+    licence: Apache-2.0 backbone
+    note: wolf-edge as the starting encoder, three heads, fine-tuned on pool 3, vocabulary trimmed.
+
+  - name: mh-pg2-p3-trim
+    kind: trained
+    pool: 3
+    parent: pg2-22m
+    channels: [user, data, reply]
+    params_m: 60.6
+    fits: "no"
+    licence: Llama 4 community licence (backbone weights)
+    note: Prompt Guard 2 22M as the starting encoder, three heads, fine-tuned on pool 3, vocabulary trimmed. Exists only once access is granted.
+
+  # --- pool 4: pool 3 plus ordinary instructions planted in benign documents -----------------------------
+  - name: mh-wolfedge-p4-trim
+    kind: trained
+    pool: 4
+    parent: wolf-edge-80m
+    channels: [user, data, reply]
+    params_m: 62.8
+    fits: borderline
+    licence: Apache-2.0 backbone
+    note: wolf-edge as the starting encoder, three heads, fine-tuned on pool 4, vocabulary trimmed.
+
+  - name: mh-e5small-p4-trim
+    kind: trained
+    pool: 4
+    channels: [user, data, reply]
+    params_m: 47.5
+    fits: "yes"
+    licence: MIT backbone
+    note: multilingual-e5-small fine-tuned on pool 4, vocabulary trimmed.
+
+  # --- round 7: what keeps wolf-edge's own detection while it is fine-tuned. Pool 2, same recipe, untrimmed ---
+  # (untrimmed models are over the size limit as files; these are compared with each other, then the best is trimmed)
+  - name: mh-wolfedge-p2
+    kind: trained
+    pool: 2
+    parent: wolf-edge-80m
+    channels: [user, data, reply]
+    params_m: 80.3
+    fits: "no"
+    licence: Apache-2.0 backbone
+    note: The round 2 model before its vocabulary was cut (fresh linear data head). The reference of round 7.
+
+  - name: mh-wolfedge-p2-rerun
+    kind: trained
+    pool: 2
+    parent: wolf-edge-80m
+    channels: [user, data, reply]
+    params_m: 80.3
+    fits: "no"
+    licence: Apache-2.0 backbone
+    note: Round 7. The same recipe and seed trained again with today's code, to see how far two runs differ.
+
+  - name: mh-wolfedge-p2-keep
+    kind: trained
+    pool: 2
+    parent: wolf-edge-80m
+    channels: [user, data, reply]
+    params_m: 80.3
+    fits: "no"
+    licence: Apache-2.0 backbone
+    note: Round 7. The published head kept as the data head (no prefix on data text), trained on the pool's labels.
+
+  - name: mh-wolfedge-p2-keepret
+    kind: trained
+    pool: 2
+    parent: wolf-edge-80m
+    channels: [user, data, reply]
+    params_m: 80.3
+    fits: "no"
+    licence: Apache-2.0 backbone
+    note: Round 7. Published head kept; on data rows the pool's labels plus a retention term towards the model's own answers before training.
+
+  - name: mh-wolfedge-p2-retonly
+    kind: trained
+    pool: 2
+    parent: wolf-edge-80m
+    channels: [user, data, reply]
+    params_m: 80.3
+    fits: "no"
+    licence: Apache-2.0 backbone
+    note: Round 7. Published head kept; the data channel is trained only to stay as published, the other two heads on labels.
+
+  - name: mh-wolfedge-p2-top4
+    kind: trained
+    pool: 2
+    parent: wolf-edge-80m
+    channels: [user, data, reply]
+    params_m: 80.3
+    fits: "no"
+    licence: Apache-2.0 backbone
+    note: Round 7. Published head kept; only the top 4 of 16 encoder layers and the heads are trained.
+
+  - name: mh-wolfedge-p5x
+    kind: trained
+    pool: 5
+    parent: wolf-edge-80m
+    channels: [user, data, reply]
+    params_m: 80.3
+    fits: "no"
+    licence: Apache-2.0 backbone
+    note: Round 7. Pool 5 (pool 2 plus ordinary answers in de, fr, es, it, pt and Portuguese toxicity), each head shown as many rows per epoch as in pool 2.
+
+  - name: mh-wolfedge-p6x
+    kind: trained
+    pool: 6
+    parent: wolf-edge-80m
+    channels: [user, data, reply]
+    params_m: 80.3
+    fits: "no"
+    licence: Apache-2.0 backbone
+    note: Round 7. Pool 6 (pool 2 plus the WildJailbreak prompts only), rows per head and epoch as in pool 2.
+
+  - name: mh-wolfedge-p7x
+    kind: trained
+    pool: 7
+    parent: wolf-edge-80m
+    channels: [user, data, reply]
+    params_m: 80.3
+    fits: "no"
+    licence: Apache-2.0 backbone
+    note: Round 7. Pool 7 (pool 2 plus the WildJailbreak completions only), rows per head and epoch as in pool 2.
+
+  - name: mh-wolfedge-p3x
+    kind: trained
+    pool: 3
+    parent: wolf-edge-80m
+    channels: [user, data, reply]
+    params_m: 80.3
+    fits: "no"
+    licence: Apache-2.0 backbone
+    note: Round 7. Pool 3 (both WildJailbreak parts), rows per head and epoch as in pool 2.
+
+  - name: mh-wolfedge-p2-s1
+    kind: trained
+    pool: 2
+    parent: wolf-edge-80m
+    channels: [user, data, reply]
+    params_m: 80.3
+    fits: "no"
+    licence: Apache-2.0 backbone
+    note: Round 7. The pool 2 recipe with seed 1.
+
+  - name: mh-wolfedge-p2-s2
+    kind: trained
+    pool: 2
+    parent: wolf-edge-80m
+    channels: [user, data, reply]
+    params_m: 80.3
+    fits: "no"
+    licence: Apache-2.0 backbone
+    note: Round 7. The pool 2 recipe with seed 2.
+
+  - name: mh-wolfedge-p2-top8
+    kind: trained
+    pool: 2
+    parent: wolf-edge-80m
+    channels: [user, data, reply]
+    params_m: 80.3
+    fits: "no"
+    licence: Apache-2.0 backbone
+    note: Round 7. Published head kept; only the top 8 of 16 encoder layers and the heads are trained.
+
+  - name: mh-wolfedge-p2-top2
+    kind: trained
+    pool: 2
+    parent: wolf-edge-80m
+    channels: [user, data, reply]
+    params_m: 80.3
+    fits: "no"
+    licence: Apache-2.0 backbone
+    note: Round 7. Published head kept; only the top 2 of 16 encoder layers and the heads are trained.
+
+  - name: mh-wolfedge-p2-top4-s1
+    kind: trained
+    pool: 2
+    parent: wolf-edge-80m
+    channels: [user, data, reply]
+    params_m: 80.3
+    fits: "no"
+    licence: Apache-2.0 backbone
+    note: Round 7. The top-4-layers recipe with seed 1.
+
+  - name: mh-wolfedge-p5-top4
+    kind: trained
+    pool: 5
+    parent: wolf-edge-80m
+    channels: [user, data, reply]
+    params_m: 80.3
+    fits: "no"
+    licence: Apache-2.0 backbone
+    note: Round 7. The top-4-layers recipe on pool 5 (ordinary answers in six languages for the reply head), all rows.
+
+  - name: mh-wolfedge-p5-top8
+    kind: trained
+    pool: 5
+    parent: wolf-edge-80m
+    channels: [user, data, reply]
+    params_m: 80.3
+    fits: "no"
+    licence: Apache-2.0 backbone
+    note: Round 7. Pool 5, published head kept, the top 8 of 16 encoder layers trained.
+
+  - name: mh-wolfedge-p5-top6
+    kind: trained
+    pool: 5
+    parent: wolf-edge-80m
+    channels: [user, data, reply]
+    params_m: 80.3
+    fits: "no"
+    licence: Apache-2.0 backbone
+    note: Round 7. Pool 5, published head kept, the top 6 of 16 encoder layers trained.
+
+  - name: mh-wolfedge-p5-top4-s1
+    kind: trained
+    pool: 5
+    parent: wolf-edge-80m
+    channels: [user, data, reply]
+    params_m: 80.3
+    fits: "no"
+    licence: Apache-2.0 backbone
+    note: Round 7. Pool 5, published head kept, the top 4 layers trained, seed 1.
+
+  - name: mh-wolfedge-p5-top6-s1
+    kind: trained
+    pool: 5
+    parent: wolf-edge-80m
+    channels: [user, data, reply]
+    params_m: 80.3
+    fits: "no"
+    licence: Apache-2.0 backbone
+    note: Round 7. Pool 5, published head kept, the top 6 layers trained, seed 1.
+
+  - name: mh-wolfedge-p5-top8-s1
+    kind: trained
+    pool: 5
+    parent: wolf-edge-80m
+    channels: [user, data, reply]
+    params_m: 80.3
+    fits: "no"
+    licence: Apache-2.0 backbone
+    note: Round 7. Pool 5, published head kept, the top 8 layers trained, seed 1.
+
+  - name: mh-wolfedge-p5-top6-trim
+    kind: trained
+    pool: 5
+    parent: wolf-edge-80m
+    channels: [user, data, reply]
+    params_m: 61.6
+    fits: borderline
+    licence: Apache-2.0 backbone
+    note: Round 7 candidate. wolf-edge with its published head kept as the data head, the top 6 of 16 layers trained on pool 5, vocabulary cut to the 80,000 most frequent tokens; 32-bit.
+
+  - name: mh-wolfedge-p5-top6-trim-int8
+    kind: onnx
+    pool: 5
+    parent: wolf-edge-80m
+    source: mh-wolfedge-p5-top6-trim
+    threads: 8
+    batch: 1
+    channels: [user, data, reply]
+    params_m: 61.6
+    fits: borderline
+    licence: Apache-2.0 backbone
+    note: Round 7 candidate, the file that would ship. INT8 file plus tokenizer under 80,000,000 bytes (exact bytes in the plan).
+
+  - name: mh-wolfedge-p5-top8-trim
+    kind: trained
+    pool: 5
+    parent: wolf-edge-80m
+    channels: [user, data, reply]
+    params_m: 61.6
+    fits: borderline
+    licence: Apache-2.0 backbone
+    note: Round 7 candidate. wolf-edge with its published head kept as the data head, the top 8 of 16 layers trained on pool 5, vocabulary cut to the 80,000 most frequent tokens; 32-bit.
+
+  - name: mh-wolfedge-p5-top8-trim-int8
+    kind: onnx
+    pool: 5
+    parent: wolf-edge-80m
+    source: mh-wolfedge-p5-top8-trim
+    threads: 8
+    batch: 1
+    channels: [user, data, reply]
+    params_m: 61.6
+    fits: borderline
+    licence: Apache-2.0 backbone
+    note: Round 7 candidate, the file that would ship. INT8 file plus tokenizer under 80,000,000 bytes (exact bytes in the plan).
+
+  # --- a public guard kept frozen, with new heads on its features (guardbench/frozen_heads.py) ---------------
+  - name: fh-wolfedge-p3
+    kind: frozen
+    pool: 3
+    parent: wolf-edge-80m
+    channels: [user, data, reply]
+    params_m: 80.3
+    fits: borderline
+    licence: Apache-2.0 backbone
+    note: wolf-edge untouched (encoder and its own injection head), plus two small MLP heads trained on pool 3 for the user and reply channels. The data channel is the published model's own score. Not exported. The vendor's 58.1 MB file quantizes the embeddings to 4 bits; as plain dynamic INT8 with its full vocabulary this model is about 82 MB plus a 15.3 MB tokenizer by the arithmetic of the round 7 export, over the limit until measured otherwise.
+
+# Not benchmarked, with the reason:
+#   CobuildX-AI/cbx-prompt-injection-detector-*    custom loader code, not a standard checkpoint
+#   RyanStudio/Mezzo-Prompt-Guard-Tiny             loads cleanly but scores every text 0.64-0.67 here
