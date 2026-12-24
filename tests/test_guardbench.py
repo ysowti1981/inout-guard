@@ -377,6 +377,3 @@ def test_a_schedule_reports_the_updates_rows_and_tokens_it_really_holds():
     assert seen["rows_by_head"] == {"user": 2, "data": 1, "reply": 2}
     assert seen["tokens_by_head"] == {"user": 20, "data": 30, "reply": 90}
     assert train.exposure([], heads, lengths)["rows"] == 0
-
-
-# --- the public release (bench.publish) ----------------------------------------------------------------
