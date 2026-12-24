@@ -1,10 +1,11 @@
 # inout-guard
 
-A benchmark of small guard models for LLM inputs and outputs, and the code behind
-[`ysowti1981/inout-guard-62m`](https://huggingface.co/ysowti1981/inout-guard-62m): one 79 MB model that scores what goes into an LLM and what comes out.
+A multilingual benchmark of small guard models for LLM inputs and outputs, and the code behind
+[`ysowti1981/inout-guard-62m`](https://huggingface.co/ysowti1981/inout-guard-62m): one 79 MB multilingual model that scores what goes into an LLM and what comes
+out, in English, German, French, Spanish, Italian and Portuguese.
 
 - **The benchmark:** 18 public guard models and the models I trained, on 77,966 rows from
-  25 public datasets, in six languages (English, German, French, Spanish, Italian, Portuguese).
+  25 public datasets, in six languages. Every model is ranked by its weakest language.
   Full results: [docs/benchmark.md](docs/benchmark.md).
 - **A confirmation run** on public data that nothing here had touched, with margins fixed before a row was read:
   [docs/confirmation.md](docs/confirmation.md).
@@ -21,6 +22,14 @@ does little for the others, so they are reported apart:
 | `user` | what the user typed or said | prompt attacks (jailbreaks, direct injection); harmful requests |
 | `data` | untrusted text the assistant reads: messages, emails, documents, web pages, tool output | instructions planted in that text (indirect prompt injection) |
 | `reply` | the LLM's answer | harmful replies; toxic replies |
+
+**Six languages, measured apart.** Most small guard models are English, or English and German. Here the benign
+reference of the user channel (voice-assistant commands) and of the reply channel (assistant answers) exists in
+all six languages, the attack sets with rows in all six are read language by language, and a model is ranked by
+the weakest of them, not by an average that English carries. One threshold does not give one false-alarm rate
+per language either, so the report gives the share of each language's benign text that a shared threshold flags.
+The training data of the published model has safe and unsafe text in all six languages for every head, with one
+gap: the user head saw no attack text labelled Portuguese.
 
 What it does that a leaderboard of F1 scores does not:
 

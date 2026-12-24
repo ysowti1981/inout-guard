@@ -562,8 +562,8 @@ def render(results: dict) -> str:
         "  budget are the rows counted, and their mix is the suite's.",
         "- Fits: INT8 file at about one byte per parameter plus tokenizer, against the 70–80 MB limit.",
         "- The suite has steered five rounds of training choices. It is development evidence. One confirmation run",
-        "  on public data nothing here had met was made on 2026-12-24 (docs/confirmation.md): for the published",
-        "  model prompt attacks and injected text held, harmful and toxic replies failed.",
+        "  on public data nothing here had met was made on 2026-12-24 (docs/confirmation.md): for the",
+        "  published model prompt attacks and injected text held, harmful and toxic replies failed.",
         "",
         f"Suite: {len(suite):,} rows from {suite.dataset.nunique()} datasets. "
         f"Training pool (not used by the public models): {len(pool):,} rows.",
