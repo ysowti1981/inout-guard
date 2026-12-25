@@ -41,7 +41,7 @@ SCORES = ROOT / "results" / "scores"
 MODELS_YAML = ROOT / "guardbench" / "config" / "models.yaml"
 # registry keys that change a model's scores
 SCORING_KEYS = ("kind", "id", "unsafe_labels", "max_length", "stride", "templates", "pair_channels", "base_model",
-                "weights_file", "source", "file", "batch", "parent")
+                "weights_file", "source", "file", "reply_file", "reply_adapter", "batch", "parent")
 SCORER_FILES = ("guardbench/guard.py", "guardbench/guards_hf.py")
 VERIFY_ROWS = 300
 # a cache from other weights differs by far more; the same weights on another batch layout by far less
@@ -69,10 +69,21 @@ def make_guard(spec: dict, registry: dict[str, dict] | None = None) -> Guard:
             max_length=spec.get("max_length", 512), templates=spec.get("templates"), device=spec.get("device"),
         )
     if kind == "trained":
+        if spec.get("reply_adapter"):
+            # the base model's weights, and a low-rank adapter with its own head on the reply path
+            from .reply_head import AdapterGuard
+
+            return AdapterGuard(spec["name"], device=spec.get("device"))
         return guards_hf.MultiHeadGuard(ROOT / "models" / spec["name"], name=spec["name"], device=spec.get("device"))
     if kind == "onnx":
         directory = ROOT / "models" / spec["source"] / "onnx"
         meta = json.loads((ROOT / "models" / spec["source"] / "guard.json").read_text())
+        if spec.get("reply_file"):
+            # a model in two files: the base INT8 file for user and data text, a reply file beside it
+            from .reply_head import ReplyFileGuard
+
+            return ReplyFileGuard(directory, meta, spec["reply_file"], name=spec["name"], threads=spec.get("threads"),
+                                  batch_size=spec.get("batch", 32))
         return guards_hf.OnnxGuard(directory / spec.get("file", "model_int8.onnx"), directory / "tokenizer", meta,
                                    name=spec["name"], threads=spec.get("threads"), batch_size=spec.get("batch", 32))
     if kind == "frozen":
@@ -115,10 +126,17 @@ def identity(spec: dict, registry: dict[str, dict] | None = None) -> dict:
         files = [directory / "guard.json", directory / "heads.pt", directory / "published_head.pt",
                  directory / "backbone" / "model.safetensors", directory / "backbone" / "tokenizer.json",
                  directory / "remap.npy"]
+        if spec.get("reply_adapter"):
+            base = models / json.loads((directory / "guard.json").read_text())["reply_adapter"]["base"]
+            files = [directory / "guard.json", directory / "reply_adapter.pt", base / "heads.pt",
+                     base / "published_head.pt", base / "backbone" / "model.safetensors",
+                     base / "backbone" / "tokenizer.json", base / "remap.npy"]
     elif kind == "onnx":
         directory = models / spec["source"]
         files = [directory / "onnx" / spec.get("file", "model_int8.onnx"),
                  directory / "onnx" / "tokenizer" / "tokenizer.json", directory / "guard.json"]
+        if spec.get("reply_file"):
+            files.append(directory / "onnx" / spec["reply_file"])
     elif kind == "frozen":
         directory = models / spec["name"]
         files = [directory / "guard.json", directory / "heads.pt"]

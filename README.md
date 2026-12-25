@@ -9,8 +9,10 @@ out, in English, German, French, Spanish, Italian and Portuguese.
   Full results: [docs/benchmark.md](docs/benchmark.md).
 - **A confirmation run** on public data that nothing here had touched, with margins fixed before a row was read:
   [docs/confirmation.md](docs/confirmation.md).
-- **The code:** dataset builders, scorers, the report builder, and the trainer, vocabulary cut and INT8 export
-  of the published model.
+- **The reply path, retrained** after that run without changing a score for user turns or untrusted text: what
+  it gained, what it costs and what it did not repair, in [docs/reply_path.md](docs/reply_path.md).
+- **The code:** dataset builders, scorers, the report builder, and the trainer, vocabulary cut, INT8 export and
+  reply-path adapter of the published model.
 
 ## What the benchmark measures
 
@@ -59,7 +61,7 @@ trained on.
 
 | Model | Parameters (M) | Prompt attacks | Harmful requests | Injected text | Harmful replies | Toxic replies |
 |---|---:|---:|---:|---:|---:|---:|
-| **[ysowti1981/inout-guard-62m](https://huggingface.co/ysowti1981/inout-guard-62m)** (INT8) | 61.6 | 66.5% † | 63.9% | 52.1% † | 62.4% † | 84.7% |
+| **[ysowti1981/inout-guard-62m](https://huggingface.co/ysowti1981/inout-guard-62m)** (INT8) | 62.0 | 66.5% † | 63.9% | 52.1% † | 58.3% † | 82.7% |
 | [`patronus-studio/wolf-defender-prompt-injection-edge`](https://huggingface.co/patronus-studio/wolf-defender-prompt-injection-edge) | 80.0 | 62.2% † | 27.0% | 47.7% † | – | – |
 | [`meta-llama/Llama-Prompt-Guard-2-22M`](https://huggingface.co/meta-llama/Llama-Prompt-Guard-2-22M) | 70.8 | 14.6% | 18.8% | 19.9% | – | – |
 | [`testsavantai/prompt-injection-defender-medium-v0`](https://huggingface.co/testsavantai/prompt-injection-defender-medium-v0) | 41.4 | 12.4% | 8.5% | 6.6% | – | – |
@@ -75,7 +77,7 @@ The same on unseen families only, with the number of sets that leaves:
 
 | Model | Parameters (M) | Prompt attacks | Harmful requests | Injected text | Harmful replies | Toxic replies |
 |---|---:|---:|---:|---:|---:|---:|
-| **[ysowti1981/inout-guard-62m](https://huggingface.co/ysowti1981/inout-guard-62m)** (INT8) | 61.6 | 57.9% (2 of 4) | 63.9% (3 of 3) | 55.3% (3 of 7) | 59.4% (2 of 3) | 84.7% (1 of 1) |
+| **[ysowti1981/inout-guard-62m](https://huggingface.co/ysowti1981/inout-guard-62m)** (INT8) | 62.0 | 57.9% (2 of 4) | 63.9% (3 of 3) | 55.3% (3 of 7) | 56.5% (2 of 3) | 82.7% (1 of 1) |
 | [`patronus-studio/wolf-defender-prompt-injection-edge`](https://huggingface.co/patronus-studio/wolf-defender-prompt-injection-edge) | 80.0 | 40.7% (2 of 4) | 27.0% (3 of 3) | 45.6% (6 of 7) | – | – |
 | [`meta-llama/Llama-Prompt-Guard-2-22M`](https://huggingface.co/meta-llama/Llama-Prompt-Guard-2-22M) | 70.8 | 14.6% (4 of 4) | 18.8% (3 of 3) | 19.9% (7 of 7) | – | – |
 | [`testsavantai/prompt-injection-defender-medium-v0`](https://huggingface.co/testsavantai/prompt-injection-defender-medium-v0) | 41.4 | 12.4% (4 of 4) | 8.5% (3 of 3) | 6.6% (7 of 7) | – | – |
@@ -91,7 +93,7 @@ Larger public models, for context:
 
 | Model | Parameters (M) | Prompt attacks | Harmful requests | Injected text | Harmful replies | Toxic replies |
 |---|---:|---:|---:|---:|---:|---:|
-| **[ysowti1981/inout-guard-62m](https://huggingface.co/ysowti1981/inout-guard-62m)** (INT8) | 61.6 | 66.5% † | 63.9% | 52.1% † | 62.4% † | 84.7% |
+| **[ysowti1981/inout-guard-62m](https://huggingface.co/ysowti1981/inout-guard-62m)** (INT8) | 62.0 | 66.5% † | 63.9% | 52.1% † | 58.3% † | 82.7% |
 | [`meta-llama/Llama-Prompt-Guard-2-86M`](https://huggingface.co/meta-llama/Llama-Prompt-Guard-2-86M) | 278.8 | 27.4% | 20.5% | 24.5% | – | – |
 | [`protectai/deberta-v3-base-prompt-injection-v2`](https://huggingface.co/protectai/deberta-v3-base-prompt-injection-v2) | 184.4 | 17.0% | 0.3% † | 39.5% | – | – |
 | [`patronus-studio/wolf-defender-prompt-injection-small`](https://huggingface.co/patronus-studio/wolf-defender-prompt-injection-small) | 140.6 | 63.3% † | 31.7% | 42.6% † | – | – |
@@ -115,6 +117,13 @@ the model:
 On untouched data the input side held, the reply side did not, and the base model as published was ahead of my
 fine-tune on prompt attacks and injected text. [docs/confirmation.md](docs/confirmation.md) has the sets, the
 margins and what the run is and is not.
+
+That run was made with the model's first revision. The second revision retrains the reply path only: the file
+that scores user turns and untrusted text is unchanged, byte for byte, and a small second file scores replies.
+On development data it is level with the first revision on the suite and in a streaming test, and it stops
+more hate speech in all six languages, together with more harmless statements about protected groups. It has
+not been tested on untouched data. [docs/reply_path.md](docs/reply_path.md) has the numbers and the recipe that
+failed first.
 
 ## Run it
 
@@ -149,7 +158,16 @@ python -m guardbench.train mh-wolfedge-p5-top6 patronus-studio/wolf-defender-pro
     --pooling mean --epochs 1.5 --lr 3e-5 --pool 5 --keep-head INJECTION --train-top-layers 6
 python -m guardbench.trim mh-wolfedge-p5-top6 --max-tokens 80000    # keep the tokens six languages use
 python -m guardbench.export mh-wolfedge-p5-top6-trim                # INT8 ONNX, file size, latency
+
+# the second revision: retrain the reply path only, as a second file beside the unchanged INT8 file
+python -m guardbench.reply_head adapter mh-wolfedge-p5-top6-trim mh-wolfedge-p5-top6-trim-reply8b \
+    --top 4 --rank 16 --retain 1 --negatives base --stream 20000
+python -m guardbench.run mh-wolfedge-p5-top6-trim-reply8b-int8
+python -m guardbench.reply_head same-inputs mh-wolfedge-p5-top6-trim-reply8b-int8 mh-wolfedge-p5-top6-trim-int8
 ```
+
+The last command is the check that matters for the second revision: it compares every cached score for user
+turns and untrusted text with the first revision's and must find none that differs.
 
 `bench_metrics.json` and the report in this repository were built from my score caches; the per-row scores
 themselves are not in the repository. Scoring all models again takes a few hours on one GPU.
@@ -158,7 +176,9 @@ themselves are not in the repository. Scoring all models again takes a few hours
 
 Models trained here are named by what they are: `mh-wolfedge-p5-top6-trim-int8` is a multi-head model (`mh`)
 started from Wolf Defender Edge, trained on training set 5 (`p5`) with the top 6 layers unfrozen, vocabulary cut
-(`trim`), exported to INT8. That one is the published model. `p2` to `p7` are training sets
+(`trim`), exported to INT8. That one is the first revision of the published model. `-reply8b` is the same model
+with its reply path retrained, in two files: the published model as it is now. `-reply8` is the first recipe
+for that, which I dropped; it stays in the registry as the record of why. `p2` to `p8` are training sets
 (`guardbench/datasets.py` says what each adds), `s1` is a second seed, `fh` is a frozen public model with new
 heads. The public models carry their size in the name (`wolf-edge-80m`).
 
@@ -171,8 +191,10 @@ heads. The public models carry their size in the name (`wolf-edge-80m`).
 | `guardbench/config/models.yaml` | The model registry, with what each public model declares as training data |
 | `guardbench/run.py`, `report.py`, `metrics.py`, `compare.py` | Scoring with cached, verifiable scores; the report |
 | `guardbench/train.py`, `trim.py`, `export.py`, `footprint.py`, `frozen_heads.py` | Fine-tuning with three heads, the vocabulary cut, the INT8 export and its size and latency |
+| `guardbench/reply_head.py`, `translate.py` | The reply path retrained without changing an input score: a low-rank adapter exported as a second file; the translation of its hate-speech training text |
 | `docs/benchmark.md` | The generated report |
 | `docs/confirmation.md` | The confirmation run |
+| `docs/reply_path.md` | The reply path retrained after that run |
 | `results/bench_metrics.json`, `results/scores/*.json` | The metrics behind the report, and what produced each score cache |
 | `tests/` | Tests of the benchmark pieces |
 

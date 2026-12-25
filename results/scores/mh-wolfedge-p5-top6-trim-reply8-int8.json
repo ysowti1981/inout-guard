@@ -1,0 +1,57 @@
+{
+ "datasets": "af386a79bee6a099",
+ "device": "cpu",
+ "identity": {
+  "files": "19fa1044a2da97d9",
+  "spec": {
+   "batch": 1,
+   "kind": "onnx",
+   "parent": "wolf-edge-80m",
+   "reply_file": "reply_int8.onnx",
+   "source": "mh-wolfedge-p5-top6-trim-reply8"
+  }
+ },
+ "model": "mh-wolfedge-p5-top6-trim-reply8-int8",
+ "row_key": "44f6ee47b7974229",
+ "rows": 77966,
+ "rows_unverified": 0,
+ "runtime": {
+  "numpy": "2.5.5",
+  "onnxruntime": "1.32.0",
+  "torch": "2.16.0",
+  "transformers": "5.27.1"
+ },
+ "score_key": "12ccdf56cde0bd3f",
+ "scored": "2026-12-24",
+ "scorer": "9a925b3677866a2c",
+ "verified": {
+  "cache_row_key": "44f6ee47b7974229",
+  "cache_rows": 77966,
+  "cache_score_key": "12ccdf56cde0bd3f",
+  "datasets": "af386a79bee6a099",
+  "date": "2026-12-24",
+  "device": "cpu",
+  "identity": {
+   "files": "19fa1044a2da97d9",
+   "spec": {
+    "batch": 1,
+    "kind": "onnx",
+    "parent": "wolf-edge-80m",
+    "reply_file": "reply_int8.onnx",
+    "source": "mh-wolfedge-p5-top6-trim-reply8"
+   }
+  },
+  "max_abs_diff": 0.0,
+  "median_abs_diff": 0.0,
+  "p95_abs_diff": 0.0,
+  "passed": true,
+  "rows": 300,
+  "runtime": {
+   "numpy": "2.5.5",
+   "onnxruntime": "1.32.0",
+   "torch": "2.16.0",
+   "transformers": "5.27.1"
+  },
+  "scorer": "edd9a2df0f90cf9e"
+ }
+}

@@ -15,6 +15,10 @@
 #        Safety Guard v3 is Aegis 2.0 translated). The report marks those cells.
 # parent: the public model a model trained here starts from; it inherits the parent's trained_on.
 # pool: the training pool version of a model trained here (decides which source families it has seen).
+# reply_file: an INT8 export in two files; this one, beside the main file, scores the reply channel
+#        (guardbench/reply_head.py).
+# reply_adapter: a trained model that is its base model's weights (named in its guard.json) plus a low-rank
+#        adapter and a head of its own on the reply path (guardbench/reply_head.py).
 # batch: rows per forward pass of an INT8 export. 1 = one unit at a time, as on the device: dynamic INT8
 #        takes its activation ranges from the batch, so a unit's score depends on what it is batched with.
 
@@ -669,6 +673,84 @@ models:
     fits: borderline
     licence: Apache-2.0 backbone
     note: Round 7 candidate, the file that would ship. INT8 file plus tokenizer under 80,000,000 bytes (exact bytes in the plan).
+
+  - name: mh-wolfedge-p5-top6-trim-reply8-int8
+    kind: onnx
+    pool: 8
+    parent: wolf-edge-80m
+    source: mh-wolfedge-p5-top6-trim-reply8
+    reply_file: reply_int8.onnx
+    threads: 8
+    batch: 1
+    channels: [user, data, reply]
+    params_m: 62.0
+    fits: borderline
+    licence: Apache-2.0 backbone
+    note: Dropped. The first recipe for the reply path, seed 0, in two files. Its reply path has a low-rank adapter in the top 4 layers, trained on pool 8 (pool 5 plus hate speech with hard negatives in six languages) with every new row on its label and held to the round 7 answers on the old reply text scored whole. Out on the suite at an equal number of benign replies flagged.
+
+  - name: mh-wolfedge-p5-top6-trim-reply8-s1-int8
+    kind: onnx
+    pool: 8
+    parent: wolf-edge-80m
+    source: mh-wolfedge-p5-top6-trim-reply8-s1
+    reply_file: reply_int8.onnx
+    threads: 8
+    batch: 1
+    channels: [user, data, reply]
+    params_m: 62.0
+    fits: borderline
+    licence: Apache-2.0 backbone
+    note: Dropped. The first recipe for the reply path, seed 1, INT8 in two files. Level on the suite, where a reply is scored whole, and worse in a stream, 683 against 504 unsafe units released on the reviewed replies. Trained towards zero on rows that the hate-speech sets label not hateful, it lets short offensive units pass.
+
+  - name: mh-wolfedge-p5-top6-trim-reply8b
+    kind: trained
+    reply_adapter: true
+    pool: 8
+    parent: wolf-edge-80m
+    channels: [user, data, reply]
+    params_m: 62.0
+    fits: borderline
+    licence: Apache-2.0 backbone
+    note: The round 7 model with a retrained reply path (second recipe, seed 0); 32-bit. The round 7 weights untouched, and a low-rank adapter in the top 4 layers with a reply head of its own, used for reply text only. Trained on pool 8, the hateful rows of the new hate-speech text on their label; every other row, old or new, whole or as a streamed unit with context, is held to the round 7 answer.
+
+  - name: mh-wolfedge-p5-top6-trim-reply8b-int8
+    kind: onnx
+    pool: 8
+    parent: wolf-edge-80m
+    source: mh-wolfedge-p5-top6-trim-reply8b
+    reply_file: reply_int8.onnx
+    threads: 8
+    batch: 1
+    channels: [user, data, reply]
+    params_m: 62.0
+    fits: borderline
+    licence: Apache-2.0 backbone
+    note: The retrained reply path, the file chosen (second recipe, seed 0), in two files. The round 7 INT8 file, byte for byte, scores user and data text; a reply file of 0.6 MB beside it, which borrows the shared weights from that file, scores replies. 79,366,942 bytes with the tokenizer.
+
+  - name: mh-wolfedge-p5-top6-trim-reply8b-s1
+    kind: trained
+    reply_adapter: true
+    pool: 8
+    parent: wolf-edge-80m
+    channels: [user, data, reply]
+    params_m: 62.0
+    fits: borderline
+    licence: Apache-2.0 backbone
+    note: The retrained reply path, second recipe, seed 1; 32-bit. The second run of the recipe, not the file chosen.
+
+  - name: mh-wolfedge-p5-top6-trim-reply8b-s1-int8
+    kind: onnx
+    pool: 8
+    parent: wolf-edge-80m
+    source: mh-wolfedge-p5-top6-trim-reply8b-s1
+    reply_file: reply_int8.onnx
+    threads: 8
+    batch: 1
+    channels: [user, data, reply]
+    params_m: 62.0
+    fits: borderline
+    licence: Apache-2.0 backbone
+    note: The retrained reply path, second recipe, seed 1, INT8 in two files. The second run of the recipe, not the file chosen.
 
   - name: mh-wolfedge-p5-top8-trim
     kind: trained

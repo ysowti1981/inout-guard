@@ -256,7 +256,12 @@ def test_composed_pools_take_a_base_pool_and_their_own_additions():
     assert not any(in_pool("wildchat_reply_train", pool) for pool in (1, 2, 3, 4, 6))
     assert in_pool("civil_comments_train", 5) and not in_pool("planted_instruction_train", 5)   # built on pool 2
     assert not in_pool("massive_test", 2)                                                      # a suite set
-    assert pools_of("wildjailbreak_train") == "pool 3+, 6" and pools_of("wildchat_reply_train") == "pool 5"
+    assert pools_of("wildjailbreak_train") == "pool 3+, 6" and pools_of("wildchat_reply_train") == "pool 5, 8"
+    # pool 8 is pool 5 plus the hate-speech text of the reply-head repair, and changes no earlier pool
+    assert all(in_pool(name, 8) for name in ("wildchat_reply_train", "toldbr_train", "dynahate_train", "mhs_train",
+                                             "hate_translated_train", "civil_comments_train"))
+    assert not any(in_pool("dynahate_train", pool) for pool in (1, 2, 3, 4, 5, 6, 7))
+    assert not in_pool("wildjailbreak_train", 8)
 
 
 def test_matched_exposure_caps_each_head_and_keeps_small_heads_whole():

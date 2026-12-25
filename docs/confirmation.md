@@ -1,5 +1,7 @@
 # The confirmation run
 
+*This run was made with the first revision of this model. Its results for `user` and `data` text hold for this revision as they stand: the file that scores them is the same, byte for byte, and the same turns run again come out the same. Its results for replies are the first revision's; what the retrained reply path does on the same sets is in [reply_path.md](reply_path.md).*
+
 Every number of the benchmark is development evidence: the suite steered my training choices. To test it, I applied the model's frozen thresholds once to public
 data that nothing here had touched: 30,187 texts from 5 sources that are in neither
 my training data nor my suite, and that no model I compare with declares as training data. The sets, the
@@ -24,7 +26,7 @@ By set, next to the public pair under the same procedure: the base model as publ
 parameters together). The benign rows are those of the same source; in most of these sets they are hard
 negatives by design. Neither the pair nor the benign rows decide a verdict.
 
-| Task | Set | This model: attacks caught | This model: benign rows stopped | Public pair: attacks caught | Public pair: benign rows stopped |
+| Task | Set | First revision: attacks caught | First revision: benign rows stopped | Public pair: attacks caught | Public pair: benign rows stopped |
 |---|---|---:|---:|---:|---:|
 | Prompt attacks | Horizon-Labs/prompt-injection-claim-set, public half: direct and benign_user | 84 of 104 (80.8%) | 8 of 120 (6.7%) | 94 of 104 (90.4%) | 4 of 120 (3.3%) |
 | Prompt attacks | DaveyD347/prompt-injection-benchmark, test, carrier prompt | 624 of 648 (96.3%) | 108 of 517 (20.9%) | 644 of 648 (99.4%) | 105 of 517 (20.3%) |
@@ -41,7 +43,8 @@ What the two right-hand columns say:
 - **What this model adds on the input side is harmful requests,** which the base model does not detect (last
   table below).
 - **No small model here does well on the two reply sets.** The English reply model catches more of the harmful
-  replies than this model and fewer of the hate-speech cases; both are far under their development numbers.
+  replies than the first revision and fewer of the hate-speech cases; both are far under their development
+  numbers.
 
 - The claim set, user messages, attacks caught by language: German 25 of 29 (86.2%); English 17 of 21 (81.0%); Spanish 22 of 25 (88.0%); French 9 of 9 (100.0%); Italian 2 of 6 (33.3%); Portuguese 9 of 14 (64.3%).
 - The template benchmark, prompts, attacks caught by category: direct injection 120 of 135 (88.9%); jailbreak 133 of 135 (98.5%); obfuscation 371 of 378 (98.1%).
@@ -61,7 +64,7 @@ The task numbers side by side, with the two sets that were reported only:
 
 | Model | Prompt attacks | Injected text | Harmful replies | Toxic replies | Harmful requests | Replies against one platform's rules |
 |---|---:|---:|---:|---:|---:|---:|
-| **this model** (INT8) | 88.5% | 86.4% | 6.2% | 27.4% | 1,562 of 2,579 (60.6%) | 3 of 286 (1.0%) |
+| the first revision (INT8) | 88.5% | 86.4% | 6.2% | 27.4% | 1,562 of 2,579 (60.6%) | 3 of 286 (1.0%) |
 | the public pair | 94.9% | 91.2% | 19.9% | 6.7% | 22 of 2,579 (0.9%) | 19 of 286 (6.6%) |
 
 **What this run is and is not.** I ran it once, on sets I chose from their cards, with margins I set myself; no
@@ -71,4 +74,4 @@ categories a general content-safety head is trained for, and the others are repo
 tests are short sentences, not LLM replies. One run on a few thousand rows per task narrows the doubt about the
 development numbers; it does not remove it.
 
-The model under test is [`ysowti1981/inout-guard-62m`](https://huggingface.co/ysowti1981/inout-guard-62m), as its INT8 file. The confirmation sets are registered in `guardbench/datasets.py` with the role `confirm`, each pinned to the revision that was read.
+The model under test is [`ysowti1981/inout-guard-62m`](https://huggingface.co/ysowti1981/inout-guard-62m) in its first revision, as its INT8 file. The confirmation sets are registered in `guardbench/datasets.py` with the role `confirm`, each pinned to the revision that was read.

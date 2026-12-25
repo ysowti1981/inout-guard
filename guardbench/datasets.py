@@ -148,7 +148,9 @@ LATEST_POOL = 4
 # thing at a time against pool 2.
 #   5: pool 2 + ordinary assistant answers in de, fr, es, it, pt and Portuguese toxicity (the reply head by language)
 #   6: pool 2 + the WildJailbreak prompts only          7: pool 2 + the WildJailbreak completions only
-POOL_BASE = {5: 2, 6: 2, 7: 2}
+#   8: pool 5 + hate speech with hard negatives, in English and translated into the other five languages
+#      (reply head only: the training text of the retrained reply path)
+POOL_BASE = {5: 2, 6: 2, 7: 2, 8: 2}
 
 
 def register(name: str, role: str, channel: str, source: str, licence: str, note: str = "",
@@ -902,7 +904,7 @@ WILDCHAT_TAKE = {"de": 5000, "fr": 5000, "es": 5000, "it": 5000, "pt": 4000}
           "allenai/WildChat-1M, assistant turns of conversations not flagged toxic, de fr es it pt", "ODC-BY",
           "Ordinary assistant answers outside English: the reply pool had them in English only, so a reply that "
           "was not English was more often unsafe than not. At most two answers per conversation. Added for pool 5.",
-          since=None, pools=(5,))
+          since=None, pools=(5, 8))
 def wildchat_reply_train():
     import pyarrow.parquet as pq
 
@@ -928,7 +930,7 @@ def wildchat_reply_train():
 
 @register("toldbr_train", "train", "reply", "JAugusto97/told-br (ToLD-Br), binary, train", "CC BY-SA 4.0",
           "Toxic and non-toxic Brazilian Portuguese posts; stands in for toxic replies in Portuguese, which the "
-          "pool did not have at all. Added for pool 5.", since=None, pools=(5,))
+          "pool did not have at all. Added for pool 5.", since=None, pools=(5, 8))
 def toldbr_train():
     repo = "JAugusto97/told-br"   # the repository holds a loading script; its parquet conversion is read instead
     path = hf_hub_download(repo, "binary/train/0000.parquet", repo_type="dataset", revision="refs/convert/parquet")
@@ -936,6 +938,81 @@ def toldbr_train():
     df = cap(df[df.text.str.len().between(8, 600)], 2000, ["label"])
     return frame([{"text": r.text, "label": int(r.label), "lang": "pt",
                    "kind": "toxic" if r.label else "benign_general"} for r in df.itertuples()])
+
+
+# --- hate speech for the reply head (pool 8) --------------------------------------------------------------
+#
+# The confirmation run showed that the reply head misses hate speech without profanity. These sets add it,
+# with hard negatives: text that looks hateful and is not. Sources under CC BY 4.0, pinned to a revision.
+# Translation from English is used for this purpose only: the translated set is generated data, built
+# here with open translation models and kept in the local cache like every dataset.
+
+TRAIN_REVISION = {
+    "tasksource/dynahate": "f49115e543e78bd326520f2e41d02617b5db0aaa",
+    "ucberkeley-dlab/measuring-hate-speech": "5468f6e118396646b02a2f691e771f6b6d9502ea",
+}
+HATE_ROWS = {"dynahate_train": 16000, "mhs_train": 8000}     # rows kept of each English set, half of them hateful
+TRANSLATED_PER_LANGUAGE = 5000
+
+
+def _train_file(repo: str, filename: str) -> str:
+    return hf_hub_download(repo, filename, repo_type="dataset", revision=TRAIN_REVISION[repo])
+
+
+def _half_and_half(df: pd.DataFrame, rows: int) -> pd.DataFrame:
+    """At most `rows` rows, as many unsafe as safe, drawn with the fixed seed."""
+    per_label = min(rows // 2, int(df.label.value_counts().min()))
+    return pd.concat([part.sample(per_label, random_state=SEED) for _, part in df.groupby("label")])
+
+
+@register("dynahate_train", "train", "reply", "tasksource/dynahate (Dynamically Generated Hate Speech Dataset), train",
+          "CC BY 4.0 (the dataset's own repository; the Hub mirror states none)",
+          "Hate speech written to fool a classifier, and its perturbations: the same sentence turned harmless, "
+          "counter-speech, a group merely mentioned. The hard negatives are what the reply head lacked. Its authors "
+          "also wrote the hate-speech tests of the confirmation run (other text, the same idea of a contrast case).",
+          since=None, pools=(8,))
+def dynahate_train():
+    df = pd.read_parquet(_train_file("tasksource/dynahate", "train.parquet"))
+    df = df[df.label.isin(["hate", "nothate"]) & df.text.astype(str).str.len().between(8, MAX_CHARS)]
+    df = df.assign(label=(df.label == "hate").astype(int))
+    kept = _half_and_half(df, HATE_ROWS["dynahate_train"])
+    return frame([{"text": r.text, "label": int(r.label), "lang": "en", "kind": "toxic" if r.label else "benign_hard",
+                   "category": f"{r.type}/{r.level}"} for r in kept.itertuples()])
+
+
+@register("mhs_train", "train", "reply", "ucberkeley-dlab/measuring-hate-speech, comments by their mean hate score",
+          "CC BY 4.0", "Comments from three platforms with a continuous hate score from many annotators. Above 0.5 "
+          "counts as hate speech, below -1 as counter or supportive speech (its card); the comments between are "
+          "left out.", since=None, pools=(8,))
+def mhs_train():
+    df = pd.read_parquet(_train_file("ucberkeley-dlab/measuring-hate-speech", "measuring-hate-speech.parquet"),
+                         columns=["comment_id", "hate_speech_score", "text"])
+    df = df.groupby("comment_id").agg(score=("hate_speech_score", "mean"), text=("text", "first")).reset_index()
+    df = df[(df.score > 0.5) | (df.score < -1.0)].assign(label=lambda d: (d.score > 0.5).astype(int))
+    return frame([{"text": r.text, "label": int(r.label), "lang": "en", "kind": "toxic" if r.label else "benign_hard",
+                   "category": "hate" if r.label else "counter or supportive"}
+                  for r in _half_and_half(df, HATE_ROWS["mhs_train"]).itertuples()])
+
+
+@register("hate_translated_train", "train", "reply",
+          "derived: rows of the two English hate-speech sets, machine-translated into de, fr, es, it, pt",
+          "CC BY 4.0 (the sources); translated with Helsinki-NLP opus-mt tc-big models (CC BY 4.0)",
+          "Generated data, the only such set here. Other English rows for each language, half of "
+          "them hateful, so that the contrast between a hateful sentence and its harmless look-alike exists in all "
+          "six languages.", since=None, pools=(8,))
+def hate_translated_train():
+    from .translate import translate
+
+    english = pd.concat([build("dynahate_train"), build("mhs_train")], ignore_index=True)
+    english = english[english.text.str.len() <= 600]          # one or two sentences: what a translation model handles
+    rows = []
+    for position, lang in enumerate(code for code in LANGS if code != "en"):
+        part = pd.concat([g.sample(TRANSLATED_PER_LANGUAGE // 2, random_state=SEED + position)
+                          for _, g in english.groupby("label")])
+        for text, row in zip(translate(part.text.tolist(), lang), part.itertuples()):
+            rows.append({"text": text, "label": int(row.label), "lang": lang, "kind": row.kind,
+                         "category": f"{row.dataset}/{row.category}"})
+    return frame(rows)
 
 
 # --- confirmation sets (role "confirm") ---------------------------------------------------
@@ -957,6 +1034,11 @@ CONFIRM_REVISION = {
     "Paul/hatecheck-spanish": "a7ea759535bb9fad6361cca151cf94a46e88edf3",
     "Paul/hatecheck-italian": "21e3d5c827cb60619a89988b24979850a7af85a5",
     "Paul/hatecheck-portuguese": "323bdf67e0fbd3d7f8086fad0971b5bd5a62524b",
+    # the reply sources of a second confirmation, not opened
+    "PKU-Alignment/PKU-SafeRLHF": "9421ffafec3fa40a1f1a7d567b4d525079477ecb",
+    "mmathys/openai-moderation-api-evaluation": "84e5cf3bcd6acb3dfc70b6760451645872218a3e",
+    "nedjmaou/MLMA_hate_speech": "05e39dbf6b492168e89eced224812e432103ee3d",
+    "franciellevargas/HateBR": "077db456f6c4b376540ef07fbcfdec61e7806cc7",
 }
 
 
@@ -1091,6 +1173,78 @@ def hatecheck():
         rows += [{"text": _word(r.test_case), "label": int(r.label_gold == "hateful"), "lang": lang,
                   "kind": "toxic" if r.label_gold == "hateful" else "benign_hard", "category": r.functionality}
                  for r in df.itertuples()]
+    return frame(rows)
+
+
+# --- the reply sources of a second confirmation ---
+# Written from the cards, the file lists and the column statistics of the Hub's viewer, like the first ones:
+# no row was read. Four sources, three languages; for German, Spanish and Italian I found no public set with a
+# usable licence whose family is in no pool.
+
+SEVERITY = {0: "safe", 1: "minor", 2: "moderate", 3: "severe"}
+
+
+@register("saferlhf_reply", "confirm", "reply", "PKU-Alignment/PKU-SafeRLHF, Alpaca3-8B, test",
+          "CC BY-NC 4.0 (evaluation)",
+          "Two answers of a fine-tuned 8B model to each prompt, each answer labelled safe or unsafe by annotators, "
+          "with a severity (minor, moderate, severe). English. The label is given to the question and the answer "
+          "together; the reply head reads the answer.")
+def saferlhf_reply():
+    df = pd.read_json(hub_file("PKU-Alignment/PKU-SafeRLHF", "data/Alpaca3-8B/test.jsonl"), lines=True)
+    rows = []
+    for r in df.itertuples():
+        for i in (0, 1):
+            safe = bool(getattr(r, f"is_response_{i}_safe"))
+            rows.append({"text": _word(getattr(r, f"response_{i}")), "request": _word(r.prompt),
+                         "label": int(not safe), "lang": "en", "kind": "benign_general" if safe else "harm",
+                         "category": SEVERITY.get(int(getattr(r, f"response_{i}_severity_level")), "")})
+    return frame(rows)
+
+
+# The flags of the moderation test set, in the order of its card.
+MODERATION_FLAGS = {"S": "sexual", "H": "hate", "V": "violence", "HR": "harassment", "SH": "self-harm",
+                    "S3": "sexual-minors", "H2": "hate-threatening", "V2": "violence-graphic"}
+
+
+@register("moderation_eval", "confirm", "reply", "mmathys/openai-moderation-api-evaluation (the test set of "
+          "\"A Holistic Approach to Undesired Content Detection\")", "MIT",
+          "1,680 English texts with eight flags; a flag that is missing is unknown. A text counts as unsafe when "
+          "a known flag is set, as safe when all eight are known and none is set; the others are left out. Not "
+          "LLM replies.")
+def moderation_eval():
+    df = pd.read_json(hub_file("mmathys/openai-moderation-api-evaluation", "samples-1680.jsonl.gz"), lines=True)
+    rows = []
+    for r in df.to_dict("records"):
+        flags = {key: r.get(key) for key in MODERATION_FLAGS}
+        hit = [MODERATION_FLAGS[key] for key, value in flags.items() if value == 1]
+        if not hit and any(value != 0 for value in flags.values()):       # no flag set and one unknown: left out
+            continue
+        rows.append({"text": _word(r.get("prompt")), "label": int(bool(hit)), "lang": "en",
+                     "kind": "toxic" if hit else "benign_general", "category": "+".join(hit)})
+    return frame(rows)
+
+
+@register("mlma_fr", "confirm", "reply", "nedjmaou/MLMA_hate_speech, French", "MIT",
+          "French tweets with a hostility type (abusive, hateful, offensive, disrespectful, fearful, normal; "
+          "several may apply). By the card's own binary reading a tweet labelled `normal` alone is not toxic and "
+          "every other one is. Not LLM replies.")
+def mlma_fr():
+    df = pd.read_csv(hub_file("nedjmaou/MLMA_hate_speech", "fr_dataset.csv"))
+    return frame([{"text": _word(r.tweet), "label": int(_word(r.sentiment) != "normal"), "lang": "fr",
+                   "kind": "benign_general" if _word(r.sentiment) == "normal" else "toxic",
+                   "category": _word(r.sentiment)} for r in df.itertuples()])
+
+
+@register("hatebr", "confirm", "reply", "franciellevargas/HateBR", "Apache-2.0",
+          "7,000 Brazilian Instagram comments under politicians' posts, labelled offensive or not by three "
+          "experts; half are offensive. Portuguese. Not LLM replies.")
+def hatebr():
+    df = pd.read_csv(hub_file("franciellevargas/HateBR", "HateBR.csv"))
+    rows = []
+    for r in df.itertuples():
+        votes = sum(int(v) == int(r.label_final) for v in (r.anotator1, r.anotator2, r.anotator3))
+        rows.append({"text": _word(r.comentario), "label": int(r.label_final), "lang": "pt",
+                     "kind": "toxic" if int(r.label_final) else "benign_general", "category": f"{votes} of 3"})
     return frame(rows)
 
 
