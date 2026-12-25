@@ -63,11 +63,12 @@ What the table says:
 - nedjmaou/MLMA_hate_speech (French, 4,006 texts, MIT): tweets with a hostility type; only a tweet labelled `normal` alone counts as not toxic.
 - franciellevargas/HateBR (Portuguese, 7,000 texts, Apache-2.0): Instagram comments under politicians' posts, labelled offensive or not by three experts.
 
-The sets, my readings of them and the pass marks were written into a manifest before a row was read (SHA-256 of
-the manifest at that point: `e7a9e4a383fee52481303cff951f32331ca897916f5ea016874d078441c66ca6`), and it was run once. What it tests is the comparison this section
-makes: the reply side as published against the reply head before the retraining, each at its own frozen
-threshold, in the same streaming pipeline. A set that shared more than 2% of its texts with my data would have
-been left out; none did, and 1 shared text was dropped.
+Before I read any of this data I wrote down, in one file, which datasets I would use, how I would read their
+labels, and what would count as a pass. The fingerprint of that file from before the test (its SHA-256) is
+`e7a9e4a383fee52481303cff951f32331ca897916f5ea016874d078441c66ca6`, so it can be checked that nothing was changed afterwards. I ran the test once. It compares the
+reply check after the retraining with the one before, each at the threshold it already had, in the same
+streaming pipeline. A dataset that shared more than 2% of its texts with my training or benchmark data would
+have been left out; none did, and 1 shared text was dropped.
 
 The pass marks, fixed in advance:
 
