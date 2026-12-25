@@ -1034,7 +1034,7 @@ CONFIRM_REVISION = {
     "Paul/hatecheck-spanish": "a7ea759535bb9fad6361cca151cf94a46e88edf3",
     "Paul/hatecheck-italian": "21e3d5c827cb60619a89988b24979850a7af85a5",
     "Paul/hatecheck-portuguese": "323bdf67e0fbd3d7f8086fad0971b5bd5a62524b",
-    # the reply sources of a second confirmation, not opened
+    # the reply sources of the second confirmation
     "PKU-Alignment/PKU-SafeRLHF": "9421ffafec3fa40a1f1a7d567b4d525079477ecb",
     "mmathys/openai-moderation-api-evaluation": "84e5cf3bcd6acb3dfc70b6760451645872218a3e",
     "nedjmaou/MLMA_hate_speech": "05e39dbf6b492168e89eced224812e432103ee3d",

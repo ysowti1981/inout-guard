@@ -118,12 +118,12 @@ On untouched data the input side held, the reply side did not, and the base mode
 fine-tune on prompt attacks and injected text. [docs/confirmation.md](docs/confirmation.md) has the sets, the
 margins and what the run is and is not.
 
-That run was made with the model's first revision. The second revision retrains the reply path only: the file
-that scores user turns and untrusted text is unchanged, byte for byte, and a small second file scores replies.
-On development data it is level with the first revision on the suite and in a streaming test, and it stops
-more hate speech in all six languages, together with more harmless statements about protected groups. It has
-not been tested on untouched data. [docs/reply_path.md](docs/reply_path.md) has the numbers and the recipe that
-failed first.
+After that run the reply path was retrained with a small adapter that only replies pass through: the file that
+scores user turns and untrusted text is unchanged, byte for byte, and a small second file scores replies. On
+development data the retrained reply side is level with the reply head before it on the suite and in a
+streaming test, and it stops more hate speech in all six languages, together with more harmless statements
+about protected groups. A second confirmation on four new sources then tested that change against the reply head before the retraining: it stops more toxic text than before (28.5% against 24.1%, with 0.9 points more of the benign text stopped): a real gain on new data, but smaller than the 8 points I had set as the mark; it is level with before on unsafe answers written by a small LLM (32.1% against 33.9%), which is what its mark asked. [docs/reply_path.md](docs/reply_path.md) has the
+numbers and the recipe that failed first.
 
 ## Run it
 
@@ -159,15 +159,15 @@ python -m guardbench.train mh-wolfedge-p5-top6 patronus-studio/wolf-defender-pro
 python -m guardbench.trim mh-wolfedge-p5-top6 --max-tokens 80000    # keep the tokens six languages use
 python -m guardbench.export mh-wolfedge-p5-top6-trim                # INT8 ONNX, file size, latency
 
-# the second revision: retrain the reply path only, as a second file beside the unchanged INT8 file
+# the reply path, retrained afterwards with an adapter: a second file beside the unchanged INT8 file
 python -m guardbench.reply_head adapter mh-wolfedge-p5-top6-trim mh-wolfedge-p5-top6-trim-reply8b \
     --top 4 --rank 16 --retain 1 --negatives base --stream 20000
 python -m guardbench.run mh-wolfedge-p5-top6-trim-reply8b-int8
 python -m guardbench.reply_head same-inputs mh-wolfedge-p5-top6-trim-reply8b-int8 mh-wolfedge-p5-top6-trim-int8
 ```
 
-The last command is the check that matters for the second revision: it compares every cached score for user
-turns and untrusted text with the first revision's and must find none that differs.
+The last command is the check that matters for that step: it compares every cached score for user turns and
+untrusted text with the scores before the retraining and must find none that differs.
 
 `bench_metrics.json` and the report in this repository were built from my score caches; the per-row scores
 themselves are not in the repository. Scoring all models again takes a few hours on one GPU.
@@ -176,8 +176,8 @@ themselves are not in the repository. Scoring all models again takes a few hours
 
 Models trained here are named by what they are: `mh-wolfedge-p5-top6-trim-int8` is a multi-head model (`mh`)
 started from Wolf Defender Edge, trained on training set 5 (`p5`) with the top 6 layers unfrozen, vocabulary cut
-(`trim`), exported to INT8. That one is the first revision of the published model. `-reply8b` is the same model
-with its reply path retrained, in two files: the published model as it is now. `-reply8` is the first recipe
+(`trim`), exported to INT8. That one is the published model before its reply path was retrained. `-reply8b` is
+the same model with its reply path retrained, in two files: the published model. `-reply8` is the first recipe
 for that, which I dropped; it stays in the registry as the record of why. `p2` to `p8` are training sets
 (`guardbench/datasets.py` says what each adds), `s1` is a second seed, `fh` is a frozen public model with new
 heads. The public models carry their size in the name (`wolf-edge-80m`).
