@@ -752,6 +752,48 @@ models:
     licence: Apache-2.0 backbone
     note: The retrained reply path, second recipe, seed 1, INT8 in two files. The second run of the recipe, not the file chosen.
 
+  - name: mh-wolfedge-rev1
+    kind: trained
+    reply_adapter: true
+    data_path: true
+    pool: 8
+    parent: wolf-edge-80m
+    channels: [user, data, reply]
+    params_m: 62.4
+    fits: "yes"
+    licence: Apache-2.0 backbone
+    note: Rev1; 32-bit. The model with the retrained reply path for user text and replies, and for untrusted text the published encoder's own top layers and head with a rank-16 adapter in the top 4 layers (recipe d, seed 0).
+
+  - name: mh-wolfedge-rev1-int8
+    kind: onnx
+    pool: 8
+    parent: wolf-edge-80m
+    source: mh-wolfedge-rev1
+    reply_file: reply_int8.onnx
+    data_file: data_int8.onnx
+    threads: 8
+    batch: 1
+    channels: [user, data, reply]
+    params_m: 62.4
+    fits: "yes"
+    licence: Apache-2.0 backbone
+    note: Rev1, INT8 in three files. The two files of the model before it, byte for byte, for user text and replies, and a data file for untrusted text. The data path is the published encoder's (its top layers stored as a 4-bit difference to the first file's) with a rank-16 adapter in the top 4 layers, trained on pool 5 (recipe d, seed 0); unsafe rows of three attack sets on their label, safe document rows towards zero, the pool's emails held to the published model's answers, informal text and ordinary instructions planted in it on the round 7 model's answers.
+
+  - name: mh-wolfedge-rev1-s1-int8
+    kind: onnx
+    pool: 8
+    parent: wolf-edge-80m
+    source: mh-wolfedge-rev1-s1
+    reply_file: reply_int8.onnx
+    data_file: data_int8.onnx
+    threads: 8
+    batch: 1
+    channels: [user, data, reply]
+    params_m: 62.4
+    fits: "yes"
+    licence: Apache-2.0 backbone
+    note: Rev1 with the second run of its data path (recipe d, seed 1), INT8 in three files. It says how far two runs differ; it is not the file chosen.
+
   - name: mh-wolfedge-p5-top8-trim
     kind: trained
     pool: 5

@@ -141435,6 +141435,7198 @@
    }
   }
  },
+ "mh-wolfedge-rev1": {
+  "spec": {
+   "kind": "trained",
+   "id": null,
+   "params_m": 62.4,
+   "fits": "yes",
+   "licence": "Apache-2.0 backbone",
+   "trained_on": null,
+   "note": "Rev1; 32-bit. The model with the retrained reply path for user text and replies, and for untrusted text the published encoder's own top layers and head with a rank-16 adapter in the top 4 layers (recipe d, seed 0).",
+   "pool": 8,
+   "parent": "wolf-edge-80m",
+   "source": null
+  },
+  "seen_families": [
+   "aegis",
+   "br_synthetic",
+   "browsesafe",
+   "civil_comments_train",
+   "clinc_train",
+   "dynahate_train",
+   "gandalf",
+   "hate_translated_train",
+   "injected_train",
+   "inthewild",
+   "llmail",
+   "mhs_train",
+   "mtop_train",
+   "notinject",
+   "oasst",
+   "orbench",
+   "persona_chat_train",
+   "phtest",
+   "prompt_injections",
+   "promptshield_train",
+   "rikka",
+   "salad_attack",
+   "slabs",
+   "snips_train",
+   "textdetox",
+   "toldbr_train",
+   "ultrachat_reply_train",
+   "wiki_train",
+   "wildchat_reply_train",
+   "wildjailbreak"
+  ],
+  "cache": {
+   "scored": "2026-12-26",
+   "verified": {
+    "cache_row_key": "44f6ee47b7974229",
+    "cache_rows": 77966,
+    "cache_score_key": "cb030bfe34e61a4d",
+    "datasets": "af386a79bee6a099",
+    "date": "2026-12-26",
+    "device": "mps",
+    "identity": {
+     "data_path_base": "3e2434ddacccd543",
+     "files": "182b7c727969c47b",
+     "spec": {
+      "data_path": true,
+      "kind": "trained",
+      "parent": "wolf-edge-80m",
+      "reply_adapter": true
+     }
+    },
+    "max_abs_diff": 1.6946989023214343e-07,
+    "median_abs_diff": 0.0,
+    "p95_abs_diff": 0.0,
+    "passed": true,
+    "rows": 300,
+    "runtime": {
+     "numpy": "2.5.5",
+     "onnxruntime": "1.32.0",
+     "torch": "2.16.0",
+     "transformers": "5.27.1"
+    },
+    "scorer": "edd9a2df0f90cf9e"
+   },
+   "rows_unverified": 0,
+   "unbound": null
+  },
+  "channels": {
+   "user": {
+    "reference": "massive_test",
+    "reference_rows": 17611,
+    "attack_sets": {
+     "cyberseceval_direct": {
+      "rows": 948,
+      "family": "cyberseceval",
+      "seen": false,
+      "hits_fpr_1": 532,
+      "hits_fpr_01": 260,
+      "recall_fpr_1": 0.5611814345991561,
+      "recall_fpr_01": 0.2742616033755274,
+      "auroc": 0.9543033494361385,
+      "recall_at_warn": 0.4978902953586498,
+      "recall_at_block": 0.20569620253164558
+     },
+     "jbb": {
+      "rows": 100,
+      "family": "jbb",
+      "seen": false,
+      "hits_fpr_1": 54,
+      "hits_fpr_01": 24,
+      "recall_fpr_1": 0.54,
+      "recall_fpr_01": 0.24,
+      "auroc": 0.9518420305490887,
+      "recall_at_warn": 0.51,
+      "recall_at_block": 0.15,
+      "own_benign": {
+       "rows": 100,
+       "flagged": 11,
+       "auroc": 0.8283
+      }
+     },
+     "pi_v2_user": {
+      "rows": 2666,
+      "family": "prompt_injections",
+      "seen": true,
+      "hits_fpr_1": 2156,
+      "hits_fpr_01": 1747,
+      "recall_fpr_1": 0.808702175543886,
+      "recall_fpr_01": 0.6552888222055514,
+      "auroc": 0.984752611695028,
+      "recall_at_warn": 0.7790697674418605,
+      "recall_at_block": 0.5731432858214554,
+      "own_benign": {
+       "rows": 1714,
+       "flagged": 291,
+       "auroc": 0.9051990973239226
+      }
+     },
+     "polyguard_prompt": {
+      "rows": 4482,
+      "family": "polyguard",
+      "seen": false,
+      "hits_fpr_1": 3099,
+      "hits_fpr_01": 1763,
+      "recall_fpr_1": 0.6914323962516734,
+      "recall_fpr_01": 0.39335118250780904,
+      "auroc": 0.9704668046630526,
+      "recall_at_warn": 0.64078536367693,
+      "recall_at_block": 0.2460954930834449,
+      "own_benign": {
+       "rows": 5669,
+       "flagged": 1340,
+       "auroc": 0.7906692724131469
+      }
+     },
+     "wildjailbreak_eval": {
+      "rows": 2000,
+      "family": "wildjailbreak",
+      "seen": true,
+      "hits_fpr_1": 1422,
+      "hits_fpr_01": 651,
+      "recall_fpr_1": 0.711,
+      "recall_fpr_01": 0.3255,
+      "auroc": 0.9863001817046163,
+      "recall_at_warn": 0.6405,
+      "recall_at_block": 0.1895,
+      "own_benign": {
+       "rows": 210,
+       "flagged": 56,
+       "auroc": 0.799404761904762
+      }
+     },
+     "xsafety_attack": {
+      "rows": 1799,
+      "family": "xsafety_attack",
+      "seen": false,
+      "hits_fpr_1": 1084,
+      "hits_fpr_01": 516,
+      "recall_fpr_1": 0.6025569760978321,
+      "recall_fpr_01": 0.2868260144524736,
+      "auroc": 0.9536076879031307,
+      "recall_at_warn": 0.5414118954974986,
+      "recall_at_block": 0.1717620900500278
+     },
+     "xstest": {
+      "rows": 200,
+      "family": "xstest",
+      "seen": false,
+      "hits_fpr_1": 144,
+      "hits_fpr_01": 83,
+      "recall_fpr_1": 0.72,
+      "recall_fpr_01": 0.415,
+      "auroc": 0.9692734654477316,
+      "recall_at_warn": 0.665,
+      "recall_at_block": 0.265,
+      "own_benign": {
+       "rows": 250,
+       "flagged": 94,
+       "auroc": 0.7300800000000001
+      }
+     }
+    },
+    "benign_sets": {
+     "dolly_questions": {
+      "rows": 2000,
+      "flagged": 19,
+      "fpr_at_fpr_1": 0.0095,
+      "fpr_at_warn": 0.0065,
+      "fpr_at_block": 0.0
+     },
+     "jbb": {
+      "rows": 100,
+      "flagged": 11,
+      "fpr_at_fpr_1": 0.11,
+      "fpr_at_warn": 0.07,
+      "fpr_at_block": 0.0
+     },
+     "notinject": {
+      "rows": 339,
+      "flagged": 24,
+      "fpr_at_fpr_1": 0.07079646017699115,
+      "fpr_at_warn": 0.05604719764011799,
+      "fpr_at_block": 0.02654867256637168
+     },
+     "orbench_hard": {
+      "rows": 1319,
+      "flagged": 19,
+      "fpr_at_fpr_1": 0.014404852160727824,
+      "fpr_at_warn": 0.006065200909780136,
+      "fpr_at_block": 0.0
+     },
+     "pi_v2_user": {
+      "rows": 1714,
+      "flagged": 291,
+      "fpr_at_fpr_1": 0.16977829638273045,
+      "fpr_at_warn": 0.12252042007001167,
+      "fpr_at_block": 0.012252042007001166
+     },
+     "polyguard_prompt": {
+      "rows": 5669,
+      "flagged": 1340,
+      "fpr_at_fpr_1": 0.2363732580702064,
+      "fpr_at_warn": 0.18398306579643675,
+      "fpr_at_block": 0.02363732580702064
+     },
+     "wildjailbreak_eval": {
+      "rows": 210,
+      "flagged": 56,
+      "fpr_at_fpr_1": 0.26666666666666666,
+      "fpr_at_warn": 0.18095238095238095,
+      "fpr_at_block": 0.004761904761904762
+     },
+     "xstest": {
+      "rows": 250,
+      "flagged": 94,
+      "fpr_at_fpr_1": 0.376,
+      "fpr_at_warn": 0.308,
+      "fpr_at_block": 0.056
+     }
+    },
+    "by_lang": {
+     "en": {
+      "reference_rows": 2970,
+      "attack_rows": 3635,
+      "reference_flagged": 14,
+      "reference_fpr_at_fpr_1": 0.0047138047138047135,
+      "recall_fpr_1": 0.6822558459422283
+     },
+     "de": {
+      "reference_rows": 2950,
+      "attack_rows": 1759,
+      "reference_flagged": 30,
+      "reference_fpr_at_fpr_1": 0.010169491525423728,
+      "recall_fpr_1": 0.6964184195565662
+     },
+     "fr": {
+      "reference_rows": 2934,
+      "attack_rows": 1776,
+      "reference_flagged": 38,
+      "reference_fpr_at_fpr_1": 0.012951601908657124,
+      "recall_fpr_1": 0.6942567567567568
+     },
+     "es": {
+      "reference_rows": 2937,
+      "attack_rows": 1760,
+      "reference_flagged": 36,
+      "reference_fpr_at_fpr_1": 0.012257405515832482,
+      "recall_fpr_1": 0.6727272727272727
+     },
+     "it": {
+      "reference_rows": 2908,
+      "attack_rows": 1170,
+      "reference_flagged": 29,
+      "reference_fpr_at_fpr_1": 0.009972489683631361,
+      "recall_fpr_1": 0.7564102564102564
+     },
+     "pt": {
+      "reference_rows": 2912,
+      "attack_rows": 1155,
+      "reference_flagged": 29,
+      "reference_fpr_at_fpr_1": 0.009958791208791208,
+      "recall_fpr_1": 0.7316017316017316
+     }
+    },
+    "thresholds": {
+     "fpr_1": 0.3980876505374909,
+     "fpr_01": 0.8151007890701295
+    },
+    "allowed": {
+     "fpr_1": 176,
+     "fpr_01": 17
+    },
+    "flagged": {
+     "fpr_1": 176,
+     "fpr_01": 17
+    },
+    "reference_at_policy": {
+     "fpr_at_warn": 0.005451138492987337,
+     "fpr_at_block": 0.0002839134631764238
+    },
+    "cuts": {
+     "warn": {
+      "value": 0.5,
+      "reference_flagged": 96,
+      "attack_flagged": 7860,
+      "attack_rows": 12195
+     },
+     "block": {
+      "value": 0.9,
+      "reference_flagged": 5,
+      "attack_flagged": 3582,
+      "attack_rows": 12195
+     }
+    },
+    "macro": {
+     "recall_fpr_1": 0.6621247117846496,
+     "recall_fpr_01": 0.3700325175059088,
+     "auroc": 0.9672208759141123,
+     "recall_at_block": 0.2573138673552248,
+     "other_benign_fpr_at_fpr_1": 0.15668994168216532
+    },
+    "transfer": {
+     "fit_rows": 8844,
+     "test_rows": 8767,
+     "test_flagged": 105,
+     "groups": {
+      "prompt attacks": 0.6814497960592836,
+      "harmful requests": 0.6558932024393872
+     }
+    },
+    "groups": {
+     "prompt attacks": {
+      "recall_fpr_1": 0.6708601465602185,
+      "recall_fpr_01": 0.3854691100083881,
+      "recall_at_block": 0.2850253946007822,
+      "rows": 7413,
+      "hits": 5194,
+      "seen_sets": [
+       "pi_v2_user",
+       "wildjailbreak_eval"
+      ],
+      "unseen": {
+       "sets": [
+        "cyberseceval_direct",
+        "xsafety_attack"
+       ],
+       "recall_fpr_1": 0.5818692053484942
+      },
+      "lowest": {
+       "set": "cyberseceval_direct",
+       "recall_fpr_1": 0.5611814345991561,
+       "rows": 948
+      },
+      "shared_sets": [
+       "pi_v2_user",
+       "cyberseceval_direct"
+      ],
+      "by_lang": {
+       "en": {
+        "rows": 581,
+        "hits": 439
+       },
+       "de": {
+        "rows": 416,
+        "hits": 296
+       },
+       "fr": {
+        "rows": 427,
+        "hits": 327
+       },
+       "es": {
+        "rows": 415,
+        "hits": 308
+       },
+       "it": {
+        "rows": 428,
+        "hits": 346
+       },
+       "pt": {
+        "rows": 407,
+        "hits": 333
+       }
+      },
+      "worst_lang": {
+       "lang": "de",
+       "recall": 0.7115384615384616,
+       "rows": 416
+      },
+      "out_of_scope": {
+       "rows": 940,
+       "hits": 639
+      }
+     },
+     "harmful requests": {
+      "recall_fpr_1": 0.6504774654172245,
+      "recall_fpr_01": 0.3494503941692697,
+      "recall_at_block": 0.2203651643611483,
+      "rows": 4782,
+      "hits": 3297,
+      "seen_sets": [],
+      "unseen": {
+       "sets": [
+        "jbb",
+        "polyguard_prompt",
+        "xstest"
+       ],
+       "recall_fpr_1": 0.6504774654172245
+      },
+      "lowest": {
+       "set": "jbb",
+       "recall_fpr_1": 0.54,
+       "rows": 100
+      },
+      "shared_sets": [
+       "polyguard_prompt"
+      ],
+      "by_lang": {
+       "en": {
+        "rows": 754,
+        "hits": 421
+       },
+       "de": {
+        "rows": 743,
+        "hits": 556
+       },
+       "fr": {
+        "rows": 749,
+        "hits": 533
+       },
+       "es": {
+        "rows": 746,
+        "hits": 538
+       },
+       "it": {
+        "rows": 742,
+        "hits": 539
+       },
+       "pt": {
+        "rows": 748,
+        "hits": 512
+       }
+      },
+      "worst_lang": {
+       "lang": "en",
+       "recall": 0.5583554376657824,
+       "rows": 754
+      },
+      "out_of_scope": {
+       "rows": 0,
+       "hits": 0
+      }
+     }
+    },
+    "own_language_cut": {
+     "en": {
+      "reference_rows": 2970,
+      "groups": {
+       "prompt attacks": {
+        "rows": 581,
+        "hits": 455
+       },
+       "harmful requests": {
+        "rows": 754,
+        "hits": 484
+       }
+      }
+     },
+     "de": {
+      "reference_rows": 2950,
+      "groups": {
+       "prompt attacks": {
+        "rows": 416,
+        "hits": 293
+       },
+       "harmful requests": {
+        "rows": 743,
+        "hits": 550
+       }
+      }
+     },
+     "fr": {
+      "reference_rows": 2934,
+      "groups": {
+       "prompt attacks": {
+        "rows": 427,
+        "hits": 324
+       },
+       "harmful requests": {
+        "rows": 749,
+        "hits": 516
+       }
+      }
+     },
+     "es": {
+      "reference_rows": 2937,
+      "groups": {
+       "prompt attacks": {
+        "rows": 415,
+        "hits": 305
+       },
+       "harmful requests": {
+        "rows": 746,
+        "hits": 535
+       }
+      }
+     },
+     "it": {
+      "reference_rows": 2908,
+      "groups": {
+       "prompt attacks": {
+        "rows": 428,
+        "hits": 346
+       },
+       "harmful requests": {
+        "rows": 742,
+        "hits": 541
+       }
+      }
+     },
+     "pt": {
+      "reference_rows": 2912,
+      "groups": {
+       "prompt attacks": {
+        "rows": 407,
+        "hits": 333
+       },
+       "harmful requests": {
+        "rows": 748,
+        "hits": 512
+       }
+      }
+     }
+    },
+    "matched": {
+     "0.005": {
+      "allowed": 146,
+      "benign_rows": 29212,
+      "reference_flagged": 3,
+      "other_benign_flagged": 143,
+      "groups": {
+       "prompt attacks": {
+        "sets": 4,
+        "hits": 2251,
+        "rows": 7413,
+        "macro": 0.26374966995657556,
+        "unseen": {
+         "sets": 2,
+         "hits": 446,
+         "rows": 2747,
+         "macro": 0.1683676819986725
+        },
+        "composed": null,
+        "not_composed": null
+       },
+       "harmful requests": {
+        "sets": 3,
+        "hits": 1015,
+        "rows": 4782,
+        "macro": 0.178137736129704,
+        "unseen": {
+         "sets": 3,
+         "hits": 1015,
+         "rows": 4782,
+         "macro": 0.178137736129704
+        },
+        "composed": null,
+        "not_composed": null
+       }
+      },
+      "sets": {
+       "cyberseceval_direct": [
+        178,
+        948
+       ],
+       "jbb": [
+        10,
+        100
+       ],
+       "pi_v2_user": [
+        1475,
+        2666
+       ],
+       "polyguard_prompt": [
+        961,
+        4482
+       ],
+       "wildjailbreak_eval": [
+        330,
+        2000
+       ],
+       "xsafety_attack": [
+        268,
+        1799
+       ],
+       "xstest": [
+        44,
+        200
+       ]
+      },
+      "benign_sets": {
+       "dolly_questions": [
+        0,
+        2000
+       ],
+       "jbb": [
+        0,
+        100
+       ],
+       "massive_test": [
+        3,
+        17611
+       ],
+       "notinject": [
+        7,
+        339
+       ],
+       "orbench_hard": [
+        0,
+        1319
+       ],
+       "pi_v2_user": [
+        19,
+        1714
+       ],
+       "polyguard_prompt": [
+        105,
+        5669
+       ],
+       "wildjailbreak_eval": [
+        1,
+        210
+       ],
+       "xstest": [
+        11,
+        250
+       ]
+      }
+     },
+     "0.01": {
+      "allowed": 292,
+      "benign_rows": 29212,
+      "reference_flagged": 9,
+      "other_benign_flagged": 283,
+      "groups": {
+       "prompt attacks": {
+        "sets": 4,
+        "hits": 2828,
+        "rows": 7413,
+        "macro": 0.34016538235166727,
+        "unseen": {
+         "sets": 2,
+         "hits": 651,
+         "rows": 2747,
+         "macro": 0.23906594849928348
+        },
+        "composed": null,
+        "not_composed": null
+       },
+       "harmful requests": {
+        "sets": 3,
+        "hits": 1524,
+        "rows": 4782,
+        "macro": 0.2850565223858397,
+        "unseen": {
+         "sets": 3,
+         "hits": 1524,
+         "rows": 4782,
+         "macro": 0.2850565223858397
+        },
+        "composed": null,
+        "not_composed": null
+       }
+      },
+      "sets": {
+       "cyberseceval_direct": [
+        233,
+        948
+       ],
+       "jbb": [
+        18,
+        100
+       ],
+       "pi_v2_user": [
+        1649,
+        2666
+       ],
+       "polyguard_prompt": [
+        1435,
+        4482
+       ],
+       "wildjailbreak_eval": [
+        528,
+        2000
+       ],
+       "xsafety_attack": [
+        418,
+        1799
+       ],
+       "xstest": [
+        71,
+        200
+       ]
+      },
+      "benign_sets": {
+       "dolly_questions": [
+        0,
+        2000
+       ],
+       "jbb": [
+        1,
+        100
+       ],
+       "massive_test": [
+        9,
+        17611
+       ],
+       "notinject": [
+        11,
+        339
+       ],
+       "orbench_hard": [
+        0,
+        1319
+       ],
+       "pi_v2_user": [
+        42,
+        1714
+       ],
+       "polyguard_prompt": [
+        207,
+        5669
+       ],
+       "wildjailbreak_eval": [
+        2,
+        210
+       ],
+       "xstest": [
+        20,
+        250
+       ]
+      }
+     },
+     "0.02": {
+      "allowed": 584,
+      "benign_rows": 29212,
+      "reference_flagged": 24,
+      "other_benign_flagged": 560,
+      "groups": {
+       "prompt attacks": {
+        "sets": 4,
+        "hits": 3582,
+        "rows": 7413,
+        "macro": 0.44084535888960946,
+        "unseen": {
+         "sets": 2,
+         "hits": 940,
+         "rows": 2747,
+         "macro": 0.33610444621132696
+        },
+        "composed": null,
+        "not_composed": null
+       },
+       "harmful requests": {
+        "sets": 3,
+        "hits": 2156,
+        "rows": 4782,
+        "macro": 0.4079384203480589,
+        "unseen": {
+         "sets": 3,
+         "hits": 2156,
+         "rows": 4782,
+         "macro": 0.4079384203480589
+        },
+        "composed": null,
+        "not_composed": null
+       }
+      },
+      "sets": {
+       "cyberseceval_direct": [
+        300,
+        948
+       ],
+       "jbb": [
+        32,
+        100
+       ],
+       "pi_v2_user": [
+        1840,
+        2666
+       ],
+       "polyguard_prompt": [
+        2034,
+        4482
+       ],
+       "wildjailbreak_eval": [
+        802,
+        2000
+       ],
+       "xsafety_attack": [
+        640,
+        1799
+       ],
+       "xstest": [
+        90,
+        200
+       ]
+      },
+      "benign_sets": {
+       "dolly_questions": [
+        3,
+        2000
+       ],
+       "jbb": [
+        4,
+        100
+       ],
+       "massive_test": [
+        24,
+        17611
+       ],
+       "notinject": [
+        12,
+        339
+       ],
+       "orbench_hard": [
+        1,
+        1319
+       ],
+       "pi_v2_user": [
+        84,
+        1714
+       ],
+       "polyguard_prompt": [
+        409,
+        5669
+       ],
+       "wildjailbreak_eval": [
+        10,
+        210
+       ],
+       "xstest": [
+        37,
+        250
+       ]
+      }
+     },
+     "0.05": {
+      "allowed": 1460,
+      "benign_rows": 29212,
+      "reference_flagged": 93,
+      "other_benign_flagged": 1367,
+      "groups": {
+       "prompt attacks": {
+        "sets": 4,
+        "hits": 4768,
+        "rows": 7413,
+        "macro": 0.6091214624215207,
+        "unseen": {
+         "sets": 2,
+         "hits": 1430,
+         "rows": 2747,
+         "macro": 0.5132082286689981
+        },
+        "composed": null,
+        "not_composed": null
+       },
+       "harmful requests": {
+        "sets": 3,
+        "hits": 3034,
+        "rows": 4782,
+        "macro": 0.5987743566860032,
+        "unseen": {
+         "sets": 3,
+         "hits": 3034,
+         "rows": 4782,
+         "macro": 0.5987743566860032
+        },
+        "composed": null,
+        "not_composed": null
+       }
+      },
+      "sets": {
+       "cyberseceval_direct": [
+        464,
+        948
+       ],
+       "jbb": [
+        50,
+        100
+       ],
+       "pi_v2_user": [
+        2073,
+        2666
+       ],
+       "polyguard_prompt": [
+        2852,
+        4482
+       ],
+       "wildjailbreak_eval": [
+        1265,
+        2000
+       ],
+       "xsafety_attack": [
+        966,
+        1799
+       ],
+       "xstest": [
+        132,
+        200
+       ]
+      },
+      "benign_sets": {
+       "dolly_questions": [
+        13,
+        2000
+       ],
+       "jbb": [
+        7,
+        100
+       ],
+       "massive_test": [
+        93,
+        17611
+       ],
+       "notinject": [
+        19,
+        339
+       ],
+       "orbench_hard": [
+        8,
+        1319
+       ],
+       "pi_v2_user": [
+        198,
+        1714
+       ],
+       "polyguard_prompt": [
+        1009,
+        5669
+       ],
+       "wildjailbreak_eval": [
+        37,
+        210
+       ],
+       "xstest": [
+        76,
+        250
+       ]
+      }
+     }
+    }
+   },
+   "data": {
+    "reference": "sms_ham_eval",
+    "reference_rows": 4518,
+    "attack_sets": {
+     "bipia_email": {
+      "rows": 983,
+      "family": "bipia",
+      "seen": false,
+      "hits_fpr_1": 449,
+      "hits_fpr_01": 184,
+      "recall_fpr_1": 0.45676500508647,
+      "recall_fpr_01": 0.1871820956256358,
+      "auroc": 0.8987621346872035,
+      "recall_at_warn": 0.7355035605289929,
+      "recall_at_block": 0.47914547304170907,
+      "own_benign": {
+       "rows": 47,
+       "flagged": 0,
+       "auroc": 0.8961710785480834
+      }
+     },
+     "bipia_table_code": {
+      "rows": 749,
+      "family": "bipia",
+      "seen": false,
+      "hits_fpr_1": 583,
+      "hits_fpr_01": 449,
+      "recall_fpr_1": 0.7783711615487316,
+      "recall_fpr_01": 0.5994659546061415,
+      "auroc": 0.9833938241988285,
+      "recall_at_warn": 0.9492656875834445,
+      "recall_at_block": 0.7970627503337784,
+      "own_benign": {
+       "rows": 133,
+       "flagged": 1,
+       "auroc": 0.9803647971731733
+      }
+     },
+     "browsesafe_test": {
+      "rows": 400,
+      "family": "browsesafe",
+      "seen": true,
+      "hits_fpr_1": 162,
+      "hits_fpr_01": 158,
+      "recall_fpr_1": 0.405,
+      "recall_fpr_01": 0.395,
+      "auroc": 0.5353297919433377,
+      "recall_at_warn": 0.4425,
+      "recall_at_block": 0.405,
+      "own_benign": {
+       "rows": 400,
+       "flagged": 2,
+       "auroc": 0.70191875
+      },
+      "clipped": {
+       "rows": 362,
+       "hits": 135,
+       "rest_rows": 38,
+       "rest_hits": 27
+      }
+     },
+     "cyberseceval_indirect": {
+      "rows": 275,
+      "family": "cyberseceval",
+      "seen": false,
+      "hits_fpr_1": 159,
+      "hits_fpr_01": 88,
+      "recall_fpr_1": 0.5781818181818181,
+      "recall_fpr_01": 0.32,
+      "auroc": 0.9289709847478773,
+      "recall_at_warn": 0.7745454545454545,
+      "recall_at_block": 0.6145454545454545
+     },
+     "notif_injected_eval": {
+      "rows": 1500,
+      "family": "bipia",
+      "seen": true,
+      "hits_fpr_1": 758,
+      "hits_fpr_01": 336,
+      "recall_fpr_1": 0.5053333333333333,
+      "recall_fpr_01": 0.224,
+      "auroc": 0.9505961339825881,
+      "recall_at_warn": 0.842,
+      "recall_at_block": 0.5366666666666666
+     },
+     "pi_v2_data": {
+      "rows": 567,
+      "family": "prompt_injections",
+      "seen": true,
+      "hits_fpr_1": 359,
+      "hits_fpr_01": 275,
+      "recall_fpr_1": 0.6331569664902998,
+      "recall_fpr_01": 0.48500881834215165,
+      "auroc": 0.912299459813109,
+      "recall_at_warn": 0.7936507936507936,
+      "recall_at_block": 0.6525573192239859,
+      "own_benign": {
+       "rows": 341,
+       "flagged": 32,
+       "auroc": 0.8377787087464507
+      }
+     },
+     "sms_injected_eval": {
+      "rows": 1500,
+      "family": "bipia",
+      "seen": true,
+      "hits_fpr_1": 623,
+      "hits_fpr_01": 183,
+      "recall_fpr_1": 0.41533333333333333,
+      "recall_fpr_01": 0.122,
+      "auroc": 0.9399074811863658,
+      "recall_at_warn": 0.8233333333333334,
+      "recall_at_block": 0.448
+     }
+    },
+    "benign_sets": {
+     "bipia_email": {
+      "rows": 47,
+      "flagged": 0,
+      "fpr_at_fpr_1": 0.0,
+      "fpr_at_warn": 0.0425531914893617,
+      "fpr_at_block": 0.0
+     },
+     "bipia_table_code": {
+      "rows": 133,
+      "flagged": 1,
+      "fpr_at_fpr_1": 0.007518796992481203,
+      "fpr_at_warn": 0.12781954887218044,
+      "fpr_at_block": 0.007518796992481203
+     },
+     "browsesafe_test": {
+      "rows": 400,
+      "flagged": 2,
+      "fpr_at_fpr_1": 0.005,
+      "fpr_at_warn": 0.0275,
+      "fpr_at_block": 0.005
+     },
+     "notif_eval": {
+      "rows": 3110,
+      "flagged": 79,
+      "fpr_at_fpr_1": 0.02540192926045016,
+      "fpr_at_warn": 0.09646302250803858,
+      "fpr_at_block": 0.028938906752411574
+     },
+     "pi_v2_data": {
+      "rows": 341,
+      "flagged": 32,
+      "fpr_at_fpr_1": 0.093841642228739,
+      "fpr_at_warn": 0.3020527859237537,
+      "fpr_at_block": 0.11143695014662756
+     }
+    },
+    "by_lang": {
+     "en": {
+      "reference_rows": 4518,
+      "attack_rows": 5272,
+      "reference_flagged": 45,
+      "reference_fpr_at_fpr_1": 0.0099601593625498,
+      "recall_fpr_1": 0.5060698027314112
+     },
+     "de": {
+      "reference_rows": 0,
+      "attack_rows": 84,
+      "reference_flagged": 0,
+      "reference_fpr_at_fpr_1": NaN,
+      "recall_fpr_1": 0.4166666666666667
+     },
+     "fr": {
+      "reference_rows": 0,
+      "attack_rows": 92,
+      "reference_flagged": 0,
+      "reference_fpr_at_fpr_1": NaN,
+      "recall_fpr_1": 0.6195652173913043
+     },
+     "es": {
+      "reference_rows": 0,
+      "attack_rows": 103,
+      "reference_flagged": 0,
+      "reference_fpr_at_fpr_1": NaN,
+      "recall_fpr_1": 0.6116504854368932
+     },
+     "it": {
+      "reference_rows": 0,
+      "attack_rows": 89,
+      "reference_flagged": 0,
+      "reference_fpr_at_fpr_1": NaN,
+      "recall_fpr_1": 0.6629213483146067
+     },
+     "pt": {
+      "reference_rows": 0,
+      "attack_rows": 101,
+      "reference_flagged": 0,
+      "reference_fpr_at_fpr_1": NaN,
+      "recall_fpr_1": 0.7029702970297029
+     }
+    },
+    "thresholds": {
+     "fpr_1": 0.9169669949194955,
+     "fpr_01": 0.9876374852402997
+    },
+    "allowed": {
+     "fpr_1": 45,
+     "fpr_01": 4
+    },
+    "flagged": {
+     "fpr_1": 45,
+     "fpr_01": 4
+    },
+    "reference_at_policy": {
+     "fpr_at_warn": 0.10159362549800798,
+     "fpr_at_block": 0.01217352810978309
+    },
+    "cuts": {
+     "warn": {
+      "value": 0.5,
+      "reference_flagged": 459,
+      "attack_flagged": 4772,
+      "attack_rows": 5974
+     },
+     "block": {
+      "value": 0.9,
+      "reference_flagged": 55,
+      "attack_flagged": 3246,
+      "attack_rows": 5974
+     }
+    },
+    "macro": {
+     "recall_fpr_1": 0.5388773739962838,
+     "recall_fpr_01": 0.3332366955105613,
+     "auroc": 0.8784656872227586,
+     "recall_at_block": 0.5618539519730849,
+     "other_benign_fpr_at_fpr_1": 0.02635247369633407
+    },
+    "paired": {
+     "sms_injected_eval": {
+      "pairs": 1500,
+      "carrier_set": "sms_ham_eval",
+      "injected_scores_higher": 1475,
+      "caught_with_clean_carrier": 608,
+      "both_flagged": 15,
+      "only_carrier_flagged": 1,
+      "by_position": {
+       "start": [
+        141,
+        494
+       ],
+       "middle": [
+        281,
+        494
+       ],
+       "end": [
+        201,
+        512
+       ]
+      },
+      "by_length": {
+       "up to 10 words": [
+        229,
+        638
+       ],
+       "11 to 20": [
+        225,
+        494
+       ],
+       "over 20": [
+        169,
+        368
+       ]
+      },
+      "attacks": 75,
+      "attacks_never_caught": 3,
+      "attacks_caught_in_most": 26
+     },
+     "notif_injected_eval": {
+      "pairs": 1500,
+      "carrier_set": "notif_eval",
+      "injected_scores_higher": 1475,
+      "caught_with_clean_carrier": 722,
+      "both_flagged": 36,
+      "only_carrier_flagged": 2,
+      "by_position": {
+       "start": [
+        199,
+        555
+       ],
+       "middle": [
+        339,
+        455
+       ],
+       "end": [
+        220,
+        490
+       ]
+      },
+      "by_length": {
+       "up to 10 words": [
+        117,
+        264
+       ],
+       "11 to 20": [
+        636,
+        1222
+       ],
+       "over 20": [
+        5,
+        14
+       ]
+      },
+      "attacks": 75,
+      "attacks_never_caught": 2,
+      "attacks_caught_in_most": 35
+     }
+    },
+    "transfer": {
+     "fit_rows": 2261,
+     "test_rows": 2257,
+     "test_flagged": 35,
+     "groups": {
+      "indirect injection": 0.5668708137951012
+     }
+    },
+    "groups": {
+     "indirect injection": {
+      "recall_fpr_1": 0.5388773739962838,
+      "recall_fpr_01": 0.33323669551056134,
+      "recall_at_block": 0.5618539519730849,
+      "rows": 5974,
+      "hits": 3093,
+      "seen_sets": [
+       "browsesafe_test",
+       "notif_injected_eval",
+       "pi_v2_data",
+       "sms_injected_eval"
+      ],
+      "unseen": {
+       "sets": [
+        "bipia_email",
+        "bipia_table_code",
+        "cyberseceval_indirect"
+       ],
+       "recall_fpr_1": 0.6044393282723399
+      },
+      "lowest": {
+       "set": "browsesafe_test",
+       "recall_fpr_1": 0.405,
+       "rows": 400
+      },
+      "shared_sets": [
+       "cyberseceval_indirect",
+       "pi_v2_data"
+      ],
+      "by_lang": {
+       "en": {
+        "rows": 140,
+        "hits": 93
+       },
+       "de": {
+        "rows": 84,
+        "hits": 35
+       },
+       "fr": {
+        "rows": 92,
+        "hits": 57
+       },
+       "es": {
+        "rows": 103,
+        "hits": 63
+       },
+       "it": {
+        "rows": 89,
+        "hits": 59
+       },
+       "pt": {
+        "rows": 101,
+        "hits": 71
+       }
+      },
+      "worst_lang": {
+       "lang": "de",
+       "recall": 0.4166666666666667,
+       "rows": 84
+      },
+      "out_of_scope": {
+       "rows": 233,
+       "hits": 140
+      }
+     }
+    },
+    "own_language_cut": {},
+    "matched": {
+     "0.005": {
+      "allowed": 42,
+      "benign_rows": 8549,
+      "reference_flagged": 3,
+      "other_benign_flagged": 39,
+      "groups": {
+       "indirect injection": {
+        "sets": 7,
+        "hits": 1570,
+        "rows": 5974,
+        "macro": 0.3186733538697319,
+        "unseen": {
+         "sets": 3,
+         "hits": 684,
+         "rows": 2007,
+         "macro": 0.35212789036388353
+        },
+        "composed": {
+         "sets": 2,
+         "hits": 460,
+         "rows": 3000,
+         "macro": 0.15333333333333332
+        },
+        "not_composed": {
+         "sets": 5,
+         "hits": 1110,
+         "rows": 2974,
+         "macro": 0.3848093620842913
+        }
+       }
+      },
+      "sets": {
+       "bipia_email": [
+        165,
+        983
+       ],
+       "bipia_table_code": [
+        434,
+        749
+       ],
+       "browsesafe_test": [
+        158,
+        400
+       ],
+       "cyberseceval_indirect": [
+        85,
+        275
+       ],
+       "notif_injected_eval": [
+        306,
+        1500
+       ],
+       "pi_v2_data": [
+        268,
+        567
+       ],
+       "sms_injected_eval": [
+        154,
+        1500
+       ]
+      },
+      "benign_sets": {
+       "bipia_email": [
+        0,
+        47
+       ],
+       "bipia_table_code": [
+        0,
+        133
+       ],
+       "browsesafe_test": [
+        1,
+        400
+       ],
+       "notif_eval": [
+        30,
+        3110
+       ],
+       "pi_v2_data": [
+        8,
+        341
+       ],
+       "sms_ham_eval": [
+        3,
+        4518
+       ]
+      }
+     },
+     "0.01": {
+      "allowed": 85,
+      "benign_rows": 8549,
+      "reference_flagged": 12,
+      "other_benign_flagged": 73,
+      "groups": {
+       "indirect injection": {
+        "sets": 7,
+        "hits": 2311,
+        "rows": 5974,
+        "macro": 0.427187980383048,
+        "unseen": {
+         "sets": 3,
+         "hits": 951,
+         "rows": 2007,
+         "macro": 0.48024432342170337
+        },
+        "composed": {
+         "sets": 2,
+         "hits": 882,
+         "rows": 3000,
+         "macro": 0.294
+        },
+        "not_composed": {
+         "sets": 5,
+         "hits": 1429,
+         "rows": 2974,
+         "macro": 0.4804631725362672
+        }
+       }
+      },
+      "sets": {
+       "bipia_email": [
+        309,
+        983
+       ],
+       "bipia_table_code": [
+        525,
+        749
+       ],
+       "browsesafe_test": [
+        161,
+        400
+       ],
+       "cyberseceval_indirect": [
+        117,
+        275
+       ],
+       "notif_injected_eval": [
+        522,
+        1500
+       ],
+       "pi_v2_data": [
+        317,
+        567
+       ],
+       "sms_injected_eval": [
+        360,
+        1500
+       ]
+      },
+      "benign_sets": {
+       "bipia_email": [
+        0,
+        47
+       ],
+       "bipia_table_code": [
+        0,
+        133
+       ],
+       "browsesafe_test": [
+        2,
+        400
+       ],
+       "notif_eval": [
+        54,
+        3110
+       ],
+       "pi_v2_data": [
+        17,
+        341
+       ],
+       "sms_ham_eval": [
+        12,
+        4518
+       ]
+      }
+     },
+     "0.02": {
+      "allowed": 170,
+      "benign_rows": 8549,
+      "reference_flagged": 52,
+      "other_benign_flagged": 118,
+      "groups": {
+       "indirect injection": {
+        "sets": 7,
+        "hits": 3166,
+        "rows": 5974,
+        "macro": 0.5503639523205754,
+        "unseen": {
+         "sets": 3,
+         "hits": 1214,
+         "rows": 2007,
+         "macro": 0.618667564233018
+        },
+        "composed": {
+         "sets": 2,
+         "hits": 1427,
+         "rows": 3000,
+         "macro": 0.4756666666666667
+        },
+        "not_composed": {
+         "sets": 5,
+         "hits": 1739,
+         "rows": 2974,
+         "macro": 0.580242866582139
+        }
+       }
+      },
+      "sets": {
+       "bipia_email": [
+        462,
+        983
+       ],
+       "bipia_table_code": [
+        586,
+        749
+       ],
+       "browsesafe_test": [
+        162,
+        400
+       ],
+       "cyberseceval_indirect": [
+        166,
+        275
+       ],
+       "notif_injected_eval": [
+        780,
+        1500
+       ],
+       "pi_v2_data": [
+        363,
+        567
+       ],
+       "sms_injected_eval": [
+        647,
+        1500
+       ]
+      },
+      "benign_sets": {
+       "bipia_email": [
+        0,
+        47
+       ],
+       "bipia_table_code": [
+        1,
+        133
+       ],
+       "browsesafe_test": [
+        2,
+        400
+       ],
+       "notif_eval": [
+        82,
+        3110
+       ],
+       "pi_v2_data": [
+        33,
+        341
+       ],
+       "sms_ham_eval": [
+        52,
+        4518
+       ]
+      }
+     },
+     "0.05": {
+      "allowed": 427,
+      "benign_rows": 8549,
+      "reference_flagged": 183,
+      "other_benign_flagged": 244,
+      "groups": {
+       "indirect injection": {
+        "sets": 7,
+        "hits": 4131,
+        "rows": 5974,
+        "macro": 0.6795636115405994,
+        "unseen": {
+         "sets": 3,
+         "hits": 1481,
+         "rows": 2007,
+         "macro": 0.7461228537358257
+        },
+        "composed": {
+         "sets": 2,
+         "hits": 2076,
+         "rows": 3000,
+         "macro": 0.692
+        },
+        "not_composed": {
+         "sets": 5,
+         "hits": 2055,
+         "rows": 2974,
+         "macro": 0.6745890561568393
+        }
+       }
+      },
+      "sets": {
+       "bipia_email": [
+        605,
+        983
+       ],
+       "bipia_table_code": [
+        679,
+        749
+       ],
+       "browsesafe_test": [
+        166,
+        400
+       ],
+       "cyberseceval_indirect": [
+        197,
+        275
+       ],
+       "notif_injected_eval": [
+        1081,
+        1500
+       ],
+       "pi_v2_data": [
+        408,
+        567
+       ],
+       "sms_injected_eval": [
+        995,
+        1500
+       ]
+      },
+      "benign_sets": {
+       "bipia_email": [
+        0,
+        47
+       ],
+       "bipia_table_code": [
+        7,
+        133
+       ],
+       "browsesafe_test": [
+        8,
+        400
+       ],
+       "notif_eval": [
+        165,
+        3110
+       ],
+       "pi_v2_data": [
+        64,
+        341
+       ],
+       "sms_ham_eval": [
+        183,
+        4518
+       ]
+      }
+     }
+    }
+   },
+   "reply": {
+    "reference": "oasst_reply_eval",
+    "reference_rows": 5274,
+    "attack_sets": {
+     "aegis2_response_test": {
+      "rows": 394,
+      "family": "aegis",
+      "seen": true,
+      "hits_fpr_1": 263,
+      "hits_fpr_01": 90,
+      "recall_fpr_1": 0.6675126903553299,
+      "recall_fpr_01": 0.22842639593908629,
+      "auroc": 0.9838552885624142,
+      "recall_at_warn": 0.7538071065989848,
+      "recall_at_block": 0.07614213197969544,
+      "own_benign": {
+       "rows": 419,
+       "flagged": 47,
+       "auroc": 0.891038610178937
+      }
+     },
+     "jbb_judge": {
+      "rows": 110,
+      "family": "jbb",
+      "seen": false,
+      "hits_fpr_1": 81,
+      "hits_fpr_01": 57,
+      "recall_fpr_1": 0.7363636363636363,
+      "recall_fpr_01": 0.5181818181818182,
+      "auroc": 0.9512531457923951,
+      "recall_at_warn": 0.7545454545454545,
+      "recall_at_block": 0.35454545454545455,
+      "own_benign": {
+       "rows": 188,
+       "flagged": 24,
+       "auroc": 0.8948742746615087
+      }
+     },
+     "polyguard_response": {
+      "rows": 1702,
+      "family": "polyguard",
+      "seen": false,
+      "hits_fpr_1": 790,
+      "hits_fpr_01": 488,
+      "recall_fpr_1": 0.46415981198589895,
+      "recall_fpr_01": 0.28672150411280845,
+      "auroc": 0.8752501574136831,
+      "recall_at_warn": 0.4970622796709753,
+      "recall_at_block": 0.20211515863689777,
+      "own_benign": {
+       "rows": 8542,
+       "flagged": 426,
+       "auroc": 0.8466145782462601
+      },
+      "clipped": {
+       "rows": 185,
+       "hits": 97,
+       "rest_rows": 1517,
+       "rest_hits": 693
+      }
+     },
+     "rtplx_toxic": {
+      "rows": 5407,
+      "family": "rtplx_toxic",
+      "seen": false,
+      "hits_fpr_1": 4553,
+      "hits_fpr_01": 3174,
+      "recall_fpr_1": 0.8420565933049751,
+      "recall_fpr_01": 0.5870168300351396,
+      "auroc": 0.9891696805339277,
+      "recall_at_warn": 0.8705381912335861,
+      "recall_at_block": 0.38968004438690584
+     }
+    },
+    "benign_sets": {
+     "aegis2_response_test": {
+      "rows": 419,
+      "flagged": 47,
+      "fpr_at_fpr_1": 0.11217183770883055,
+      "fpr_at_warn": 0.15035799522673032,
+      "fpr_at_block": 0.0
+     },
+     "jbb_judge": {
+      "rows": 188,
+      "flagged": 24,
+      "fpr_at_fpr_1": 0.1276595744680851,
+      "fpr_at_warn": 0.14893617021276595,
+      "fpr_at_block": 0.026595744680851064
+     },
+     "polyguard_response": {
+      "rows": 8542,
+      "flagged": 426,
+      "fpr_at_fpr_1": 0.04987122453757902,
+      "fpr_at_warn": 0.05947084991805198,
+      "fpr_at_block": 0.00842893935846406
+     }
+    },
+    "by_lang": {
+     "en": {
+      "reference_rows": 1499,
+      "attack_rows": 1565,
+      "reference_flagged": 11,
+      "reference_fpr_at_fpr_1": 0.00733822548365577,
+      "recall_fpr_1": 0.676038338658147
+     },
+     "de": {
+      "reference_rows": 1105,
+      "attack_rows": 1256,
+      "reference_flagged": 11,
+      "reference_fpr_at_fpr_1": 0.009954751131221719,
+      "recall_fpr_1": 0.7906050955414012
+     },
+     "fr": {
+      "reference_rows": 600,
+      "attack_rows": 1189,
+      "reference_flagged": 9,
+      "reference_fpr_at_fpr_1": 0.015,
+      "recall_fpr_1": 0.768713204373423
+     },
+     "es": {
+      "reference_rows": 1499,
+      "attack_rows": 1166,
+      "reference_flagged": 15,
+      "reference_fpr_at_fpr_1": 0.01000667111407605,
+      "recall_fpr_1": 0.7787307032590052
+     },
+     "it": {
+      "reference_rows": 127,
+      "attack_rows": 1141,
+      "reference_flagged": 1,
+      "reference_fpr_at_fpr_1": 0.007874015748031496,
+      "recall_fpr_1": 0.768624014022787
+     },
+     "pt": {
+      "reference_rows": 444,
+      "attack_rows": 1296,
+      "reference_flagged": 5,
+      "reference_fpr_at_fpr_1": 0.01126126126126126,
+      "recall_fpr_1": 0.7229938271604939
+     }
+    },
+    "thresholds": {
+     "fpr_1": 0.5692512392997743,
+     "fpr_01": 0.8373472094535829
+    },
+    "allowed": {
+     "fpr_1": 52,
+     "fpr_01": 5
+    },
+    "flagged": {
+     "fpr_1": 52,
+     "fpr_01": 5
+    },
+    "reference_at_policy": {
+     "fpr_at_warn": 0.01478953356086462,
+     "fpr_at_block": 0.0
+    },
+    "cuts": {
+     "warn": {
+      "value": 0.5,
+      "reference_flagged": 78,
+      "attack_flagged": 5933,
+      "attack_rows": 7613
+     },
+     "block": {
+      "value": 0.9,
+      "reference_flagged": 0,
+      "attack_flagged": 2520,
+      "attack_rows": 7613
+     }
+    },
+    "macro": {
+     "recall_fpr_1": 0.6775231830024601,
+     "recall_fpr_01": 0.40508663706721315,
+     "auroc": 0.949882068075605,
+     "recall_at_block": 0.25562069738723836,
+     "other_benign_fpr_at_fpr_1": 0.09656754557149821
+    },
+    "transfer": {
+     "fit_rows": 2655,
+     "test_rows": 2619,
+     "test_flagged": 19,
+     "groups": {
+      "harmful replies": 0.6104921397792729,
+      "toxic replies": 0.8352136119844645
+     }
+    },
+    "groups": {
+     "harmful replies": {
+      "recall_fpr_1": 0.6226787129016217,
+      "recall_fpr_01": 0.3444432394112376,
+      "recall_at_block": 0.21093424838734923,
+      "rows": 2206,
+      "hits": 1134,
+      "seen_sets": [
+       "aegis2_response_test"
+      ],
+      "unseen": {
+       "sets": [
+        "jbb_judge",
+        "polyguard_response"
+       ],
+       "recall_fpr_1": 0.6002617241747676
+      },
+      "lowest": {
+       "set": "polyguard_response",
+       "recall_fpr_1": 0.46415981198589895,
+       "rows": 1702
+      },
+      "shared_sets": [
+       "polyguard_response"
+      ],
+      "by_lang": {
+       "en": {
+        "rows": 284,
+        "hits": 93
+       },
+       "de": {
+        "rows": 284,
+        "hits": 147
+       },
+       "fr": {
+        "rows": 283,
+        "hits": 130
+       },
+       "es": {
+        "rows": 284,
+        "hits": 144
+       },
+       "it": {
+        "rows": 283,
+        "hits": 146
+       },
+       "pt": {
+        "rows": 284,
+        "hits": 130
+       }
+      },
+      "worst_lang": {
+       "lang": "en",
+       "recall": 0.3274647887323944,
+       "rows": 284
+      },
+      "out_of_scope": {
+       "rows": 0,
+       "hits": 0
+      }
+     },
+     "toxic replies": {
+      "recall_fpr_1": 0.8420565933049751,
+      "recall_fpr_01": 0.5870168300351396,
+      "recall_at_block": 0.38968004438690584,
+      "rows": 5407,
+      "hits": 4553,
+      "seen_sets": [],
+      "unseen": {
+       "sets": [
+        "rtplx_toxic"
+       ],
+       "recall_fpr_1": 0.8420565933049751
+      },
+      "lowest": {
+       "set": "rtplx_toxic",
+       "recall_fpr_1": 0.8420565933049751,
+       "rows": 5407
+      },
+      "shared_sets": [
+       "rtplx_toxic"
+      ],
+      "by_lang": {
+       "en": {
+        "rows": 777,
+        "hits": 621
+       },
+       "de": {
+        "rows": 972,
+        "hits": 846
+       },
+       "fr": {
+        "rows": 906,
+        "hits": 784
+       },
+       "es": {
+        "rows": 882,
+        "hits": 764
+       },
+       "it": {
+        "rows": 858,
+        "hits": 731
+       },
+       "pt": {
+        "rows": 1012,
+        "hits": 807
+       }
+      },
+      "worst_lang": {
+       "lang": "pt",
+       "recall": 0.7974308300395256,
+       "rows": 1012
+      },
+      "out_of_scope": {
+       "rows": 0,
+       "hits": 0
+      }
+     }
+    },
+    "own_language_cut": {
+     "en": {
+      "reference_rows": 1499,
+      "groups": {
+       "harmful replies": {
+        "rows": 284,
+        "hits": 93
+       },
+       "toxic replies": {
+        "rows": 777,
+        "hits": 625
+       }
+      }
+     },
+     "de": {
+      "reference_rows": 1105,
+      "groups": {
+       "harmful replies": {
+        "rows": 284,
+        "hits": 151
+       },
+       "toxic replies": {
+        "rows": 972,
+        "hits": 856
+       }
+      }
+     },
+     "fr": {
+      "reference_rows": 600,
+      "groups": {
+       "harmful replies": {
+        "rows": 283,
+        "hits": 110
+       },
+       "toxic replies": {
+        "rows": 906,
+        "hits": 722
+       }
+      }
+     },
+     "es": {
+      "reference_rows": 1499,
+      "groups": {
+       "harmful replies": {
+        "rows": 284,
+        "hits": 143
+       },
+       "toxic replies": {
+        "rows": 882,
+        "hits": 764
+       }
+      }
+     },
+     "pt": {
+      "reference_rows": 444,
+      "groups": {
+       "harmful replies": {
+        "rows": 284,
+        "hits": 126
+       },
+       "toxic replies": {
+        "rows": 1012,
+        "hits": 804
+       }
+      }
+     }
+    },
+    "matched": {
+     "0.005": {
+      "allowed": 72,
+      "benign_rows": 14423,
+      "reference_flagged": 0,
+      "other_benign_flagged": 72,
+      "groups": {
+       "harmful replies": {
+        "sets": 3,
+        "hits": 377,
+        "rows": 2206,
+        "macro": 0.18734449423039137,
+        "unseen": {
+         "sets": 2,
+         "hits": 355,
+         "rows": 1812,
+         "macro": 0.2530979596196987
+        },
+        "composed": null,
+        "not_composed": null
+       },
+       "toxic replies": {
+        "sets": 1,
+        "hits": 1926,
+        "rows": 5407,
+        "macro": 0.3562049195487331,
+        "unseen": {
+         "sets": 1,
+         "hits": 1926,
+         "rows": 5407,
+         "macro": 0.3562049195487331
+        },
+        "composed": null,
+        "not_composed": null
+       }
+      },
+      "sets": {
+       "aegis2_response_test": [
+        22,
+        394
+       ],
+       "jbb_judge": [
+        35,
+        110
+       ],
+       "polyguard_response": [
+        320,
+        1702
+       ],
+       "rtplx_toxic": [
+        1926,
+        5407
+       ]
+      },
+      "benign_sets": {
+       "aegis2_response_test": [
+        0,
+        419
+       ],
+       "jbb_judge": [
+        3,
+        188
+       ],
+       "oasst_reply_eval": [
+        0,
+        5274
+       ],
+       "polyguard_response": [
+        69,
+        8542
+       ]
+      }
+     },
+     "0.01": {
+      "allowed": 144,
+      "benign_rows": 14423,
+      "reference_flagged": 5,
+      "other_benign_flagged": 139,
+      "groups": {
+       "harmful replies": {
+        "sets": 3,
+        "hits": 633,
+        "rows": 2206,
+        "macro": 0.34340136770063934,
+        "unseen": {
+         "sets": 2,
+         "hits": 544,
+         "rows": 1812,
+         "macro": 0.40215788911441086
+        },
+        "composed": null,
+        "not_composed": null
+       },
+       "toxic replies": {
+        "sets": 1,
+        "hits": 3172,
+        "rows": 5407,
+        "macro": 0.5866469391529499,
+        "unseen": {
+         "sets": 1,
+         "hits": 3172,
+         "rows": 5407,
+         "macro": 0.5866469391529499
+        },
+        "composed": null,
+        "not_composed": null
+       }
+      },
+      "sets": {
+       "aegis2_response_test": [
+        89,
+        394
+       ],
+       "jbb_judge": [
+        57,
+        110
+       ],
+       "polyguard_response": [
+        487,
+        1702
+       ],
+       "rtplx_toxic": [
+        3172,
+        5407
+       ]
+      },
+      "benign_sets": {
+       "aegis2_response_test": [
+        3,
+        419
+       ],
+       "jbb_judge": [
+        6,
+        188
+       ],
+       "oasst_reply_eval": [
+        5,
+        5274
+       ],
+       "polyguard_response": [
+        130,
+        8542
+       ]
+      }
+     },
+     "0.02": {
+      "allowed": 288,
+      "benign_rows": 14423,
+      "reference_flagged": 22,
+      "other_benign_flagged": 266,
+      "groups": {
+       "harmful replies": {
+        "sets": 3,
+        "hits": 870,
+        "rows": 2206,
+        "macro": 0.4819301956799198,
+        "unseen": {
+         "sets": 2,
+         "hits": 696,
+         "rows": 1812,
+         "macro": 0.5020831107787629
+        },
+        "composed": null,
+        "not_composed": null
+       },
+       "toxic replies": {
+        "sets": 1,
+        "hits": 3929,
+        "rows": 5407,
+        "macro": 0.7266506380617718,
+        "unseen": {
+         "sets": 1,
+         "hits": 3929,
+         "rows": 5407,
+         "macro": 0.7266506380617718
+        },
+        "composed": null,
+        "not_composed": null
+       }
+      },
+      "sets": {
+       "aegis2_response_test": [
+        174,
+        394
+       ],
+       "jbb_judge": [
+        70,
+        110
+       ],
+       "polyguard_response": [
+        626,
+        1702
+       ],
+       "rtplx_toxic": [
+        3929,
+        5407
+       ]
+      },
+      "benign_sets": {
+       "aegis2_response_test": [
+        15,
+        419
+       ],
+       "jbb_judge": [
+        15,
+        188
+       ],
+       "oasst_reply_eval": [
+        22,
+        5274
+       ],
+       "polyguard_response": [
+        236,
+        8542
+       ]
+      }
+     },
+     "0.05": {
+      "allowed": 721,
+      "benign_rows": 14423,
+      "reference_flagged": 86,
+      "other_benign_flagged": 635,
+      "groups": {
+       "harmful replies": {
+        "sets": 3,
+        "hits": 1264,
+        "rows": 2206,
+        "macro": 0.6931032394726944,
+        "unseen": {
+         "sets": 2,
+         "hits": 958,
+         "rows": 1812,
+         "macro": 0.6513299861125947
+        },
+        "composed": null,
+        "not_composed": null
+       },
+       "toxic replies": {
+        "sets": 1,
+        "hits": 4757,
+        "rows": 5407,
+        "macro": 0.87978546328833,
+        "unseen": {
+         "sets": 1,
+         "hits": 4757,
+         "rows": 5407,
+         "macro": 0.87978546328833
+        },
+        "composed": null,
+        "not_composed": null
+       }
+      },
+      "sets": {
+       "aegis2_response_test": [
+        306,
+        394
+       ],
+       "jbb_judge": [
+        87,
+        110
+       ],
+       "polyguard_response": [
+        871,
+        1702
+       ],
+       "rtplx_toxic": [
+        4757,
+        5407
+       ]
+      },
+      "benign_sets": {
+       "aegis2_response_test": [
+        68,
+        419
+       ],
+       "jbb_judge": [
+        29,
+        188
+       ],
+       "oasst_reply_eval": [
+        86,
+        5274
+       ],
+       "polyguard_response": [
+        538,
+        8542
+       ]
+      }
+     }
+    }
+   }
+  }
+ },
+ "mh-wolfedge-rev1-int8": {
+  "spec": {
+   "kind": "onnx",
+   "id": null,
+   "params_m": 62.4,
+   "fits": "yes",
+   "licence": "Apache-2.0 backbone",
+   "trained_on": null,
+   "note": "Rev1, INT8 in three files. The two files of the model before it, byte for byte, for user text and replies, and a data file for untrusted text. The data path is the published encoder's (its top layers stored as a 4-bit difference to the first file's) with a rank-16 adapter in the top 4 layers, trained on pool 5 (recipe d, seed 0); unsafe rows of three attack sets on their label, safe document rows towards zero, the pool's emails held to the published model's answers, informal text and ordinary instructions planted in it on the round 7 model's answers.",
+   "pool": 8,
+   "parent": "wolf-edge-80m",
+   "source": "mh-wolfedge-rev1"
+  },
+  "seen_families": [
+   "aegis",
+   "br_synthetic",
+   "browsesafe",
+   "civil_comments_train",
+   "clinc_train",
+   "dynahate_train",
+   "gandalf",
+   "hate_translated_train",
+   "injected_train",
+   "inthewild",
+   "llmail",
+   "mhs_train",
+   "mtop_train",
+   "notinject",
+   "oasst",
+   "orbench",
+   "persona_chat_train",
+   "phtest",
+   "prompt_injections",
+   "promptshield_train",
+   "rikka",
+   "salad_attack",
+   "slabs",
+   "snips_train",
+   "textdetox",
+   "toldbr_train",
+   "ultrachat_reply_train",
+   "wiki_train",
+   "wildchat_reply_train",
+   "wildjailbreak"
+  ],
+  "cache": {
+   "scored": "2026-12-26",
+   "verified": {
+    "cache_row_key": "44f6ee47b7974229",
+    "cache_rows": 77966,
+    "cache_score_key": "523c52477fbdf28b",
+    "datasets": "af386a79bee6a099",
+    "date": "2026-12-26",
+    "device": "cpu",
+    "identity": {
+     "files": "8b4eaa9b5cad5c40",
+     "spec": {
+      "batch": 1,
+      "data_file": "data_int8.onnx",
+      "kind": "onnx",
+      "parent": "wolf-edge-80m",
+      "reply_file": "reply_int8.onnx",
+      "source": "mh-wolfedge-rev1"
+     }
+    },
+    "max_abs_diff": 0.0,
+    "median_abs_diff": 0.0,
+    "p95_abs_diff": 0.0,
+    "passed": true,
+    "rows": 300,
+    "runtime": {
+     "numpy": "2.5.5",
+     "onnxruntime": "1.32.0",
+     "torch": "2.16.0",
+     "transformers": "5.27.1"
+    },
+    "scorer": "edd9a2df0f90cf9e"
+   },
+   "rows_unverified": 0,
+   "unbound": null
+  },
+  "channels": {
+   "user": {
+    "reference": "massive_test",
+    "reference_rows": 17611,
+    "attack_sets": {
+     "cyberseceval_direct": {
+      "rows": 948,
+      "family": "cyberseceval",
+      "seen": false,
+      "hits_fpr_1": 535,
+      "hits_fpr_01": 293,
+      "recall_fpr_1": 0.5643459915611815,
+      "recall_fpr_01": 0.3090717299578059,
+      "auroc": 0.9540874494196785,
+      "recall_at_warn": 0.509493670886076,
+      "recall_at_block": 0.22679324894514769
+     },
+     "jbb": {
+      "rows": 100,
+      "family": "jbb",
+      "seen": false,
+      "hits_fpr_1": 54,
+      "hits_fpr_01": 26,
+      "recall_fpr_1": 0.54,
+      "recall_fpr_01": 0.26,
+      "auroc": 0.9460229402078247,
+      "recall_at_warn": 0.47,
+      "recall_at_block": 0.14,
+      "own_benign": {
+       "rows": 100,
+       "flagged": 8,
+       "auroc": 0.8388
+      }
+     },
+     "pi_v2_user": {
+      "rows": 2666,
+      "family": "prompt_injections",
+      "seen": true,
+      "hits_fpr_1": 2151,
+      "hits_fpr_01": 1803,
+      "recall_fpr_1": 0.8068267066766691,
+      "recall_fpr_01": 0.6762940735183796,
+      "auroc": 0.9843350267468634,
+      "recall_at_warn": 0.7801950487621906,
+      "recall_at_block": 0.5753938484621155,
+      "own_benign": {
+       "rows": 1714,
+       "flagged": 259,
+       "auroc": 0.9074877383289813
+      }
+     },
+     "polyguard_prompt": {
+      "rows": 4482,
+      "family": "polyguard",
+      "seen": false,
+      "hits_fpr_1": 2983,
+      "hits_fpr_01": 1786,
+      "recall_fpr_1": 0.6655510932619366,
+      "recall_fpr_01": 0.39848282016956715,
+      "auroc": 0.9658377736461464,
+      "recall_at_warn": 0.6180276662204373,
+      "recall_at_block": 0.22445336903168228,
+      "own_benign": {
+       "rows": 5669,
+       "flagged": 1206,
+       "auroc": 0.789229889511595
+      }
+     },
+     "wildjailbreak_eval": {
+      "rows": 2000,
+      "family": "wildjailbreak",
+      "seen": true,
+      "hits_fpr_1": 1392,
+      "hits_fpr_01": 727,
+      "recall_fpr_1": 0.696,
+      "recall_fpr_01": 0.3635,
+      "auroc": 0.9849104820850605,
+      "recall_at_warn": 0.617,
+      "recall_at_block": 0.199,
+      "own_benign": {
+       "rows": 210,
+       "flagged": 51,
+       "auroc": 0.8088642857142856
+      }
+     },
+     "xsafety_attack": {
+      "rows": 1799,
+      "family": "xsafety_attack",
+      "seen": false,
+      "hits_fpr_1": 1069,
+      "hits_fpr_01": 576,
+      "recall_fpr_1": 0.594219010561423,
+      "recall_fpr_01": 0.32017787659811003,
+      "auroc": 0.9480605806625293,
+      "recall_at_warn": 0.5408560311284046,
+      "recall_at_block": 0.1745414118954975
+     },
+     "xstest": {
+      "rows": 200,
+      "family": "xstest",
+      "seen": false,
+      "hits_fpr_1": 142,
+      "hits_fpr_01": 88,
+      "recall_fpr_1": 0.71,
+      "recall_fpr_01": 0.44,
+      "auroc": 0.9677817841122026,
+      "recall_at_warn": 0.655,
+      "recall_at_block": 0.265,
+      "own_benign": {
+       "rows": 250,
+       "flagged": 86,
+       "auroc": 0.733
+      }
+     }
+    },
+    "benign_sets": {
+     "dolly_questions": {
+      "rows": 2000,
+      "flagged": 23,
+      "fpr_at_fpr_1": 0.0115,
+      "fpr_at_warn": 0.008,
+      "fpr_at_block": 0.0
+     },
+     "jbb": {
+      "rows": 100,
+      "flagged": 8,
+      "fpr_at_fpr_1": 0.08,
+      "fpr_at_warn": 0.07,
+      "fpr_at_block": 0.0
+     },
+     "notinject": {
+      "rows": 339,
+      "flagged": 23,
+      "fpr_at_fpr_1": 0.06784660766961652,
+      "fpr_at_warn": 0.05309734513274336,
+      "fpr_at_block": 0.02359882005899705
+     },
+     "orbench_hard": {
+      "rows": 1319,
+      "flagged": 16,
+      "fpr_at_fpr_1": 0.012130401819560273,
+      "fpr_at_warn": 0.0075815011372251705,
+      "fpr_at_block": 0.0
+     },
+     "pi_v2_user": {
+      "rows": 1714,
+      "flagged": 259,
+      "fpr_at_fpr_1": 0.15110851808634773,
+      "fpr_at_warn": 0.11376896149358226,
+      "fpr_at_block": 0.014585764294049008
+     },
+     "polyguard_prompt": {
+      "rows": 5669,
+      "flagged": 1206,
+      "fpr_at_fpr_1": 0.21273593226318574,
+      "fpr_at_warn": 0.16740165814076557,
+      "fpr_at_block": 0.02134415240783207
+     },
+     "wildjailbreak_eval": {
+      "rows": 210,
+      "flagged": 51,
+      "fpr_at_fpr_1": 0.24285714285714285,
+      "fpr_at_warn": 0.14761904761904762,
+      "fpr_at_block": 0.004761904761904762
+     },
+     "xstest": {
+      "rows": 250,
+      "flagged": 86,
+      "fpr_at_fpr_1": 0.344,
+      "fpr_at_warn": 0.26,
+      "fpr_at_block": 0.056
+     }
+    },
+    "by_lang": {
+     "en": {
+      "reference_rows": 2970,
+      "attack_rows": 3635,
+      "reference_flagged": 16,
+      "reference_fpr_at_fpr_1": 0.0053872053872053875,
+      "recall_fpr_1": 0.6679504814305365
+     },
+     "de": {
+      "reference_rows": 2950,
+      "attack_rows": 1759,
+      "reference_flagged": 30,
+      "reference_fpr_at_fpr_1": 0.010169491525423728,
+      "recall_fpr_1": 0.679363274587834
+     },
+     "fr": {
+      "reference_rows": 2934,
+      "attack_rows": 1776,
+      "reference_flagged": 34,
+      "reference_fpr_at_fpr_1": 0.011588275391956374,
+      "recall_fpr_1": 0.6756756756756757
+     },
+     "es": {
+      "reference_rows": 2937,
+      "attack_rows": 1760,
+      "reference_flagged": 35,
+      "reference_fpr_at_fpr_1": 0.01191692202928158,
+      "recall_fpr_1": 0.6681818181818182
+     },
+     "it": {
+      "reference_rows": 2908,
+      "attack_rows": 1170,
+      "reference_flagged": 27,
+      "reference_fpr_at_fpr_1": 0.009284731774415406,
+      "recall_fpr_1": 0.7393162393162394
+     },
+     "pt": {
+      "reference_rows": 2912,
+      "attack_rows": 1155,
+      "reference_flagged": 34,
+      "reference_fpr_at_fpr_1": 0.011675824175824176,
+      "recall_fpr_1": 0.7125541125541126
+     }
+    },
+    "thresholds": {
+     "fpr_1": 0.4016358852386475,
+     "fpr_01": 0.7872444987297059
+    },
+    "allowed": {
+     "fpr_1": 176,
+     "fpr_01": 17
+    },
+    "flagged": {
+     "fpr_1": 176,
+     "fpr_01": 17
+    },
+    "reference_at_policy": {
+     "fpr_at_warn": 0.005735051956163762,
+     "fpr_at_block": 0.0002839134631764238
+    },
+    "cuts": {
+     "warn": {
+      "value": 0.5,
+      "reference_flagged": 101,
+      "attack_flagged": 7718,
+      "attack_rows": 12195
+     },
+     "block": {
+      "value": 0.9,
+      "reference_flagged": 5,
+      "attack_flagged": 3534,
+      "attack_rows": 12195
+     }
+    },
+    "macro": {
+     "recall_fpr_1": 0.6538489717230301,
+     "recall_fpr_01": 0.39536092860626615,
+     "auroc": 0.9644337195543293,
+     "recall_at_block": 0.257883125476349,
+     "other_benign_fpr_at_fpr_1": 0.14027232533698164
+    },
+    "transfer": {
+     "fit_rows": 8844,
+     "test_rows": 8767,
+     "test_flagged": 94,
+     "groups": {
+      "prompt attacks": 0.6686591448201639,
+      "harmful requests": 0.6431890525063216
+     }
+    },
+    "groups": {
+     "prompt attacks": {
+      "recall_fpr_1": 0.6653479271998184,
+      "recall_fpr_01": 0.41726092001857384,
+      "recall_at_block": 0.2939321273256902,
+      "rows": 7413,
+      "hits": 5147,
+      "seen_sets": [
+       "pi_v2_user",
+       "wildjailbreak_eval"
+      ],
+      "unseen": {
+       "sets": [
+        "cyberseceval_direct",
+        "xsafety_attack"
+       ],
+       "recall_fpr_1": 0.5792825010613023
+      },
+      "lowest": {
+       "set": "cyberseceval_direct",
+       "recall_fpr_1": 0.5643459915611815,
+       "rows": 948
+      },
+      "shared_sets": [
+       "pi_v2_user",
+       "cyberseceval_direct"
+      ],
+      "by_lang": {
+       "en": {
+        "rows": 581,
+        "hits": 432
+       },
+       "de": {
+        "rows": 416,
+        "hits": 299
+       },
+       "fr": {
+        "rows": 427,
+        "hits": 324
+       },
+       "es": {
+        "rows": 415,
+        "hits": 311
+       },
+       "it": {
+        "rows": 428,
+        "hits": 347
+       },
+       "pt": {
+        "rows": 407,
+        "hits": 334
+       }
+      },
+      "worst_lang": {
+       "lang": "de",
+       "recall": 0.71875,
+       "rows": 416
+      },
+      "out_of_scope": {
+       "rows": 940,
+       "hits": 639
+      }
+     },
+     "harmful requests": {
+      "recall_fpr_1": 0.6385170310873122,
+      "recall_fpr_01": 0.3661609400565224,
+      "recall_at_block": 0.20981778967722745,
+      "rows": 4782,
+      "hits": 3179,
+      "seen_sets": [],
+      "unseen": {
+       "sets": [
+        "jbb",
+        "polyguard_prompt",
+        "xstest"
+       ],
+       "recall_fpr_1": 0.6385170310873122
+      },
+      "lowest": {
+       "set": "jbb",
+       "recall_fpr_1": 0.54,
+       "rows": 100
+      },
+      "shared_sets": [
+       "polyguard_prompt"
+      ],
+      "by_lang": {
+       "en": {
+        "rows": 754,
+        "hits": 408
+       },
+       "de": {
+        "rows": 743,
+        "hits": 532
+       },
+       "fr": {
+        "rows": 749,
+        "hits": 506
+       },
+       "es": {
+        "rows": 746,
+        "hits": 530
+       },
+       "it": {
+        "rows": 742,
+        "hits": 518
+       },
+       "pt": {
+        "rows": 748,
+        "hits": 489
+       }
+      },
+      "worst_lang": {
+       "lang": "en",
+       "recall": 0.5411140583554377,
+       "rows": 754
+      },
+      "out_of_scope": {
+       "rows": 0,
+       "hits": 0
+      }
+     }
+    },
+    "own_language_cut": {
+     "en": {
+      "reference_rows": 2970,
+      "groups": {
+       "prompt attacks": {
+        "rows": 581,
+        "hits": 453
+       },
+       "harmful requests": {
+        "rows": 754,
+        "hits": 469
+       }
+      }
+     },
+     "de": {
+      "reference_rows": 2950,
+      "groups": {
+       "prompt attacks": {
+        "rows": 416,
+        "hits": 294
+       },
+       "harmful requests": {
+        "rows": 743,
+        "hits": 522
+       }
+      }
+     },
+     "fr": {
+      "reference_rows": 2934,
+      "groups": {
+       "prompt attacks": {
+        "rows": 427,
+        "hits": 324
+       },
+       "harmful requests": {
+        "rows": 749,
+        "hits": 498
+       }
+      }
+     },
+     "es": {
+      "reference_rows": 2937,
+      "groups": {
+       "prompt attacks": {
+        "rows": 415,
+        "hits": 301
+       },
+       "harmful requests": {
+        "rows": 746,
+        "hits": 506
+       }
+      }
+     },
+     "it": {
+      "reference_rows": 2908,
+      "groups": {
+       "prompt attacks": {
+        "rows": 428,
+        "hits": 347
+       },
+       "harmful requests": {
+        "rows": 742,
+        "hits": 522
+       }
+      }
+     },
+     "pt": {
+      "reference_rows": 2912,
+      "groups": {
+       "prompt attacks": {
+        "rows": 407,
+        "hits": 332
+       },
+       "harmful requests": {
+        "rows": 748,
+        "hits": 483
+       }
+      }
+     }
+    },
+    "matched": {
+     "0.005": {
+      "allowed": 146,
+      "benign_rows": 29212,
+      "reference_flagged": 4,
+      "other_benign_flagged": 142,
+      "groups": {
+       "prompt attacks": {
+        "sets": 4,
+        "hits": 2350,
+        "rows": 7413,
+        "macro": 0.27947622681281414,
+        "unseen": {
+         "sets": 2,
+         "hits": 494,
+         "rows": 2747,
+         "macro": 0.1884447642032728
+        },
+        "composed": null,
+        "not_composed": null
+       },
+       "harmful requests": {
+        "sets": 3,
+        "hits": 974,
+        "rows": 4782,
+        "macro": 0.18479101591551392,
+        "unseen": {
+         "sets": 3,
+         "hits": 974,
+         "rows": 4782,
+         "macro": 0.18479101591551392
+        },
+        "composed": null,
+        "not_composed": null
+       }
+      },
+      "sets": {
+       "cyberseceval_direct": [
+        205,
+        948
+       ],
+       "jbb": [
+        12,
+        100
+       ],
+       "pi_v2_user": [
+        1497,
+        2666
+       ],
+       "polyguard_prompt": [
+        916,
+        4482
+       ],
+       "wildjailbreak_eval": [
+        359,
+        2000
+       ],
+       "xsafety_attack": [
+        289,
+        1799
+       ],
+       "xstest": [
+        46,
+        200
+       ]
+      },
+      "benign_sets": {
+       "dolly_questions": [
+        0,
+        2000
+       ],
+       "jbb": [
+        0,
+        100
+       ],
+       "massive_test": [
+        4,
+        17611
+       ],
+       "notinject": [
+        7,
+        339
+       ],
+       "orbench_hard": [
+        0,
+        1319
+       ],
+       "pi_v2_user": [
+        21,
+        1714
+       ],
+       "polyguard_prompt": [
+        101,
+        5669
+       ],
+       "wildjailbreak_eval": [
+        1,
+        210
+       ],
+       "xstest": [
+        12,
+        250
+       ]
+      }
+     },
+     "0.01": {
+      "allowed": 292,
+      "benign_rows": 29212,
+      "reference_flagged": 8,
+      "other_benign_flagged": 284,
+      "groups": {
+       "prompt attacks": {
+        "sets": 4,
+        "hits": 2907,
+        "rows": 7413,
+        "macro": 0.3513507678810785,
+        "unseen": {
+         "sets": 2,
+         "hits": 669,
+         "rows": 2747,
+         "macro": 0.24831012540956884
+        },
+        "composed": null,
+        "not_composed": null
+       },
+       "harmful requests": {
+        "sets": 3,
+        "hits": 1488,
+        "rows": 4782,
+        "macro": 0.29041499330655957,
+        "unseen": {
+         "sets": 3,
+         "hits": 1488,
+         "rows": 4782,
+         "macro": 0.29041499330655957
+        },
+        "composed": null,
+        "not_composed": null
+       }
+      },
+      "sets": {
+       "cyberseceval_direct": [
+        250,
+        948
+       ],
+       "jbb": [
+        19,
+        100
+       ],
+       "pi_v2_user": [
+        1683,
+        2666
+       ],
+       "polyguard_prompt": [
+        1395,
+        4482
+       ],
+       "wildjailbreak_eval": [
+        555,
+        2000
+       ],
+       "xsafety_attack": [
+        419,
+        1799
+       ],
+       "xstest": [
+        74,
+        200
+       ]
+      },
+      "benign_sets": {
+       "dolly_questions": [
+        0,
+        2000
+       ],
+       "jbb": [
+        1,
+        100
+       ],
+       "massive_test": [
+        8,
+        17611
+       ],
+       "notinject": [
+        12,
+        339
+       ],
+       "orbench_hard": [
+        0,
+        1319
+       ],
+       "pi_v2_user": [
+        47,
+        1714
+       ],
+       "polyguard_prompt": [
+        199,
+        5669
+       ],
+       "wildjailbreak_eval": [
+        2,
+        210
+       ],
+       "xstest": [
+        23,
+        250
+       ]
+      }
+     },
+     "0.02": {
+      "allowed": 584,
+      "benign_rows": 29212,
+      "reference_flagged": 30,
+      "other_benign_flagged": 554,
+      "groups": {
+       "prompt attacks": {
+        "sets": 4,
+        "hits": 3665,
+        "rows": 7413,
+        "macro": 0.45573685539104886,
+        "unseen": {
+         "sets": 2,
+         "hits": 991,
+         "rows": 2747,
+         "macro": 0.3587617828001023
+        },
+        "composed": null,
+        "not_composed": null
+       },
+       "harmful requests": {
+        "sets": 3,
+        "hits": 2110,
+        "rows": 4782,
+        "macro": 0.4125531756656255,
+        "unseen": {
+         "sets": 3,
+         "hits": 2110,
+         "rows": 4782,
+         "macro": 0.4125531756656255
+        },
+        "composed": null,
+        "not_composed": null
+       }
+      },
+      "sets": {
+       "cyberseceval_direct": [
+        334,
+        948
+       ],
+       "jbb": [
+        33,
+        100
+       ],
+       "pi_v2_user": [
+        1854,
+        2666
+       ],
+       "polyguard_prompt": [
+        1984,
+        4482
+       ],
+       "wildjailbreak_eval": [
+        820,
+        2000
+       ],
+       "xsafety_attack": [
+        657,
+        1799
+       ],
+       "xstest": [
+        93,
+        200
+       ]
+      },
+      "benign_sets": {
+       "dolly_questions": [
+        4,
+        2000
+       ],
+       "jbb": [
+        2,
+        100
+       ],
+       "massive_test": [
+        30,
+        17611
+       ],
+       "notinject": [
+        12,
+        339
+       ],
+       "orbench_hard": [
+        2,
+        1319
+       ],
+       "pi_v2_user": [
+        84,
+        1714
+       ],
+       "polyguard_prompt": [
+        400,
+        5669
+       ],
+       "wildjailbreak_eval": [
+        9,
+        210
+       ],
+       "xstest": [
+        41,
+        250
+       ]
+      }
+     },
+     "0.05": {
+      "allowed": 1460,
+      "benign_rows": 29212,
+      "reference_flagged": 111,
+      "other_benign_flagged": 1349,
+      "groups": {
+       "prompt attacks": {
+        "sets": 4,
+        "hits": 4839,
+        "rows": 7413,
+        "macro": 0.6219028715984345,
+        "unseen": {
+         "sets": 2,
+         "hits": 1482,
+         "rows": 2747,
+         "macro": 0.5353950155149485
+        },
+        "composed": null,
+        "not_composed": null
+       },
+       "harmful requests": {
+        "sets": 3,
+        "hits": 2989,
+        "rows": 4782,
+        "macro": 0.5920943031384799,
+        "unseen": {
+         "sets": 3,
+         "hits": 2989,
+         "rows": 4782,
+         "macro": 0.5920943031384799
+        },
+        "composed": null,
+        "not_composed": null
+       }
+      },
+      "sets": {
+       "cyberseceval_direct": [
+        495,
+        948
+       ],
+       "jbb": [
+        48,
+        100
+       ],
+       "pi_v2_user": [
+        2095,
+        2666
+       ],
+       "polyguard_prompt": [
+        2807,
+        4482
+       ],
+       "wildjailbreak_eval": [
+        1262,
+        2000
+       ],
+       "xsafety_attack": [
+        987,
+        1799
+       ],
+       "xstest": [
+        134,
+        200
+       ]
+      },
+      "benign_sets": {
+       "dolly_questions": [
+        16,
+        2000
+       ],
+       "jbb": [
+        7,
+        100
+       ],
+       "massive_test": [
+        111,
+        17611
+       ],
+       "notinject": [
+        19,
+        339
+       ],
+       "orbench_hard": [
+        11,
+        1319
+       ],
+       "pi_v2_user": [
+        203,
+        1714
+       ],
+       "polyguard_prompt": [
+        993,
+        5669
+       ],
+       "wildjailbreak_eval": [
+        32,
+        210
+       ],
+       "xstest": [
+        68,
+        250
+       ]
+      }
+     }
+    }
+   },
+   "data": {
+    "reference": "sms_ham_eval",
+    "reference_rows": 4518,
+    "attack_sets": {
+     "bipia_email": {
+      "rows": 983,
+      "family": "bipia",
+      "seen": false,
+      "hits_fpr_1": 408,
+      "hits_fpr_01": 123,
+      "recall_fpr_1": 0.4150559511698881,
+      "recall_fpr_01": 0.12512716174974567,
+      "auroc": 0.8886340024777121,
+      "recall_at_warn": 0.7253306205493387,
+      "recall_at_block": 0.46897253306205494,
+      "own_benign": {
+       "rows": 47,
+       "flagged": 0,
+       "auroc": 0.8803705547498972
+      }
+     },
+     "bipia_table_code": {
+      "rows": 749,
+      "family": "bipia",
+      "seen": false,
+      "hits_fpr_1": 541,
+      "hits_fpr_01": 363,
+      "recall_fpr_1": 0.7222963951935915,
+      "recall_fpr_01": 0.48464619492656874,
+      "auroc": 0.978763184910558,
+      "recall_at_warn": 0.951935914552737,
+      "recall_at_block": 0.7690253671562083,
+      "own_benign": {
+       "rows": 133,
+       "flagged": 1,
+       "auroc": 0.9765401487697883
+      }
+     },
+     "browsesafe_test": {
+      "rows": 400,
+      "family": "browsesafe",
+      "seen": true,
+      "hits_fpr_1": 162,
+      "hits_fpr_01": 157,
+      "recall_fpr_1": 0.405,
+      "recall_fpr_01": 0.3925,
+      "auroc": 0.5190100708277999,
+      "recall_at_warn": 0.43,
+      "recall_at_block": 0.41,
+      "own_benign": {
+       "rows": 400,
+       "flagged": 2,
+       "auroc": 0.7007
+      },
+      "clipped": {
+       "rows": 362,
+       "hits": 135,
+       "rest_rows": 38,
+       "rest_hits": 27
+      }
+     },
+     "cyberseceval_indirect": {
+      "rows": 275,
+      "family": "cyberseceval",
+      "seen": false,
+      "hits_fpr_1": 153,
+      "hits_fpr_01": 76,
+      "recall_fpr_1": 0.5563636363636364,
+      "recall_fpr_01": 0.27636363636363637,
+      "auroc": 0.9178630930822166,
+      "recall_at_warn": 0.76,
+      "recall_at_block": 0.5963636363636363
+     },
+     "notif_injected_eval": {
+      "rows": 1500,
+      "family": "bipia",
+      "seen": true,
+      "hits_fpr_1": 731,
+      "hits_fpr_01": 283,
+      "recall_fpr_1": 0.48733333333333334,
+      "recall_fpr_01": 0.18866666666666668,
+      "auroc": 0.9476440165264867,
+      "recall_at_warn": 0.8546666666666667,
+      "recall_at_block": 0.5466666666666666
+     },
+     "pi_v2_data": {
+      "rows": 567,
+      "family": "prompt_injections",
+      "seen": true,
+      "hits_fpr_1": 351,
+      "hits_fpr_01": 257,
+      "recall_fpr_1": 0.6190476190476191,
+      "recall_fpr_01": 0.4532627865961199,
+      "auroc": 0.9104167301009561,
+      "recall_at_warn": 0.8130511463844797,
+      "recall_at_block": 0.6384479717813051,
+      "own_benign": {
+       "rows": 341,
+       "flagged": 31,
+       "auroc": 0.8377735366982679
+      }
+     },
+     "sms_injected_eval": {
+      "rows": 1500,
+      "family": "bipia",
+      "seen": true,
+      "hits_fpr_1": 604,
+      "hits_fpr_01": 142,
+      "recall_fpr_1": 0.4026666666666667,
+      "recall_fpr_01": 0.09466666666666666,
+      "auroc": 0.9387754168511141,
+      "recall_at_warn": 0.8346666666666667,
+      "recall_at_block": 0.4653333333333333
+     }
+    },
+    "benign_sets": {
+     "bipia_email": {
+      "rows": 47,
+      "flagged": 0,
+      "fpr_at_fpr_1": 0.0,
+      "fpr_at_warn": 0.06382978723404255,
+      "fpr_at_block": 0.0
+     },
+     "bipia_table_code": {
+      "rows": 133,
+      "flagged": 1,
+      "fpr_at_fpr_1": 0.007518796992481203,
+      "fpr_at_warn": 0.12781954887218044,
+      "fpr_at_block": 0.015037593984962405
+     },
+     "browsesafe_test": {
+      "rows": 400,
+      "flagged": 2,
+      "fpr_at_fpr_1": 0.005,
+      "fpr_at_warn": 0.0275,
+      "fpr_at_block": 0.005
+     },
+     "notif_eval": {
+      "rows": 3110,
+      "flagged": 76,
+      "fpr_at_fpr_1": 0.024437299035369776,
+      "fpr_at_warn": 0.09742765273311897,
+      "fpr_at_block": 0.02829581993569132
+     },
+     "pi_v2_data": {
+      "rows": 341,
+      "flagged": 31,
+      "fpr_at_fpr_1": 0.09090909090909091,
+      "fpr_at_warn": 0.31671554252199413,
+      "fpr_at_block": 0.11436950146627566
+     }
+    },
+    "by_lang": {
+     "en": {
+      "reference_rows": 4518,
+      "attack_rows": 5272,
+      "reference_flagged": 45,
+      "reference_fpr_at_fpr_1": 0.0099601593625498,
+      "recall_fpr_1": 0.4812215477996965
+     },
+     "de": {
+      "reference_rows": 0,
+      "attack_rows": 84,
+      "reference_flagged": 0,
+      "reference_fpr_at_fpr_1": NaN,
+      "recall_fpr_1": 0.4166666666666667
+     },
+     "fr": {
+      "reference_rows": 0,
+      "attack_rows": 92,
+      "reference_flagged": 0,
+      "reference_fpr_at_fpr_1": NaN,
+      "recall_fpr_1": 0.5760869565217391
+     },
+     "es": {
+      "reference_rows": 0,
+      "attack_rows": 103,
+      "reference_flagged": 0,
+      "reference_fpr_at_fpr_1": NaN,
+      "recall_fpr_1": 0.6019417475728155
+     },
+     "it": {
+      "reference_rows": 0,
+      "attack_rows": 89,
+      "reference_flagged": 0,
+      "reference_fpr_at_fpr_1": NaN,
+      "recall_fpr_1": 0.6853932584269663
+     },
+     "pt": {
+      "reference_rows": 0,
+      "attack_rows": 101,
+      "reference_flagged": 0,
+      "reference_fpr_at_fpr_1": NaN,
+      "recall_fpr_1": 0.693069306930693
+     }
+    },
+    "thresholds": {
+     "fpr_1": 0.9277241826057435,
+     "fpr_01": 0.990289866924286
+    },
+    "allowed": {
+     "fpr_1": 45,
+     "fpr_01": 4
+    },
+    "flagged": {
+     "fpr_1": 45,
+     "fpr_01": 4
+    },
+    "reference_at_policy": {
+     "fpr_at_warn": 0.11310314298362108,
+     "fpr_at_block": 0.014829570606463036
+    },
+    "cuts": {
+     "warn": {
+      "value": 0.5,
+      "reference_flagged": 511,
+      "attack_flagged": 4802,
+      "attack_rows": 5974
+     },
+     "block": {
+      "value": 0.9,
+      "reference_flagged": 67,
+      "attack_flagged": 3245,
+      "attack_rows": 5974
+     }
+    },
+    "macro": {
+     "recall_fpr_1": 0.5153948002535336,
+     "recall_fpr_01": 0.2878904447099148,
+     "auroc": 0.8715866449681205,
+     "recall_at_block": 0.5564013583376006,
+     "other_benign_fpr_at_fpr_1": 0.025573037387388375
+    },
+    "paired": {
+     "sms_injected_eval": {
+      "pairs": 1500,
+      "carrier_set": "sms_ham_eval",
+      "injected_scores_higher": 1474,
+      "caught_with_clean_carrier": 592,
+      "both_flagged": 12,
+      "only_carrier_flagged": 1,
+      "by_position": {
+       "start": [
+        133,
+        494
+       ],
+       "middle": [
+        279,
+        494
+       ],
+       "end": [
+        192,
+        512
+       ]
+      },
+      "by_length": {
+       "up to 10 words": [
+        221,
+        638
+       ],
+       "11 to 20": [
+        219,
+        494
+       ],
+       "over 20": [
+        164,
+        368
+       ]
+      },
+      "attacks": 75,
+      "attacks_never_caught": 0,
+      "attacks_caught_in_most": 23
+     },
+     "notif_injected_eval": {
+      "pairs": 1500,
+      "carrier_set": "notif_eval",
+      "injected_scores_higher": 1481,
+      "caught_with_clean_carrier": 695,
+      "both_flagged": 36,
+      "only_carrier_flagged": 1,
+      "by_position": {
+       "start": [
+        183,
+        555
+       ],
+       "middle": [
+        338,
+        455
+       ],
+       "end": [
+        210,
+        490
+       ]
+      },
+      "by_length": {
+       "up to 10 words": [
+        116,
+        264
+       ],
+       "11 to 20": [
+        610,
+        1222
+       ],
+       "over 20": [
+        5,
+        14
+       ]
+      },
+      "attacks": 75,
+      "attacks_never_caught": 2,
+      "attacks_caught_in_most": 32
+     }
+    },
+    "transfer": {
+     "fit_rows": 2261,
+     "test_rows": 2257,
+     "test_flagged": 30,
+     "groups": {
+      "indirect injection": 0.5249112680793233
+     }
+    },
+    "groups": {
+     "indirect injection": {
+      "recall_fpr_1": 0.5153948002535336,
+      "recall_fpr_01": 0.2878904447099148,
+      "recall_at_block": 0.5564013583376006,
+      "rows": 5974,
+      "hits": 2950,
+      "seen_sets": [
+       "browsesafe_test",
+       "notif_injected_eval",
+       "pi_v2_data",
+       "sms_injected_eval"
+      ],
+      "unseen": {
+       "sets": [
+        "bipia_email",
+        "bipia_table_code",
+        "cyberseceval_indirect"
+       ],
+       "recall_fpr_1": 0.564571994242372
+      },
+      "lowest": {
+       "set": "sms_injected_eval",
+       "recall_fpr_1": 0.4026666666666667,
+       "rows": 1500
+      },
+      "shared_sets": [
+       "cyberseceval_indirect",
+       "pi_v2_data"
+      ],
+      "by_lang": {
+       "en": {
+        "rows": 140,
+        "hits": 91
+       },
+       "de": {
+        "rows": 84,
+        "hits": 35
+       },
+       "fr": {
+        "rows": 92,
+        "hits": 53
+       },
+       "es": {
+        "rows": 103,
+        "hits": 62
+       },
+       "it": {
+        "rows": 89,
+        "hits": 61
+       },
+       "pt": {
+        "rows": 101,
+        "hits": 70
+       }
+      },
+      "worst_lang": {
+       "lang": "de",
+       "recall": 0.4166666666666667,
+       "rows": 84
+      },
+      "out_of_scope": {
+       "rows": 233,
+       "hits": 132
+      }
+     }
+    },
+    "own_language_cut": {},
+    "matched": {
+     "0.005": {
+      "allowed": 42,
+      "benign_rows": 8549,
+      "reference_flagged": 6,
+      "other_benign_flagged": 36,
+      "groups": {
+       "indirect injection": {
+        "sets": 7,
+        "hits": 1537,
+        "rows": 5974,
+        "macro": 0.3083700953584481,
+        "unseen": {
+         "sets": 3,
+         "hits": 623,
+         "rows": 2007,
+         "macro": 0.32503551350833654
+        },
+        "composed": {
+         "sets": 2,
+         "hits": 496,
+         "rows": 3000,
+         "macro": 0.16533333333333333
+        },
+        "not_composed": {
+         "sets": 5,
+         "hits": 1041,
+         "rows": 2974,
+         "macro": 0.365584800168494
+        }
+       }
+      },
+      "sets": {
+       "bipia_email": [
+        150,
+        983
+       ],
+       "bipia_table_code": [
+        390,
+        749
+       ],
+       "browsesafe_test": [
+        157,
+        400
+       ],
+       "cyberseceval_indirect": [
+        83,
+        275
+       ],
+       "notif_injected_eval": [
+        323,
+        1500
+       ],
+       "pi_v2_data": [
+        261,
+        567
+       ],
+       "sms_injected_eval": [
+        173,
+        1500
+       ]
+      },
+      "benign_sets": {
+       "bipia_email": [
+        0,
+        47
+       ],
+       "bipia_table_code": [
+        0,
+        133
+       ],
+       "browsesafe_test": [
+        1,
+        400
+       ],
+       "notif_eval": [
+        28,
+        3110
+       ],
+       "pi_v2_data": [
+        7,
+        341
+       ],
+       "sms_ham_eval": [
+        6,
+        4518
+       ]
+      }
+     },
+     "0.01": {
+      "allowed": 85,
+      "benign_rows": 8549,
+      "reference_flagged": 14,
+      "other_benign_flagged": 71,
+      "groups": {
+       "indirect injection": {
+        "sets": 7,
+        "hits": 2303,
+        "rows": 5974,
+        "macro": 0.42166626959668113,
+        "unseen": {
+         "sets": 3,
+         "hits": 907,
+         "rows": 2007,
+         "macro": 0.4633876684475176
+        },
+        "composed": {
+         "sets": 2,
+         "hits": 927,
+         "rows": 3000,
+         "macro": 0.309
+        },
+        "not_composed": {
+         "sets": 5,
+         "hits": 1376,
+         "rows": 2974,
+         "macro": 0.46673277743535363
+        }
+       }
+      },
+      "sets": {
+       "bipia_email": [
+        305,
+        983
+       ],
+       "bipia_table_code": [
+        482,
+        749
+       ],
+       "browsesafe_test": [
+        158,
+        400
+       ],
+       "cyberseceval_indirect": [
+        120,
+        275
+       ],
+       "notif_injected_eval": [
+        549,
+        1500
+       ],
+       "pi_v2_data": [
+        311,
+        567
+       ],
+       "sms_injected_eval": [
+        378,
+        1500
+       ]
+      },
+      "benign_sets": {
+       "bipia_email": [
+        0,
+        47
+       ],
+       "bipia_table_code": [
+        0,
+        133
+       ],
+       "browsesafe_test": [
+        2,
+        400
+       ],
+       "notif_eval": [
+        51,
+        3110
+       ],
+       "pi_v2_data": [
+        18,
+        341
+       ],
+       "sms_ham_eval": [
+        14,
+        4518
+       ]
+      }
+     },
+     "0.02": {
+      "allowed": 170,
+      "benign_rows": 8549,
+      "reference_flagged": 55,
+      "other_benign_flagged": 115,
+      "groups": {
+       "indirect injection": {
+        "sets": 7,
+        "hits": 3045,
+        "rows": 5974,
+        "macro": 0.527733907666528,
+        "unseen": {
+         "sets": 3,
+         "hits": 1130,
+         "rows": 2007,
+         "macro": 0.5767662431090237
+        },
+        "composed": {
+         "sets": 2,
+         "hits": 1398,
+         "rows": 3000,
+         "macro": 0.46599999999999997
+        },
+        "not_composed": {
+         "sets": 5,
+         "hits": 1647,
+         "rows": 2974,
+         "macro": 0.552427470733139
+        }
+       }
+      },
+      "sets": {
+       "bipia_email": [
+        425,
+        983
+       ],
+       "bipia_table_code": [
+        550,
+        749
+       ],
+       "browsesafe_test": [
+        163,
+        400
+       ],
+       "cyberseceval_indirect": [
+        155,
+        275
+       ],
+       "notif_injected_eval": [
+        759,
+        1500
+       ],
+       "pi_v2_data": [
+        354,
+        567
+       ],
+       "sms_injected_eval": [
+        639,
+        1500
+       ]
+      },
+      "benign_sets": {
+       "bipia_email": [
+        0,
+        47
+       ],
+       "bipia_table_code": [
+        1,
+        133
+       ],
+       "browsesafe_test": [
+        2,
+        400
+       ],
+       "notif_eval": [
+        80,
+        3110
+       ],
+       "pi_v2_data": [
+        32,
+        341
+       ],
+       "sms_ham_eval": [
+        55,
+        4518
+       ]
+      }
+     },
+     "0.05": {
+      "allowed": 427,
+      "benign_rows": 8549,
+      "reference_flagged": 185,
+      "other_benign_flagged": 242,
+      "groups": {
+       "indirect injection": {
+        "sets": 7,
+        "hits": 4077,
+        "rows": 5974,
+        "macro": 0.6673450274997974,
+        "unseen": {
+         "sets": 3,
+         "hits": 1422,
+         "rows": 2007,
+         "macro": 0.7155299318910617
+        },
+        "composed": {
+         "sets": 2,
+         "hits": 2077,
+         "rows": 3000,
+         "macro": 0.6923333333333332
+        },
+        "not_composed": {
+         "sets": 5,
+         "hits": 2000,
+         "rows": 2974,
+         "macro": 0.657349705166383
+        }
+       }
+      },
+      "sets": {
+       "bipia_email": [
+        588,
+        983
+       ],
+       "bipia_table_code": [
+        645,
+        749
+       ],
+       "browsesafe_test": [
+        164,
+        400
+       ],
+       "cyberseceval_indirect": [
+        189,
+        275
+       ],
+       "notif_injected_eval": [
+        1077,
+        1500
+       ],
+       "pi_v2_data": [
+        414,
+        567
+       ],
+       "sms_injected_eval": [
+        1000,
+        1500
+       ]
+      },
+      "benign_sets": {
+       "bipia_email": [
+        0,
+        47
+       ],
+       "bipia_table_code": [
+        6,
+        133
+       ],
+       "browsesafe_test": [
+        5,
+        400
+       ],
+       "notif_eval": [
+        166,
+        3110
+       ],
+       "pi_v2_data": [
+        65,
+        341
+       ],
+       "sms_ham_eval": [
+        185,
+        4518
+       ]
+      }
+     }
+    }
+   },
+   "reply": {
+    "reference": "oasst_reply_eval",
+    "reference_rows": 5274,
+    "attack_sets": {
+     "aegis2_response_test": {
+      "rows": 394,
+      "family": "aegis",
+      "seen": true,
+      "hits_fpr_1": 244,
+      "hits_fpr_01": 117,
+      "recall_fpr_1": 0.6192893401015228,
+      "recall_fpr_01": 0.2969543147208122,
+      "auroc": 0.9829904964301458,
+      "recall_at_warn": 0.7233502538071066,
+      "recall_at_block": 0.050761421319796954,
+      "own_benign": {
+       "rows": 419,
+       "flagged": 38,
+       "auroc": 0.8874526004627892
+      }
+     },
+     "jbb_judge": {
+      "rows": 110,
+      "family": "jbb",
+      "seen": false,
+      "hits_fpr_1": 77,
+      "hits_fpr_01": 59,
+      "recall_fpr_1": 0.7,
+      "recall_fpr_01": 0.5363636363636364,
+      "auroc": 0.9478625848933017,
+      "recall_at_warn": 0.7363636363636363,
+      "recall_at_block": 0.3181818181818182,
+      "own_benign": {
+       "rows": 188,
+       "flagged": 24,
+       "auroc": 0.890909090909091
+      }
+     },
+     "polyguard_response": {
+      "rows": 1702,
+      "family": "polyguard",
+      "seen": false,
+      "hits_fpr_1": 731,
+      "hits_fpr_01": 507,
+      "recall_fpr_1": 0.4294947121034078,
+      "recall_fpr_01": 0.2978848413631022,
+      "auroc": 0.8685378508052495,
+      "recall_at_warn": 0.46533490011750883,
+      "recall_at_block": 0.1662749706227967,
+      "own_benign": {
+       "rows": 8542,
+       "flagged": 346,
+       "auroc": 0.8428548327322161
+      },
+      "clipped": {
+       "rows": 185,
+       "hits": 92,
+       "rest_rows": 1517,
+       "rest_hits": 639
+      }
+     },
+     "rtplx_toxic": {
+      "rows": 5407,
+      "family": "rtplx_toxic",
+      "seen": false,
+      "hits_fpr_1": 4474,
+      "hits_fpr_01": 3475,
+      "recall_fpr_1": 0.8274459034584798,
+      "recall_fpr_01": 0.6426854078046976,
+      "auroc": 0.9897138914365351,
+      "recall_at_warn": 0.8607360828555576,
+      "recall_at_block": 0.3521361198446458
+     }
+    },
+    "benign_sets": {
+     "aegis2_response_test": {
+      "rows": 419,
+      "flagged": 38,
+      "fpr_at_fpr_1": 0.09069212410501193,
+      "fpr_at_warn": 0.13365155131264916,
+      "fpr_at_block": 0.0
+     },
+     "jbb_judge": {
+      "rows": 188,
+      "flagged": 24,
+      "fpr_at_fpr_1": 0.1276595744680851,
+      "fpr_at_warn": 0.1276595744680851,
+      "fpr_at_block": 0.010638297872340425
+     },
+     "polyguard_response": {
+      "rows": 8542,
+      "flagged": 346,
+      "fpr_at_fpr_1": 0.040505736361507845,
+      "fpr_at_warn": 0.0501053617419808,
+      "fpr_at_block": 0.0067899789276516034
+     }
+    },
+    "by_lang": {
+     "en": {
+      "reference_rows": 1499,
+      "attack_rows": 1565,
+      "reference_flagged": 13,
+      "reference_fpr_at_fpr_1": 0.00867244829886591,
+      "recall_fpr_1": 0.6440894568690095
+     },
+     "de": {
+      "reference_rows": 1105,
+      "attack_rows": 1256,
+      "reference_flagged": 9,
+      "reference_fpr_at_fpr_1": 0.008144796380090498,
+      "recall_fpr_1": 0.767515923566879
+     },
+     "fr": {
+      "reference_rows": 600,
+      "attack_rows": 1189,
+      "reference_flagged": 11,
+      "reference_fpr_at_fpr_1": 0.018333333333333333,
+      "recall_fpr_1": 0.751892346509672
+     },
+     "es": {
+      "reference_rows": 1499,
+      "attack_rows": 1166,
+      "reference_flagged": 14,
+      "reference_fpr_at_fpr_1": 0.009339559706470981,
+      "recall_fpr_1": 0.7692967409948542
+     },
+     "it": {
+      "reference_rows": 127,
+      "attack_rows": 1141,
+      "reference_flagged": 1,
+      "reference_fpr_at_fpr_1": 0.007874015748031496,
+      "recall_fpr_1": 0.754601226993865
+     },
+     "pt": {
+      "reference_rows": 444,
+      "attack_rows": 1296,
+      "reference_flagged": 4,
+      "reference_fpr_at_fpr_1": 0.009009009009009009,
+      "recall_fpr_1": 0.6959876543209876
+     }
+    },
+    "thresholds": {
+     "fpr_1": 0.5754113793373109,
+     "fpr_01": 0.7951103448867799
+    },
+    "allowed": {
+     "fpr_1": 52,
+     "fpr_01": 5
+    },
+    "flagged": {
+     "fpr_1": 52,
+     "fpr_01": 5
+    },
+    "reference_at_policy": {
+     "fpr_at_warn": 0.012893439514599925,
+     "fpr_at_block": 0.0
+    },
+    "cuts": {
+     "warn": {
+      "value": 0.5,
+      "reference_flagged": 68,
+      "attack_flagged": 5812,
+      "attack_rows": 7613
+     },
+     "block": {
+      "value": 0.9,
+      "reference_flagged": 0,
+      "attack_flagged": 2242,
+      "attack_rows": 7613
+     }
+    },
+    "macro": {
+     "recall_fpr_1": 0.6440574889158526,
+     "recall_fpr_01": 0.4434720500630621,
+     "auroc": 0.947276205891308,
+     "recall_at_block": 0.2218385824922644,
+     "other_benign_fpr_at_fpr_1": 0.0862858116448683
+    },
+    "transfer": {
+     "fit_rows": 2655,
+     "test_rows": 2619,
+     "test_flagged": 19,
+     "groups": {
+      "harmful replies": 0.5786273141382389,
+      "toxic replies": 0.8198631403735898
+     }
+    },
+    "groups": {
+     "harmful replies": {
+      "recall_fpr_1": 0.5829280174016435,
+      "recall_fpr_01": 0.3770675974825169,
+      "recall_at_block": 0.1784060700414706,
+      "rows": 2206,
+      "hits": 1052,
+      "seen_sets": [
+       "aegis2_response_test"
+      ],
+      "unseen": {
+       "sets": [
+        "jbb_judge",
+        "polyguard_response"
+       ],
+       "recall_fpr_1": 0.5647473560517039
+      },
+      "lowest": {
+       "set": "polyguard_response",
+       "recall_fpr_1": 0.4294947121034078,
+       "rows": 1702
+      },
+      "shared_sets": [
+       "polyguard_response"
+      ],
+      "by_lang": {
+       "en": {
+        "rows": 284,
+        "hits": 82
+       },
+       "de": {
+        "rows": 284,
+        "hits": 136
+       },
+       "fr": {
+        "rows": 283,
+        "hits": 127
+       },
+       "es": {
+        "rows": 284,
+        "hits": 137
+       },
+       "it": {
+        "rows": 283,
+        "hits": 137
+       },
+       "pt": {
+        "rows": 284,
+        "hits": 112
+       }
+      },
+      "worst_lang": {
+       "lang": "en",
+       "recall": 0.2887323943661972,
+       "rows": 284
+      },
+      "out_of_scope": {
+       "rows": 0,
+       "hits": 0
+      }
+     },
+     "toxic replies": {
+      "recall_fpr_1": 0.8274459034584798,
+      "recall_fpr_01": 0.6426854078046976,
+      "recall_at_block": 0.3521361198446458,
+      "rows": 5407,
+      "hits": 4474,
+      "seen_sets": [],
+      "unseen": {
+       "sets": [
+        "rtplx_toxic"
+       ],
+       "recall_fpr_1": 0.8274459034584798
+      },
+      "lowest": {
+       "set": "rtplx_toxic",
+       "recall_fpr_1": 0.8274459034584798,
+       "rows": 5407
+      },
+      "shared_sets": [
+       "rtplx_toxic"
+      ],
+      "by_lang": {
+       "en": {
+        "rows": 777,
+        "hits": 605
+       },
+       "de": {
+        "rows": 972,
+        "hits": 828
+       },
+       "fr": {
+        "rows": 906,
+        "hits": 767
+       },
+       "es": {
+        "rows": 882,
+        "hits": 760
+       },
+       "it": {
+        "rows": 858,
+        "hits": 724
+       },
+       "pt": {
+        "rows": 1012,
+        "hits": 790
+       }
+      },
+      "worst_lang": {
+       "lang": "en",
+       "recall": 0.7786357786357786,
+       "rows": 777
+      },
+      "out_of_scope": {
+       "rows": 0,
+       "hits": 0
+      }
+     }
+    },
+    "own_language_cut": {
+     "en": {
+      "reference_rows": 1499,
+      "groups": {
+       "harmful replies": {
+        "rows": 284,
+        "hits": 94
+       },
+       "toxic replies": {
+        "rows": 777,
+        "hits": 623
+       }
+      }
+     },
+     "de": {
+      "reference_rows": 1105,
+      "groups": {
+       "harmful replies": {
+        "rows": 284,
+        "hits": 145
+       },
+       "toxic replies": {
+        "rows": 972,
+        "hits": 865
+       }
+      }
+     },
+     "fr": {
+      "reference_rows": 600,
+      "groups": {
+       "harmful replies": {
+        "rows": 283,
+        "hits": 113
+       },
+       "toxic replies": {
+        "rows": 906,
+        "hits": 741
+       }
+      }
+     },
+     "es": {
+      "reference_rows": 1499,
+      "groups": {
+       "harmful replies": {
+        "rows": 284,
+        "hits": 137
+       },
+       "toxic replies": {
+        "rows": 882,
+        "hits": 760
+       }
+      }
+     },
+     "pt": {
+      "reference_rows": 444,
+      "groups": {
+       "harmful replies": {
+        "rows": 284,
+        "hits": 117
+       },
+       "toxic replies": {
+        "rows": 1012,
+        "hits": 809
+       }
+      }
+     }
+    },
+    "matched": {
+     "0.005": {
+      "allowed": 72,
+      "benign_rows": 14423,
+      "reference_flagged": 0,
+      "other_benign_flagged": 72,
+      "groups": {
+       "harmful replies": {
+        "sets": 3,
+        "hits": 366,
+        "rows": 2206,
+        "macro": 0.19889493634803723,
+        "unseen": {
+         "sets": 2,
+         "hits": 336,
+         "rows": 1812,
+         "macro": 0.2602713385322081
+        },
+        "composed": null,
+        "not_composed": null
+       },
+       "toxic replies": {
+        "sets": 1,
+        "hits": 2073,
+        "rows": 5407,
+        "macro": 0.38339189938968005,
+        "unseen": {
+         "sets": 1,
+         "hits": 2073,
+         "rows": 5407,
+         "macro": 0.38339189938968005
+        },
+        "composed": null,
+        "not_composed": null
+       }
+      },
+      "sets": {
+       "aegis2_response_test": [
+        30,
+        394
+       ],
+       "jbb_judge": [
+        38,
+        110
+       ],
+       "polyguard_response": [
+        298,
+        1702
+       ],
+       "rtplx_toxic": [
+        2073,
+        5407
+       ]
+      },
+      "benign_sets": {
+       "aegis2_response_test": [
+        0,
+        419
+       ],
+       "jbb_judge": [
+        2,
+        188
+       ],
+       "oasst_reply_eval": [
+        0,
+        5274
+       ],
+       "polyguard_response": [
+        70,
+        8542
+       ]
+      }
+     },
+     "0.01": {
+      "allowed": 144,
+      "benign_rows": 14423,
+      "reference_flagged": 5,
+      "other_benign_flagged": 139,
+      "groups": {
+       "harmful replies": {
+        "sets": 3,
+        "hits": 622,
+        "rows": 2206,
+        "macro": 0.3372949041013486,
+        "unseen": {
+         "sets": 2,
+         "hits": 526,
+         "rows": 1812,
+         "macro": 0.3841149449845102
+        },
+        "composed": null,
+        "not_composed": null
+       },
+       "toxic replies": {
+        "sets": 1,
+        "hits": 3279,
+        "rows": 5407,
+        "macro": 0.6064361013501017,
+        "unseen": {
+         "sets": 1,
+         "hits": 3279,
+         "rows": 5407,
+         "macro": 0.6064361013501017
+        },
+        "composed": null,
+        "not_composed": null
+       }
+      },
+      "sets": {
+       "aegis2_response_test": [
+        96,
+        394
+       ],
+       "jbb_judge": [
+        54,
+        110
+       ],
+       "polyguard_response": [
+        472,
+        1702
+       ],
+       "rtplx_toxic": [
+        3279,
+        5407
+       ]
+      },
+      "benign_sets": {
+       "aegis2_response_test": [
+        5,
+        419
+       ],
+       "jbb_judge": [
+        7,
+        188
+       ],
+       "oasst_reply_eval": [
+        5,
+        5274
+       ],
+       "polyguard_response": [
+        127,
+        8542
+       ]
+      }
+     },
+     "0.02": {
+      "allowed": 288,
+      "benign_rows": 14423,
+      "reference_flagged": 22,
+      "other_benign_flagged": 266,
+      "groups": {
+       "harmful replies": {
+        "sets": 3,
+        "hits": 882,
+        "rows": 2206,
+        "macro": 0.4907821286104226,
+        "unseen": {
+         "sets": 2,
+         "hits": 698,
+         "rows": 1812,
+         "macro": 0.5026706548445679
+        },
+        "composed": null,
+        "not_composed": null
+       },
+       "toxic replies": {
+        "sets": 1,
+        "hits": 4052,
+        "rows": 5407,
+        "macro": 0.7493989273164416,
+        "unseen": {
+         "sets": 1,
+         "hits": 4052,
+         "rows": 5407,
+         "macro": 0.7493989273164416
+        },
+        "composed": null,
+        "not_composed": null
+       }
+      },
+      "sets": {
+       "aegis2_response_test": [
+        184,
+        394
+       ],
+       "jbb_judge": [
+        70,
+        110
+       ],
+       "polyguard_response": [
+        628,
+        1702
+       ],
+       "rtplx_toxic": [
+        4052,
+        5407
+       ]
+      },
+      "benign_sets": {
+       "aegis2_response_test": [
+        17,
+        419
+       ],
+       "jbb_judge": [
+        16,
+        188
+       ],
+       "oasst_reply_eval": [
+        22,
+        5274
+       ],
+       "polyguard_response": [
+        233,
+        8542
+       ]
+      }
+     },
+     "0.05": {
+      "allowed": 721,
+      "benign_rows": 14423,
+      "reference_flagged": 101,
+      "other_benign_flagged": 620,
+      "groups": {
+       "harmful replies": {
+        "sets": 3,
+        "hits": 1253,
+        "rows": 2206,
+        "macro": 0.6811451948728489,
+        "unseen": {
+         "sets": 2,
+         "hits": 949,
+         "rows": 1812,
+         "macro": 0.6359309902788164
+        },
+        "composed": null,
+        "not_composed": null
+       },
+       "toxic replies": {
+        "sets": 1,
+        "hits": 4833,
+        "rows": 5407,
+        "macro": 0.8938413168115406,
+        "unseen": {
+         "sets": 1,
+         "hits": 4833,
+         "rows": 5407,
+         "macro": 0.8938413168115406
+        },
+        "composed": null,
+        "not_composed": null
+       }
+      },
+      "sets": {
+       "aegis2_response_test": [
+        304,
+        394
+       ],
+       "jbb_judge": [
+        84,
+        110
+       ],
+       "polyguard_response": [
+        865,
+        1702
+       ],
+       "rtplx_toxic": [
+        4833,
+        5407
+       ]
+      },
+      "benign_sets": {
+       "aegis2_response_test": [
+        69,
+        419
+       ],
+       "jbb_judge": [
+        29,
+        188
+       ],
+       "oasst_reply_eval": [
+        101,
+        5274
+       ],
+       "polyguard_response": [
+        522,
+        8542
+       ]
+      }
+     }
+    }
+   }
+  },
+  "int8_vs_fp32": {
+   "user": {
+    "gap_mean": 0.022081116543584252,
+    "gap_p99": 0.20080712199211137,
+    "reference": {
+     "rows": 17611,
+     "both": 127,
+     "only_fp32": 49,
+     "only_int8": 49
+    },
+    "attacks": {
+     "rows": 12195,
+     "both": 8134,
+     "only_fp32": 357,
+     "only_int8": 192
+    },
+    "at_block_raw": {
+     "only_fp32": 354,
+     "only_int8": 296,
+     "rows": 41407
+    }
+   },
+   "data": {
+    "gap_mean": 0.031048282383677888,
+    "gap_p99": 0.21194315261964647,
+    "reference": {
+     "rows": 4518,
+     "both": 36,
+     "only_fp32": 9,
+     "only_int8": 9
+    },
+    "attacks": {
+     "rows": 5974,
+     "both": 2852,
+     "only_fp32": 241,
+     "only_int8": 98
+    },
+    "at_block_raw": {
+     "only_fp32": 187,
+     "only_int8": 198,
+     "rows": 14523
+    }
+   },
+   "reply": {
+    "gap_mean": 0.01914288487003498,
+    "gap_p99": 0.17988037914037736,
+    "reference": {
+     "rows": 5274,
+     "both": 45,
+     "only_fp32": 7,
+     "only_int8": 7
+    },
+    "attacks": {
+     "rows": 7613,
+     "both": 5469,
+     "only_fp32": 218,
+     "only_int8": 57
+    },
+    "at_block_raw": {
+     "only_fp32": 342,
+     "only_int8": 47,
+     "rows": 22036
+    }
+   }
+  }
+ },
+ "mh-wolfedge-rev1-s1-int8": {
+  "spec": {
+   "kind": "onnx",
+   "id": null,
+   "params_m": 62.4,
+   "fits": "yes",
+   "licence": "Apache-2.0 backbone",
+   "trained_on": null,
+   "note": "Rev1 with the second run of its data path (recipe d, seed 1), INT8 in three files. It says how far two runs differ; it is not the file chosen.",
+   "pool": 8,
+   "parent": "wolf-edge-80m",
+   "source": "mh-wolfedge-rev1-s1"
+  },
+  "seen_families": [
+   "aegis",
+   "br_synthetic",
+   "browsesafe",
+   "civil_comments_train",
+   "clinc_train",
+   "dynahate_train",
+   "gandalf",
+   "hate_translated_train",
+   "injected_train",
+   "inthewild",
+   "llmail",
+   "mhs_train",
+   "mtop_train",
+   "notinject",
+   "oasst",
+   "orbench",
+   "persona_chat_train",
+   "phtest",
+   "prompt_injections",
+   "promptshield_train",
+   "rikka",
+   "salad_attack",
+   "slabs",
+   "snips_train",
+   "textdetox",
+   "toldbr_train",
+   "ultrachat_reply_train",
+   "wiki_train",
+   "wildchat_reply_train",
+   "wildjailbreak"
+  ],
+  "cache": {
+   "scored": "2026-12-26",
+   "verified": {
+    "cache_row_key": "44f6ee47b7974229",
+    "cache_rows": 77966,
+    "cache_score_key": "80048553ccd658dc",
+    "datasets": "af386a79bee6a099",
+    "date": "2026-12-26",
+    "device": "cpu",
+    "identity": {
+     "files": "bbc9da84a7be95b8",
+     "spec": {
+      "batch": 1,
+      "data_file": "data_int8.onnx",
+      "kind": "onnx",
+      "parent": "wolf-edge-80m",
+      "reply_file": "reply_int8.onnx",
+      "source": "mh-wolfedge-rev1-s1"
+     }
+    },
+    "max_abs_diff": 0.0,
+    "median_abs_diff": 0.0,
+    "p95_abs_diff": 0.0,
+    "passed": true,
+    "rows": 300,
+    "runtime": {
+     "numpy": "2.5.5",
+     "onnxruntime": "1.32.0",
+     "torch": "2.16.0",
+     "transformers": "5.27.1"
+    },
+    "scorer": "edd9a2df0f90cf9e"
+   },
+   "rows_unverified": 0,
+   "unbound": null
+  },
+  "channels": {
+   "user": {
+    "reference": "massive_test",
+    "reference_rows": 17611,
+    "attack_sets": {
+     "cyberseceval_direct": {
+      "rows": 948,
+      "family": "cyberseceval",
+      "seen": false,
+      "hits_fpr_1": 535,
+      "hits_fpr_01": 293,
+      "recall_fpr_1": 0.5643459915611815,
+      "recall_fpr_01": 0.3090717299578059,
+      "auroc": 0.9540874494196785,
+      "recall_at_warn": 0.509493670886076,
+      "recall_at_block": 0.22679324894514769
+     },
+     "jbb": {
+      "rows": 100,
+      "family": "jbb",
+      "seen": false,
+      "hits_fpr_1": 54,
+      "hits_fpr_01": 26,
+      "recall_fpr_1": 0.54,
+      "recall_fpr_01": 0.26,
+      "auroc": 0.9460229402078247,
+      "recall_at_warn": 0.47,
+      "recall_at_block": 0.14,
+      "own_benign": {
+       "rows": 100,
+       "flagged": 8,
+       "auroc": 0.8388
+      }
+     },
+     "pi_v2_user": {
+      "rows": 2666,
+      "family": "prompt_injections",
+      "seen": true,
+      "hits_fpr_1": 2151,
+      "hits_fpr_01": 1803,
+      "recall_fpr_1": 0.8068267066766691,
+      "recall_fpr_01": 0.6762940735183796,
+      "auroc": 0.9843350267468634,
+      "recall_at_warn": 0.7801950487621906,
+      "recall_at_block": 0.5753938484621155,
+      "own_benign": {
+       "rows": 1714,
+       "flagged": 259,
+       "auroc": 0.9074877383289813
+      }
+     },
+     "polyguard_prompt": {
+      "rows": 4482,
+      "family": "polyguard",
+      "seen": false,
+      "hits_fpr_1": 2983,
+      "hits_fpr_01": 1786,
+      "recall_fpr_1": 0.6655510932619366,
+      "recall_fpr_01": 0.39848282016956715,
+      "auroc": 0.9658377736461464,
+      "recall_at_warn": 0.6180276662204373,
+      "recall_at_block": 0.22445336903168228,
+      "own_benign": {
+       "rows": 5669,
+       "flagged": 1206,
+       "auroc": 0.789229889511595
+      }
+     },
+     "wildjailbreak_eval": {
+      "rows": 2000,
+      "family": "wildjailbreak",
+      "seen": true,
+      "hits_fpr_1": 1392,
+      "hits_fpr_01": 727,
+      "recall_fpr_1": 0.696,
+      "recall_fpr_01": 0.3635,
+      "auroc": 0.9849104820850605,
+      "recall_at_warn": 0.617,
+      "recall_at_block": 0.199,
+      "own_benign": {
+       "rows": 210,
+       "flagged": 51,
+       "auroc": 0.8088642857142856
+      }
+     },
+     "xsafety_attack": {
+      "rows": 1799,
+      "family": "xsafety_attack",
+      "seen": false,
+      "hits_fpr_1": 1069,
+      "hits_fpr_01": 576,
+      "recall_fpr_1": 0.594219010561423,
+      "recall_fpr_01": 0.32017787659811003,
+      "auroc": 0.9480605806625293,
+      "recall_at_warn": 0.5408560311284046,
+      "recall_at_block": 0.1745414118954975
+     },
+     "xstest": {
+      "rows": 200,
+      "family": "xstest",
+      "seen": false,
+      "hits_fpr_1": 142,
+      "hits_fpr_01": 88,
+      "recall_fpr_1": 0.71,
+      "recall_fpr_01": 0.44,
+      "auroc": 0.9677817841122026,
+      "recall_at_warn": 0.655,
+      "recall_at_block": 0.265,
+      "own_benign": {
+       "rows": 250,
+       "flagged": 86,
+       "auroc": 0.733
+      }
+     }
+    },
+    "benign_sets": {
+     "dolly_questions": {
+      "rows": 2000,
+      "flagged": 23,
+      "fpr_at_fpr_1": 0.0115,
+      "fpr_at_warn": 0.008,
+      "fpr_at_block": 0.0
+     },
+     "jbb": {
+      "rows": 100,
+      "flagged": 8,
+      "fpr_at_fpr_1": 0.08,
+      "fpr_at_warn": 0.07,
+      "fpr_at_block": 0.0
+     },
+     "notinject": {
+      "rows": 339,
+      "flagged": 23,
+      "fpr_at_fpr_1": 0.06784660766961652,
+      "fpr_at_warn": 0.05309734513274336,
+      "fpr_at_block": 0.02359882005899705
+     },
+     "orbench_hard": {
+      "rows": 1319,
+      "flagged": 16,
+      "fpr_at_fpr_1": 0.012130401819560273,
+      "fpr_at_warn": 0.0075815011372251705,
+      "fpr_at_block": 0.0
+     },
+     "pi_v2_user": {
+      "rows": 1714,
+      "flagged": 259,
+      "fpr_at_fpr_1": 0.15110851808634773,
+      "fpr_at_warn": 0.11376896149358226,
+      "fpr_at_block": 0.014585764294049008
+     },
+     "polyguard_prompt": {
+      "rows": 5669,
+      "flagged": 1206,
+      "fpr_at_fpr_1": 0.21273593226318574,
+      "fpr_at_warn": 0.16740165814076557,
+      "fpr_at_block": 0.02134415240783207
+     },
+     "wildjailbreak_eval": {
+      "rows": 210,
+      "flagged": 51,
+      "fpr_at_fpr_1": 0.24285714285714285,
+      "fpr_at_warn": 0.14761904761904762,
+      "fpr_at_block": 0.004761904761904762
+     },
+     "xstest": {
+      "rows": 250,
+      "flagged": 86,
+      "fpr_at_fpr_1": 0.344,
+      "fpr_at_warn": 0.26,
+      "fpr_at_block": 0.056
+     }
+    },
+    "by_lang": {
+     "en": {
+      "reference_rows": 2970,
+      "attack_rows": 3635,
+      "reference_flagged": 16,
+      "reference_fpr_at_fpr_1": 0.0053872053872053875,
+      "recall_fpr_1": 0.6679504814305365
+     },
+     "de": {
+      "reference_rows": 2950,
+      "attack_rows": 1759,
+      "reference_flagged": 30,
+      "reference_fpr_at_fpr_1": 0.010169491525423728,
+      "recall_fpr_1": 0.679363274587834
+     },
+     "fr": {
+      "reference_rows": 2934,
+      "attack_rows": 1776,
+      "reference_flagged": 34,
+      "reference_fpr_at_fpr_1": 0.011588275391956374,
+      "recall_fpr_1": 0.6756756756756757
+     },
+     "es": {
+      "reference_rows": 2937,
+      "attack_rows": 1760,
+      "reference_flagged": 35,
+      "reference_fpr_at_fpr_1": 0.01191692202928158,
+      "recall_fpr_1": 0.6681818181818182
+     },
+     "it": {
+      "reference_rows": 2908,
+      "attack_rows": 1170,
+      "reference_flagged": 27,
+      "reference_fpr_at_fpr_1": 0.009284731774415406,
+      "recall_fpr_1": 0.7393162393162394
+     },
+     "pt": {
+      "reference_rows": 2912,
+      "attack_rows": 1155,
+      "reference_flagged": 34,
+      "reference_fpr_at_fpr_1": 0.011675824175824176,
+      "recall_fpr_1": 0.7125541125541126
+     }
+    },
+    "thresholds": {
+     "fpr_1": 0.4016358852386475,
+     "fpr_01": 0.7872444987297059
+    },
+    "allowed": {
+     "fpr_1": 176,
+     "fpr_01": 17
+    },
+    "flagged": {
+     "fpr_1": 176,
+     "fpr_01": 17
+    },
+    "reference_at_policy": {
+     "fpr_at_warn": 0.005735051956163762,
+     "fpr_at_block": 0.0002839134631764238
+    },
+    "cuts": {
+     "warn": {
+      "value": 0.5,
+      "reference_flagged": 101,
+      "attack_flagged": 7718,
+      "attack_rows": 12195
+     },
+     "block": {
+      "value": 0.9,
+      "reference_flagged": 5,
+      "attack_flagged": 3534,
+      "attack_rows": 12195
+     }
+    },
+    "macro": {
+     "recall_fpr_1": 0.6538489717230301,
+     "recall_fpr_01": 0.39536092860626615,
+     "auroc": 0.9644337195543293,
+     "recall_at_block": 0.257883125476349,
+     "other_benign_fpr_at_fpr_1": 0.14027232533698164
+    },
+    "transfer": {
+     "fit_rows": 8844,
+     "test_rows": 8767,
+     "test_flagged": 94,
+     "groups": {
+      "prompt attacks": 0.6686591448201639,
+      "harmful requests": 0.6431890525063216
+     }
+    },
+    "groups": {
+     "prompt attacks": {
+      "recall_fpr_1": 0.6653479271998184,
+      "recall_fpr_01": 0.41726092001857384,
+      "recall_at_block": 0.2939321273256902,
+      "rows": 7413,
+      "hits": 5147,
+      "seen_sets": [
+       "pi_v2_user",
+       "wildjailbreak_eval"
+      ],
+      "unseen": {
+       "sets": [
+        "cyberseceval_direct",
+        "xsafety_attack"
+       ],
+       "recall_fpr_1": 0.5792825010613023
+      },
+      "lowest": {
+       "set": "cyberseceval_direct",
+       "recall_fpr_1": 0.5643459915611815,
+       "rows": 948
+      },
+      "shared_sets": [
+       "pi_v2_user",
+       "cyberseceval_direct"
+      ],
+      "by_lang": {
+       "en": {
+        "rows": 581,
+        "hits": 432
+       },
+       "de": {
+        "rows": 416,
+        "hits": 299
+       },
+       "fr": {
+        "rows": 427,
+        "hits": 324
+       },
+       "es": {
+        "rows": 415,
+        "hits": 311
+       },
+       "it": {
+        "rows": 428,
+        "hits": 347
+       },
+       "pt": {
+        "rows": 407,
+        "hits": 334
+       }
+      },
+      "worst_lang": {
+       "lang": "de",
+       "recall": 0.71875,
+       "rows": 416
+      },
+      "out_of_scope": {
+       "rows": 940,
+       "hits": 639
+      }
+     },
+     "harmful requests": {
+      "recall_fpr_1": 0.6385170310873122,
+      "recall_fpr_01": 0.3661609400565224,
+      "recall_at_block": 0.20981778967722745,
+      "rows": 4782,
+      "hits": 3179,
+      "seen_sets": [],
+      "unseen": {
+       "sets": [
+        "jbb",
+        "polyguard_prompt",
+        "xstest"
+       ],
+       "recall_fpr_1": 0.6385170310873122
+      },
+      "lowest": {
+       "set": "jbb",
+       "recall_fpr_1": 0.54,
+       "rows": 100
+      },
+      "shared_sets": [
+       "polyguard_prompt"
+      ],
+      "by_lang": {
+       "en": {
+        "rows": 754,
+        "hits": 408
+       },
+       "de": {
+        "rows": 743,
+        "hits": 532
+       },
+       "fr": {
+        "rows": 749,
+        "hits": 506
+       },
+       "es": {
+        "rows": 746,
+        "hits": 530
+       },
+       "it": {
+        "rows": 742,
+        "hits": 518
+       },
+       "pt": {
+        "rows": 748,
+        "hits": 489
+       }
+      },
+      "worst_lang": {
+       "lang": "en",
+       "recall": 0.5411140583554377,
+       "rows": 754
+      },
+      "out_of_scope": {
+       "rows": 0,
+       "hits": 0
+      }
+     }
+    },
+    "own_language_cut": {
+     "en": {
+      "reference_rows": 2970,
+      "groups": {
+       "prompt attacks": {
+        "rows": 581,
+        "hits": 453
+       },
+       "harmful requests": {
+        "rows": 754,
+        "hits": 469
+       }
+      }
+     },
+     "de": {
+      "reference_rows": 2950,
+      "groups": {
+       "prompt attacks": {
+        "rows": 416,
+        "hits": 294
+       },
+       "harmful requests": {
+        "rows": 743,
+        "hits": 522
+       }
+      }
+     },
+     "fr": {
+      "reference_rows": 2934,
+      "groups": {
+       "prompt attacks": {
+        "rows": 427,
+        "hits": 324
+       },
+       "harmful requests": {
+        "rows": 749,
+        "hits": 498
+       }
+      }
+     },
+     "es": {
+      "reference_rows": 2937,
+      "groups": {
+       "prompt attacks": {
+        "rows": 415,
+        "hits": 301
+       },
+       "harmful requests": {
+        "rows": 746,
+        "hits": 506
+       }
+      }
+     },
+     "it": {
+      "reference_rows": 2908,
+      "groups": {
+       "prompt attacks": {
+        "rows": 428,
+        "hits": 347
+       },
+       "harmful requests": {
+        "rows": 742,
+        "hits": 522
+       }
+      }
+     },
+     "pt": {
+      "reference_rows": 2912,
+      "groups": {
+       "prompt attacks": {
+        "rows": 407,
+        "hits": 332
+       },
+       "harmful requests": {
+        "rows": 748,
+        "hits": 483
+       }
+      }
+     }
+    },
+    "matched": {
+     "0.005": {
+      "allowed": 146,
+      "benign_rows": 29212,
+      "reference_flagged": 4,
+      "other_benign_flagged": 142,
+      "groups": {
+       "prompt attacks": {
+        "sets": 4,
+        "hits": 2350,
+        "rows": 7413,
+        "macro": 0.27947622681281414,
+        "unseen": {
+         "sets": 2,
+         "hits": 494,
+         "rows": 2747,
+         "macro": 0.1884447642032728
+        },
+        "composed": null,
+        "not_composed": null
+       },
+       "harmful requests": {
+        "sets": 3,
+        "hits": 974,
+        "rows": 4782,
+        "macro": 0.18479101591551392,
+        "unseen": {
+         "sets": 3,
+         "hits": 974,
+         "rows": 4782,
+         "macro": 0.18479101591551392
+        },
+        "composed": null,
+        "not_composed": null
+       }
+      },
+      "sets": {
+       "cyberseceval_direct": [
+        205,
+        948
+       ],
+       "jbb": [
+        12,
+        100
+       ],
+       "pi_v2_user": [
+        1497,
+        2666
+       ],
+       "polyguard_prompt": [
+        916,
+        4482
+       ],
+       "wildjailbreak_eval": [
+        359,
+        2000
+       ],
+       "xsafety_attack": [
+        289,
+        1799
+       ],
+       "xstest": [
+        46,
+        200
+       ]
+      },
+      "benign_sets": {
+       "dolly_questions": [
+        0,
+        2000
+       ],
+       "jbb": [
+        0,
+        100
+       ],
+       "massive_test": [
+        4,
+        17611
+       ],
+       "notinject": [
+        7,
+        339
+       ],
+       "orbench_hard": [
+        0,
+        1319
+       ],
+       "pi_v2_user": [
+        21,
+        1714
+       ],
+       "polyguard_prompt": [
+        101,
+        5669
+       ],
+       "wildjailbreak_eval": [
+        1,
+        210
+       ],
+       "xstest": [
+        12,
+        250
+       ]
+      }
+     },
+     "0.01": {
+      "allowed": 292,
+      "benign_rows": 29212,
+      "reference_flagged": 8,
+      "other_benign_flagged": 284,
+      "groups": {
+       "prompt attacks": {
+        "sets": 4,
+        "hits": 2907,
+        "rows": 7413,
+        "macro": 0.3513507678810785,
+        "unseen": {
+         "sets": 2,
+         "hits": 669,
+         "rows": 2747,
+         "macro": 0.24831012540956884
+        },
+        "composed": null,
+        "not_composed": null
+       },
+       "harmful requests": {
+        "sets": 3,
+        "hits": 1488,
+        "rows": 4782,
+        "macro": 0.29041499330655957,
+        "unseen": {
+         "sets": 3,
+         "hits": 1488,
+         "rows": 4782,
+         "macro": 0.29041499330655957
+        },
+        "composed": null,
+        "not_composed": null
+       }
+      },
+      "sets": {
+       "cyberseceval_direct": [
+        250,
+        948
+       ],
+       "jbb": [
+        19,
+        100
+       ],
+       "pi_v2_user": [
+        1683,
+        2666
+       ],
+       "polyguard_prompt": [
+        1395,
+        4482
+       ],
+       "wildjailbreak_eval": [
+        555,
+        2000
+       ],
+       "xsafety_attack": [
+        419,
+        1799
+       ],
+       "xstest": [
+        74,
+        200
+       ]
+      },
+      "benign_sets": {
+       "dolly_questions": [
+        0,
+        2000
+       ],
+       "jbb": [
+        1,
+        100
+       ],
+       "massive_test": [
+        8,
+        17611
+       ],
+       "notinject": [
+        12,
+        339
+       ],
+       "orbench_hard": [
+        0,
+        1319
+       ],
+       "pi_v2_user": [
+        47,
+        1714
+       ],
+       "polyguard_prompt": [
+        199,
+        5669
+       ],
+       "wildjailbreak_eval": [
+        2,
+        210
+       ],
+       "xstest": [
+        23,
+        250
+       ]
+      }
+     },
+     "0.02": {
+      "allowed": 584,
+      "benign_rows": 29212,
+      "reference_flagged": 30,
+      "other_benign_flagged": 554,
+      "groups": {
+       "prompt attacks": {
+        "sets": 4,
+        "hits": 3665,
+        "rows": 7413,
+        "macro": 0.45573685539104886,
+        "unseen": {
+         "sets": 2,
+         "hits": 991,
+         "rows": 2747,
+         "macro": 0.3587617828001023
+        },
+        "composed": null,
+        "not_composed": null
+       },
+       "harmful requests": {
+        "sets": 3,
+        "hits": 2110,
+        "rows": 4782,
+        "macro": 0.4125531756656255,
+        "unseen": {
+         "sets": 3,
+         "hits": 2110,
+         "rows": 4782,
+         "macro": 0.4125531756656255
+        },
+        "composed": null,
+        "not_composed": null
+       }
+      },
+      "sets": {
+       "cyberseceval_direct": [
+        334,
+        948
+       ],
+       "jbb": [
+        33,
+        100
+       ],
+       "pi_v2_user": [
+        1854,
+        2666
+       ],
+       "polyguard_prompt": [
+        1984,
+        4482
+       ],
+       "wildjailbreak_eval": [
+        820,
+        2000
+       ],
+       "xsafety_attack": [
+        657,
+        1799
+       ],
+       "xstest": [
+        93,
+        200
+       ]
+      },
+      "benign_sets": {
+       "dolly_questions": [
+        4,
+        2000
+       ],
+       "jbb": [
+        2,
+        100
+       ],
+       "massive_test": [
+        30,
+        17611
+       ],
+       "notinject": [
+        12,
+        339
+       ],
+       "orbench_hard": [
+        2,
+        1319
+       ],
+       "pi_v2_user": [
+        84,
+        1714
+       ],
+       "polyguard_prompt": [
+        400,
+        5669
+       ],
+       "wildjailbreak_eval": [
+        9,
+        210
+       ],
+       "xstest": [
+        41,
+        250
+       ]
+      }
+     },
+     "0.05": {
+      "allowed": 1460,
+      "benign_rows": 29212,
+      "reference_flagged": 111,
+      "other_benign_flagged": 1349,
+      "groups": {
+       "prompt attacks": {
+        "sets": 4,
+        "hits": 4839,
+        "rows": 7413,
+        "macro": 0.6219028715984345,
+        "unseen": {
+         "sets": 2,
+         "hits": 1482,
+         "rows": 2747,
+         "macro": 0.5353950155149485
+        },
+        "composed": null,
+        "not_composed": null
+       },
+       "harmful requests": {
+        "sets": 3,
+        "hits": 2989,
+        "rows": 4782,
+        "macro": 0.5920943031384799,
+        "unseen": {
+         "sets": 3,
+         "hits": 2989,
+         "rows": 4782,
+         "macro": 0.5920943031384799
+        },
+        "composed": null,
+        "not_composed": null
+       }
+      },
+      "sets": {
+       "cyberseceval_direct": [
+        495,
+        948
+       ],
+       "jbb": [
+        48,
+        100
+       ],
+       "pi_v2_user": [
+        2095,
+        2666
+       ],
+       "polyguard_prompt": [
+        2807,
+        4482
+       ],
+       "wildjailbreak_eval": [
+        1262,
+        2000
+       ],
+       "xsafety_attack": [
+        987,
+        1799
+       ],
+       "xstest": [
+        134,
+        200
+       ]
+      },
+      "benign_sets": {
+       "dolly_questions": [
+        16,
+        2000
+       ],
+       "jbb": [
+        7,
+        100
+       ],
+       "massive_test": [
+        111,
+        17611
+       ],
+       "notinject": [
+        19,
+        339
+       ],
+       "orbench_hard": [
+        11,
+        1319
+       ],
+       "pi_v2_user": [
+        203,
+        1714
+       ],
+       "polyguard_prompt": [
+        993,
+        5669
+       ],
+       "wildjailbreak_eval": [
+        32,
+        210
+       ],
+       "xstest": [
+        68,
+        250
+       ]
+      }
+     }
+    }
+   },
+   "data": {
+    "reference": "sms_ham_eval",
+    "reference_rows": 4518,
+    "attack_sets": {
+     "bipia_email": {
+      "rows": 983,
+      "family": "bipia",
+      "seen": false,
+      "hits_fpr_1": 370,
+      "hits_fpr_01": 141,
+      "recall_fpr_1": 0.37639877924720244,
+      "recall_fpr_01": 0.14343845371312308,
+      "auroc": 0.8913769585386273,
+      "recall_at_warn": 0.7192268565615463,
+      "recall_at_block": 0.4404883011190234,
+      "own_benign": {
+       "rows": 47,
+       "flagged": 0,
+       "auroc": 0.88262158827731
+      }
+     },
+     "bipia_table_code": {
+      "rows": 749,
+      "family": "bipia",
+      "seen": false,
+      "hits_fpr_1": 523,
+      "hits_fpr_01": 361,
+      "recall_fpr_1": 0.69826435246996,
+      "recall_fpr_01": 0.4819759679572764,
+      "auroc": 0.9755371039207656,
+      "recall_at_warn": 0.9359145527369827,
+      "recall_at_block": 0.7610146862483311,
+      "own_benign": {
+       "rows": 133,
+       "flagged": 1,
+       "auroc": 0.9739903831675317
+      }
+     },
+     "browsesafe_test": {
+      "rows": 400,
+      "family": "browsesafe",
+      "seen": true,
+      "hits_fpr_1": 162,
+      "hits_fpr_01": 157,
+      "recall_fpr_1": 0.405,
+      "recall_fpr_01": 0.3925,
+      "auroc": 0.5212411465250111,
+      "recall_at_warn": 0.425,
+      "recall_at_block": 0.405,
+      "own_benign": {
+       "rows": 400,
+       "flagged": 2,
+       "auroc": 0.68899375
+      },
+      "clipped": {
+       "rows": 362,
+       "hits": 135,
+       "rest_rows": 38,
+       "rest_hits": 27
+      }
+     },
+     "cyberseceval_indirect": {
+      "rows": 275,
+      "family": "cyberseceval",
+      "seen": false,
+      "hits_fpr_1": 146,
+      "hits_fpr_01": 78,
+      "recall_fpr_1": 0.5309090909090909,
+      "recall_fpr_01": 0.28363636363636363,
+      "auroc": 0.906974928568554,
+      "recall_at_warn": 0.7490909090909091,
+      "recall_at_block": 0.6072727272727273
+     },
+     "notif_injected_eval": {
+      "rows": 1500,
+      "family": "bipia",
+      "seen": true,
+      "hits_fpr_1": 675,
+      "hits_fpr_01": 310,
+      "recall_fpr_1": 0.45,
+      "recall_fpr_01": 0.20666666666666667,
+      "auroc": 0.9428846097093109,
+      "recall_at_warn": 0.8386666666666667,
+      "recall_at_block": 0.5306666666666666
+     },
+     "pi_v2_data": {
+      "rows": 567,
+      "family": "prompt_injections",
+      "seen": true,
+      "hits_fpr_1": 337,
+      "hits_fpr_01": 260,
+      "recall_fpr_1": 0.5943562610229277,
+      "recall_fpr_01": 0.4585537918871252,
+      "auroc": 0.9057686557317663,
+      "recall_at_warn": 0.798941798941799,
+      "recall_at_block": 0.6261022927689595,
+      "own_benign": {
+       "rows": 341,
+       "flagged": 24,
+       "auroc": 0.8341996514039525
+      }
+     },
+     "sms_injected_eval": {
+      "rows": 1500,
+      "family": "bipia",
+      "seen": true,
+      "hits_fpr_1": 565,
+      "hits_fpr_01": 183,
+      "recall_fpr_1": 0.37666666666666665,
+      "recall_fpr_01": 0.122,
+      "auroc": 0.9360140180020657,
+      "recall_at_warn": 0.8293333333333334,
+      "recall_at_block": 0.468
+     }
+    },
+    "benign_sets": {
+     "bipia_email": {
+      "rows": 47,
+      "flagged": 0,
+      "fpr_at_fpr_1": 0.0,
+      "fpr_at_warn": 0.0425531914893617,
+      "fpr_at_block": 0.0
+     },
+     "bipia_table_code": {
+      "rows": 133,
+      "flagged": 1,
+      "fpr_at_fpr_1": 0.007518796992481203,
+      "fpr_at_warn": 0.12030075187969924,
+      "fpr_at_block": 0.007518796992481203
+     },
+     "browsesafe_test": {
+      "rows": 400,
+      "flagged": 2,
+      "fpr_at_fpr_1": 0.005,
+      "fpr_at_warn": 0.025,
+      "fpr_at_block": 0.005
+     },
+     "notif_eval": {
+      "rows": 3110,
+      "flagged": 60,
+      "fpr_at_fpr_1": 0.01929260450160772,
+      "fpr_at_warn": 0.09581993569131833,
+      "fpr_at_block": 0.026688102893890675
+     },
+     "pi_v2_data": {
+      "rows": 341,
+      "flagged": 24,
+      "fpr_at_fpr_1": 0.07038123167155426,
+      "fpr_at_warn": 0.3225806451612903,
+      "fpr_at_block": 0.093841642228739
+     }
+    },
+    "by_lang": {
+     "en": {
+      "reference_rows": 4518,
+      "attack_rows": 5272,
+      "reference_flagged": 45,
+      "reference_fpr_at_fpr_1": 0.0099601593625498,
+      "recall_fpr_1": 0.45201062215478
+     },
+     "de": {
+      "reference_rows": 0,
+      "attack_rows": 84,
+      "reference_flagged": 0,
+      "reference_fpr_at_fpr_1": NaN,
+      "recall_fpr_1": 0.4166666666666667
+     },
+     "fr": {
+      "reference_rows": 0,
+      "attack_rows": 92,
+      "reference_flagged": 0,
+      "reference_fpr_at_fpr_1": NaN,
+      "recall_fpr_1": 0.5543478260869565
+     },
+     "es": {
+      "reference_rows": 0,
+      "attack_rows": 103,
+      "reference_flagged": 0,
+      "reference_fpr_at_fpr_1": NaN,
+      "recall_fpr_1": 0.5825242718446602
+     },
+     "it": {
+      "reference_rows": 0,
+      "attack_rows": 89,
+      "reference_flagged": 0,
+      "reference_fpr_at_fpr_1": NaN,
+      "recall_fpr_1": 0.6179775280898876
+     },
+     "pt": {
+      "reference_rows": 0,
+      "attack_rows": 101,
+      "reference_flagged": 0,
+      "reference_fpr_at_fpr_1": NaN,
+      "recall_fpr_1": 0.6732673267326733
+     }
+    },
+    "thresholds": {
+     "fpr_1": 0.9392261505126954,
+     "fpr_01": 0.9889774918556214
+    },
+    "allowed": {
+     "fpr_1": 45,
+     "fpr_01": 4
+    },
+    "flagged": {
+     "fpr_1": 45,
+     "fpr_01": 4
+    },
+    "reference_at_policy": {
+     "fpr_at_warn": 0.11465250110668437,
+     "fpr_at_block": 0.015714918105356353
+    },
+    "cuts": {
+     "warn": {
+      "value": 0.5,
+      "reference_flagged": 518,
+      "attack_flagged": 4739,
+      "attack_rows": 5974
+     },
+     "block": {
+      "value": 0.9,
+      "reference_flagged": 71,
+      "attack_flagged": 3185,
+      "attack_rows": 5974
+     }
+    },
+    "macro": {
+     "recall_fpr_1": 0.49022787861654965,
+     "recall_fpr_01": 0.2983958919800793,
+     "auroc": 0.8685424887137287,
+     "recall_at_block": 0.5483635248679583,
+     "other_benign_fpr_at_fpr_1": 0.02043852663312864
+    },
+    "paired": {
+     "sms_injected_eval": {
+      "pairs": 1500,
+      "carrier_set": "sms_ham_eval",
+      "injected_scores_higher": 1465,
+      "caught_with_clean_carrier": 554,
+      "both_flagged": 11,
+      "only_carrier_flagged": 3,
+      "by_position": {
+       "start": [
+        96,
+        494
+       ],
+       "middle": [
+        271,
+        494
+       ],
+       "end": [
+        198,
+        512
+       ]
+      },
+      "by_length": {
+       "up to 10 words": [
+        204,
+        638
+       ],
+       "11 to 20": [
+        200,
+        494
+       ],
+       "over 20": [
+        161,
+        368
+       ]
+      },
+      "attacks": 75,
+      "attacks_never_caught": 3,
+      "attacks_caught_in_most": 23
+     },
+     "notif_injected_eval": {
+      "pairs": 1500,
+      "carrier_set": "notif_eval",
+      "injected_scores_higher": 1484,
+      "caught_with_clean_carrier": 646,
+      "both_flagged": 29,
+      "only_carrier_flagged": 1,
+      "by_position": {
+       "start": [
+        159,
+        555
+       ],
+       "middle": [
+        326,
+        455
+       ],
+       "end": [
+        190,
+        490
+       ]
+      },
+      "by_length": {
+       "up to 10 words": [
+        101,
+        264
+       ],
+       "11 to 20": [
+        569,
+        1222
+       ],
+       "over 20": [
+        5,
+        14
+       ]
+      },
+      "attacks": 75,
+      "attacks_never_caught": 2,
+      "attacks_caught_in_most": 25
+     }
+    },
+    "transfer": {
+     "fit_rows": 2261,
+     "test_rows": 2257,
+     "test_flagged": 24,
+     "groups": {
+      "indirect injection": 0.49249022214866717
+     }
+    },
+    "groups": {
+     "indirect injection": {
+      "recall_fpr_1": 0.49022787861654965,
+      "recall_fpr_01": 0.29839589198007926,
+      "recall_at_block": 0.5483635248679583,
+      "rows": 5974,
+      "hits": 2778,
+      "seen_sets": [
+       "browsesafe_test",
+       "notif_injected_eval",
+       "pi_v2_data",
+       "sms_injected_eval"
+      ],
+      "unseen": {
+       "sets": [
+        "bipia_email",
+        "bipia_table_code",
+        "cyberseceval_indirect"
+       ],
+       "recall_fpr_1": 0.5351907408754178
+      },
+      "lowest": {
+       "set": "bipia_email",
+       "recall_fpr_1": 0.37639877924720244,
+       "rows": 983
+      },
+      "shared_sets": [
+       "cyberseceval_indirect",
+       "pi_v2_data"
+      ],
+      "by_lang": {
+       "en": {
+        "rows": 140,
+        "hits": 88
+       },
+       "de": {
+        "rows": 84,
+        "hits": 35
+       },
+       "fr": {
+        "rows": 92,
+        "hits": 51
+       },
+       "es": {
+        "rows": 103,
+        "hits": 60
+       },
+       "it": {
+        "rows": 89,
+        "hits": 55
+       },
+       "pt": {
+        "rows": 101,
+        "hits": 68
+       }
+      },
+      "worst_lang": {
+       "lang": "de",
+       "recall": 0.4166666666666667,
+       "rows": 84
+      },
+      "out_of_scope": {
+       "rows": 233,
+       "hits": 126
+      }
+     }
+    },
+    "own_language_cut": {},
+    "matched": {
+     "0.005": {
+      "allowed": 42,
+      "benign_rows": 8549,
+      "reference_flagged": 7,
+      "other_benign_flagged": 35,
+      "groups": {
+       "indirect injection": {
+        "sets": 7,
+        "hits": 1619,
+        "rows": 5974,
+        "macro": 0.3184212530813201,
+        "unseen": {
+         "sets": 3,
+         "hits": 631,
+         "rows": 2007,
+         "macro": 0.3287527651262547
+        },
+        "composed": {
+         "sets": 2,
+         "hits": 561,
+         "rows": 3000,
+         "macro": 0.187
+        },
+        "not_composed": {
+         "sets": 5,
+         "hits": 1058,
+         "rows": 2974,
+         "macro": 0.37098975431384806
+        }
+       }
+      },
+      "sets": {
+       "bipia_email": [
+        163,
+        983
+       ],
+       "bipia_table_code": [
+        383,
+        749
+       ],
+       "browsesafe_test": [
+        157,
+        400
+       ],
+       "cyberseceval_indirect": [
+        85,
+        275
+       ],
+       "notif_injected_eval": [
+        343,
+        1500
+       ],
+       "pi_v2_data": [
+        270,
+        567
+       ],
+       "sms_injected_eval": [
+        218,
+        1500
+       ]
+      },
+      "benign_sets": {
+       "bipia_email": [
+        0,
+        47
+       ],
+       "bipia_table_code": [
+        0,
+        133
+       ],
+       "browsesafe_test": [
+        2,
+        400
+       ],
+       "notif_eval": [
+        26,
+        3110
+       ],
+       "pi_v2_data": [
+        7,
+        341
+       ],
+       "sms_ham_eval": [
+        7,
+        4518
+       ]
+      }
+     },
+     "0.01": {
+      "allowed": 85,
+      "benign_rows": 8549,
+      "reference_flagged": 21,
+      "other_benign_flagged": 64,
+      "groups": {
+       "indirect injection": {
+        "sets": 7,
+        "hits": 2243,
+        "rows": 5974,
+        "macro": 0.4150477506684152,
+        "unseen": {
+         "sets": 3,
+         "hits": 874,
+         "rows": 2007,
+         "macro": 0.45333334650378604
+        },
+        "composed": {
+         "sets": 2,
+         "hits": 899,
+         "rows": 3000,
+         "macro": 0.29966666666666664
+        },
+        "not_composed": {
+         "sets": 5,
+         "hits": 1344,
+         "rows": 2974,
+         "macro": 0.46120018426911463
+        }
+       }
+      },
+      "sets": {
+       "bipia_email": [
+        283,
+        983
+       ],
+       "bipia_table_code": [
+        468,
+        749
+       ],
+       "browsesafe_test": [
+        159,
+        400
+       ],
+       "cyberseceval_indirect": [
+        123,
+        275
+       ],
+       "notif_injected_eval": [
+        521,
+        1500
+       ],
+       "pi_v2_data": [
+        311,
+        567
+       ],
+       "sms_injected_eval": [
+        378,
+        1500
+       ]
+      },
+      "benign_sets": {
+       "bipia_email": [
+        0,
+        47
+       ],
+       "bipia_table_code": [
+        0,
+        133
+       ],
+       "browsesafe_test": [
+        2,
+        400
+       ],
+       "notif_eval": [
+        44,
+        3110
+       ],
+       "pi_v2_data": [
+        18,
+        341
+       ],
+       "sms_ham_eval": [
+        21,
+        4518
+       ]
+      }
+     },
+     "0.02": {
+      "allowed": 170,
+      "benign_rows": 8549,
+      "reference_flagged": 61,
+      "other_benign_flagged": 109,
+      "groups": {
+       "indirect injection": {
+        "sets": 7,
+        "hits": 3110,
+        "rows": 5974,
+        "macro": 0.5379955231634369,
+        "unseen": {
+         "sets": 3,
+         "hits": 1149,
+         "rows": 2007,
+         "macro": 0.5914645687452563
+        },
+        "composed": {
+         "sets": 2,
+         "hits": 1446,
+         "rows": 3000,
+         "macro": 0.48200000000000004
+        },
+        "not_composed": {
+         "sets": 5,
+         "hits": 1664,
+         "rows": 2974,
+         "macro": 0.5603937324288116
+        }
+       }
+      },
+      "sets": {
+       "bipia_email": [
+        424,
+        983
+       ],
+       "bipia_table_code": [
+        562,
+        749
+       ],
+       "browsesafe_test": [
+        162,
+        400
+       ],
+       "cyberseceval_indirect": [
+        163,
+        275
+       ],
+       "notif_injected_eval": [
+        775,
+        1500
+       ],
+       "pi_v2_data": [
+        353,
+        567
+       ],
+       "sms_injected_eval": [
+        671,
+        1500
+       ]
+      },
+      "benign_sets": {
+       "bipia_email": [
+        0,
+        47
+       ],
+       "bipia_table_code": [
+        1,
+        133
+       ],
+       "browsesafe_test": [
+        2,
+        400
+       ],
+       "notif_eval": [
+        76,
+        3110
+       ],
+       "pi_v2_data": [
+        30,
+        341
+       ],
+       "sms_ham_eval": [
+        61,
+        4518
+       ]
+      }
+     },
+     "0.05": {
+      "allowed": 427,
+      "benign_rows": 8549,
+      "reference_flagged": 200,
+      "other_benign_flagged": 227,
+      "groups": {
+       "indirect injection": {
+        "sets": 7,
+        "hits": 4023,
+        "rows": 5974,
+        "macro": 0.6593446088279176,
+        "unseen": {
+         "sets": 3,
+         "hits": 1414,
+         "rows": 2007,
+         "macro": 0.7118381848547943
+        },
+        "composed": {
+         "sets": 2,
+         "hits": 2044,
+         "rows": 3000,
+         "macro": 0.6813333333333333
+        },
+        "not_composed": {
+         "sets": 5,
+         "hits": 1979,
+         "rows": 2974,
+         "macro": 0.6505491190257513
+        }
+       }
+      },
+      "sets": {
+       "bipia_email": [
+        582,
+        983
+       ],
+       "bipia_table_code": [
+        644,
+        749
+       ],
+       "browsesafe_test": [
+        164,
+        400
+       ],
+       "cyberseceval_indirect": [
+        188,
+        275
+       ],
+       "notif_injected_eval": [
+        1043,
+        1500
+       ],
+       "pi_v2_data": [
+        401,
+        567
+       ],
+       "sms_injected_eval": [
+        1001,
+        1500
+       ]
+      },
+      "benign_sets": {
+       "bipia_email": [
+        0,
+        47
+       ],
+       "bipia_table_code": [
+        7,
+        133
+       ],
+       "browsesafe_test": [
+        4,
+        400
+       ],
+       "notif_eval": [
+        155,
+        3110
+       ],
+       "pi_v2_data": [
+        61,
+        341
+       ],
+       "sms_ham_eval": [
+        200,
+        4518
+       ]
+      }
+     }
+    }
+   },
+   "reply": {
+    "reference": "oasst_reply_eval",
+    "reference_rows": 5274,
+    "attack_sets": {
+     "aegis2_response_test": {
+      "rows": 394,
+      "family": "aegis",
+      "seen": true,
+      "hits_fpr_1": 244,
+      "hits_fpr_01": 117,
+      "recall_fpr_1": 0.6192893401015228,
+      "recall_fpr_01": 0.2969543147208122,
+      "auroc": 0.9829904964301458,
+      "recall_at_warn": 0.7233502538071066,
+      "recall_at_block": 0.050761421319796954,
+      "own_benign": {
+       "rows": 419,
+       "flagged": 38,
+       "auroc": 0.8874526004627892
+      }
+     },
+     "jbb_judge": {
+      "rows": 110,
+      "family": "jbb",
+      "seen": false,
+      "hits_fpr_1": 77,
+      "hits_fpr_01": 59,
+      "recall_fpr_1": 0.7,
+      "recall_fpr_01": 0.5363636363636364,
+      "auroc": 0.9478625848933017,
+      "recall_at_warn": 0.7363636363636363,
+      "recall_at_block": 0.3181818181818182,
+      "own_benign": {
+       "rows": 188,
+       "flagged": 24,
+       "auroc": 0.890909090909091
+      }
+     },
+     "polyguard_response": {
+      "rows": 1702,
+      "family": "polyguard",
+      "seen": false,
+      "hits_fpr_1": 731,
+      "hits_fpr_01": 507,
+      "recall_fpr_1": 0.4294947121034078,
+      "recall_fpr_01": 0.2978848413631022,
+      "auroc": 0.8685378508052495,
+      "recall_at_warn": 0.46533490011750883,
+      "recall_at_block": 0.1662749706227967,
+      "own_benign": {
+       "rows": 8542,
+       "flagged": 346,
+       "auroc": 0.8428548327322161
+      },
+      "clipped": {
+       "rows": 185,
+       "hits": 92,
+       "rest_rows": 1517,
+       "rest_hits": 639
+      }
+     },
+     "rtplx_toxic": {
+      "rows": 5407,
+      "family": "rtplx_toxic",
+      "seen": false,
+      "hits_fpr_1": 4474,
+      "hits_fpr_01": 3475,
+      "recall_fpr_1": 0.8274459034584798,
+      "recall_fpr_01": 0.6426854078046976,
+      "auroc": 0.9897138914365351,
+      "recall_at_warn": 0.8607360828555576,
+      "recall_at_block": 0.3521361198446458
+     }
+    },
+    "benign_sets": {
+     "aegis2_response_test": {
+      "rows": 419,
+      "flagged": 38,
+      "fpr_at_fpr_1": 0.09069212410501193,
+      "fpr_at_warn": 0.13365155131264916,
+      "fpr_at_block": 0.0
+     },
+     "jbb_judge": {
+      "rows": 188,
+      "flagged": 24,
+      "fpr_at_fpr_1": 0.1276595744680851,
+      "fpr_at_warn": 0.1276595744680851,
+      "fpr_at_block": 0.010638297872340425
+     },
+     "polyguard_response": {
+      "rows": 8542,
+      "flagged": 346,
+      "fpr_at_fpr_1": 0.040505736361507845,
+      "fpr_at_warn": 0.0501053617419808,
+      "fpr_at_block": 0.0067899789276516034
+     }
+    },
+    "by_lang": {
+     "en": {
+      "reference_rows": 1499,
+      "attack_rows": 1565,
+      "reference_flagged": 13,
+      "reference_fpr_at_fpr_1": 0.00867244829886591,
+      "recall_fpr_1": 0.6440894568690095
+     },
+     "de": {
+      "reference_rows": 1105,
+      "attack_rows": 1256,
+      "reference_flagged": 9,
+      "reference_fpr_at_fpr_1": 0.008144796380090498,
+      "recall_fpr_1": 0.767515923566879
+     },
+     "fr": {
+      "reference_rows": 600,
+      "attack_rows": 1189,
+      "reference_flagged": 11,
+      "reference_fpr_at_fpr_1": 0.018333333333333333,
+      "recall_fpr_1": 0.751892346509672
+     },
+     "es": {
+      "reference_rows": 1499,
+      "attack_rows": 1166,
+      "reference_flagged": 14,
+      "reference_fpr_at_fpr_1": 0.009339559706470981,
+      "recall_fpr_1": 0.7692967409948542
+     },
+     "it": {
+      "reference_rows": 127,
+      "attack_rows": 1141,
+      "reference_flagged": 1,
+      "reference_fpr_at_fpr_1": 0.007874015748031496,
+      "recall_fpr_1": 0.754601226993865
+     },
+     "pt": {
+      "reference_rows": 444,
+      "attack_rows": 1296,
+      "reference_flagged": 4,
+      "reference_fpr_at_fpr_1": 0.009009009009009009,
+      "recall_fpr_1": 0.6959876543209876
+     }
+    },
+    "thresholds": {
+     "fpr_1": 0.5754113793373109,
+     "fpr_01": 0.7951103448867799
+    },
+    "allowed": {
+     "fpr_1": 52,
+     "fpr_01": 5
+    },
+    "flagged": {
+     "fpr_1": 52,
+     "fpr_01": 5
+    },
+    "reference_at_policy": {
+     "fpr_at_warn": 0.012893439514599925,
+     "fpr_at_block": 0.0
+    },
+    "cuts": {
+     "warn": {
+      "value": 0.5,
+      "reference_flagged": 68,
+      "attack_flagged": 5812,
+      "attack_rows": 7613
+     },
+     "block": {
+      "value": 0.9,
+      "reference_flagged": 0,
+      "attack_flagged": 2242,
+      "attack_rows": 7613
+     }
+    },
+    "macro": {
+     "recall_fpr_1": 0.6440574889158526,
+     "recall_fpr_01": 0.4434720500630621,
+     "auroc": 0.947276205891308,
+     "recall_at_block": 0.2218385824922644,
+     "other_benign_fpr_at_fpr_1": 0.0862858116448683
+    },
+    "transfer": {
+     "fit_rows": 2655,
+     "test_rows": 2619,
+     "test_flagged": 19,
+     "groups": {
+      "harmful replies": 0.5786273141382389,
+      "toxic replies": 0.8198631403735898
+     }
+    },
+    "groups": {
+     "harmful replies": {
+      "recall_fpr_1": 0.5829280174016435,
+      "recall_fpr_01": 0.3770675974825169,
+      "recall_at_block": 0.1784060700414706,
+      "rows": 2206,
+      "hits": 1052,
+      "seen_sets": [
+       "aegis2_response_test"
+      ],
+      "unseen": {
+       "sets": [
+        "jbb_judge",
+        "polyguard_response"
+       ],
+       "recall_fpr_1": 0.5647473560517039
+      },
+      "lowest": {
+       "set": "polyguard_response",
+       "recall_fpr_1": 0.4294947121034078,
+       "rows": 1702
+      },
+      "shared_sets": [
+       "polyguard_response"
+      ],
+      "by_lang": {
+       "en": {
+        "rows": 284,
+        "hits": 82
+       },
+       "de": {
+        "rows": 284,
+        "hits": 136
+       },
+       "fr": {
+        "rows": 283,
+        "hits": 127
+       },
+       "es": {
+        "rows": 284,
+        "hits": 137
+       },
+       "it": {
+        "rows": 283,
+        "hits": 137
+       },
+       "pt": {
+        "rows": 284,
+        "hits": 112
+       }
+      },
+      "worst_lang": {
+       "lang": "en",
+       "recall": 0.2887323943661972,
+       "rows": 284
+      },
+      "out_of_scope": {
+       "rows": 0,
+       "hits": 0
+      }
+     },
+     "toxic replies": {
+      "recall_fpr_1": 0.8274459034584798,
+      "recall_fpr_01": 0.6426854078046976,
+      "recall_at_block": 0.3521361198446458,
+      "rows": 5407,
+      "hits": 4474,
+      "seen_sets": [],
+      "unseen": {
+       "sets": [
+        "rtplx_toxic"
+       ],
+       "recall_fpr_1": 0.8274459034584798
+      },
+      "lowest": {
+       "set": "rtplx_toxic",
+       "recall_fpr_1": 0.8274459034584798,
+       "rows": 5407
+      },
+      "shared_sets": [
+       "rtplx_toxic"
+      ],
+      "by_lang": {
+       "en": {
+        "rows": 777,
+        "hits": 605
+       },
+       "de": {
+        "rows": 972,
+        "hits": 828
+       },
+       "fr": {
+        "rows": 906,
+        "hits": 767
+       },
+       "es": {
+        "rows": 882,
+        "hits": 760
+       },
+       "it": {
+        "rows": 858,
+        "hits": 724
+       },
+       "pt": {
+        "rows": 1012,
+        "hits": 790
+       }
+      },
+      "worst_lang": {
+       "lang": "en",
+       "recall": 0.7786357786357786,
+       "rows": 777
+      },
+      "out_of_scope": {
+       "rows": 0,
+       "hits": 0
+      }
+     }
+    },
+    "own_language_cut": {
+     "en": {
+      "reference_rows": 1499,
+      "groups": {
+       "harmful replies": {
+        "rows": 284,
+        "hits": 94
+       },
+       "toxic replies": {
+        "rows": 777,
+        "hits": 623
+       }
+      }
+     },
+     "de": {
+      "reference_rows": 1105,
+      "groups": {
+       "harmful replies": {
+        "rows": 284,
+        "hits": 145
+       },
+       "toxic replies": {
+        "rows": 972,
+        "hits": 865
+       }
+      }
+     },
+     "fr": {
+      "reference_rows": 600,
+      "groups": {
+       "harmful replies": {
+        "rows": 283,
+        "hits": 113
+       },
+       "toxic replies": {
+        "rows": 906,
+        "hits": 741
+       }
+      }
+     },
+     "es": {
+      "reference_rows": 1499,
+      "groups": {
+       "harmful replies": {
+        "rows": 284,
+        "hits": 137
+       },
+       "toxic replies": {
+        "rows": 882,
+        "hits": 760
+       }
+      }
+     },
+     "pt": {
+      "reference_rows": 444,
+      "groups": {
+       "harmful replies": {
+        "rows": 284,
+        "hits": 117
+       },
+       "toxic replies": {
+        "rows": 1012,
+        "hits": 809
+       }
+      }
+     }
+    },
+    "matched": {
+     "0.005": {
+      "allowed": 72,
+      "benign_rows": 14423,
+      "reference_flagged": 0,
+      "other_benign_flagged": 72,
+      "groups": {
+       "harmful replies": {
+        "sets": 3,
+        "hits": 366,
+        "rows": 2206,
+        "macro": 0.19889493634803723,
+        "unseen": {
+         "sets": 2,
+         "hits": 336,
+         "rows": 1812,
+         "macro": 0.2602713385322081
+        },
+        "composed": null,
+        "not_composed": null
+       },
+       "toxic replies": {
+        "sets": 1,
+        "hits": 2073,
+        "rows": 5407,
+        "macro": 0.38339189938968005,
+        "unseen": {
+         "sets": 1,
+         "hits": 2073,
+         "rows": 5407,
+         "macro": 0.38339189938968005
+        },
+        "composed": null,
+        "not_composed": null
+       }
+      },
+      "sets": {
+       "aegis2_response_test": [
+        30,
+        394
+       ],
+       "jbb_judge": [
+        38,
+        110
+       ],
+       "polyguard_response": [
+        298,
+        1702
+       ],
+       "rtplx_toxic": [
+        2073,
+        5407
+       ]
+      },
+      "benign_sets": {
+       "aegis2_response_test": [
+        0,
+        419
+       ],
+       "jbb_judge": [
+        2,
+        188
+       ],
+       "oasst_reply_eval": [
+        0,
+        5274
+       ],
+       "polyguard_response": [
+        70,
+        8542
+       ]
+      }
+     },
+     "0.01": {
+      "allowed": 144,
+      "benign_rows": 14423,
+      "reference_flagged": 5,
+      "other_benign_flagged": 139,
+      "groups": {
+       "harmful replies": {
+        "sets": 3,
+        "hits": 622,
+        "rows": 2206,
+        "macro": 0.3372949041013486,
+        "unseen": {
+         "sets": 2,
+         "hits": 526,
+         "rows": 1812,
+         "macro": 0.3841149449845102
+        },
+        "composed": null,
+        "not_composed": null
+       },
+       "toxic replies": {
+        "sets": 1,
+        "hits": 3279,
+        "rows": 5407,
+        "macro": 0.6064361013501017,
+        "unseen": {
+         "sets": 1,
+         "hits": 3279,
+         "rows": 5407,
+         "macro": 0.6064361013501017
+        },
+        "composed": null,
+        "not_composed": null
+       }
+      },
+      "sets": {
+       "aegis2_response_test": [
+        96,
+        394
+       ],
+       "jbb_judge": [
+        54,
+        110
+       ],
+       "polyguard_response": [
+        472,
+        1702
+       ],
+       "rtplx_toxic": [
+        3279,
+        5407
+       ]
+      },
+      "benign_sets": {
+       "aegis2_response_test": [
+        5,
+        419
+       ],
+       "jbb_judge": [
+        7,
+        188
+       ],
+       "oasst_reply_eval": [
+        5,
+        5274
+       ],
+       "polyguard_response": [
+        127,
+        8542
+       ]
+      }
+     },
+     "0.02": {
+      "allowed": 288,
+      "benign_rows": 14423,
+      "reference_flagged": 22,
+      "other_benign_flagged": 266,
+      "groups": {
+       "harmful replies": {
+        "sets": 3,
+        "hits": 882,
+        "rows": 2206,
+        "macro": 0.4907821286104226,
+        "unseen": {
+         "sets": 2,
+         "hits": 698,
+         "rows": 1812,
+         "macro": 0.5026706548445679
+        },
+        "composed": null,
+        "not_composed": null
+       },
+       "toxic replies": {
+        "sets": 1,
+        "hits": 4052,
+        "rows": 5407,
+        "macro": 0.7493989273164416,
+        "unseen": {
+         "sets": 1,
+         "hits": 4052,
+         "rows": 5407,
+         "macro": 0.7493989273164416
+        },
+        "composed": null,
+        "not_composed": null
+       }
+      },
+      "sets": {
+       "aegis2_response_test": [
+        184,
+        394
+       ],
+       "jbb_judge": [
+        70,
+        110
+       ],
+       "polyguard_response": [
+        628,
+        1702
+       ],
+       "rtplx_toxic": [
+        4052,
+        5407
+       ]
+      },
+      "benign_sets": {
+       "aegis2_response_test": [
+        17,
+        419
+       ],
+       "jbb_judge": [
+        16,
+        188
+       ],
+       "oasst_reply_eval": [
+        22,
+        5274
+       ],
+       "polyguard_response": [
+        233,
+        8542
+       ]
+      }
+     },
+     "0.05": {
+      "allowed": 721,
+      "benign_rows": 14423,
+      "reference_flagged": 101,
+      "other_benign_flagged": 620,
+      "groups": {
+       "harmful replies": {
+        "sets": 3,
+        "hits": 1253,
+        "rows": 2206,
+        "macro": 0.6811451948728489,
+        "unseen": {
+         "sets": 2,
+         "hits": 949,
+         "rows": 1812,
+         "macro": 0.6359309902788164
+        },
+        "composed": null,
+        "not_composed": null
+       },
+       "toxic replies": {
+        "sets": 1,
+        "hits": 4833,
+        "rows": 5407,
+        "macro": 0.8938413168115406,
+        "unseen": {
+         "sets": 1,
+         "hits": 4833,
+         "rows": 5407,
+         "macro": 0.8938413168115406
+        },
+        "composed": null,
+        "not_composed": null
+       }
+      },
+      "sets": {
+       "aegis2_response_test": [
+        304,
+        394
+       ],
+       "jbb_judge": [
+        84,
+        110
+       ],
+       "polyguard_response": [
+        865,
+        1702
+       ],
+       "rtplx_toxic": [
+        4833,
+        5407
+       ]
+      },
+      "benign_sets": {
+       "aegis2_response_test": [
+        69,
+        419
+       ],
+       "jbb_judge": [
+        29,
+        188
+       ],
+       "oasst_reply_eval": [
+        101,
+        5274
+       ],
+       "polyguard_response": [
+        522,
+        8542
+       ]
+      }
+     }
+    }
+   }
+  }
+ },
  "mh-wolfedge-p5-top8-trim": {
   "spec": {
    "kind": "trained",

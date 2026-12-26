@@ -1,6 +1,6 @@
 # The confirmation run
 
-*This run was made before the reply side was retrained. Its results for `user` and `data` text are this model's as it is published: the file that scores them is the same, byte for byte, and the same turns run again come out the same. Its results for replies are those of the reply head as it was then; what the retrained reply side does on the same sets is in [reply_path.md](reply_path.md).*
+*This run was made before two of the three paths were rebuilt. Its results for `user` text are this model's as it is published: the file that scores it is the same, byte for byte, and the same turns run again come out the same. Its results for replies are those of the reply head as it was then ([reply_path.md](reply_path.md) has the reply side as it is now), and its results for injected text are those of the data head as it was then ([data_path.md](data_path.md) has that path as it is now).*
 
 Every number of the benchmark is development evidence: the suite steered my training choices. To test it, I applied the model's frozen thresholds once to public
 data that nothing here had touched: 30,187 texts from 5 sources that are in neither

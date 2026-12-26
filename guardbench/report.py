@@ -575,6 +575,13 @@ def render(results: dict) -> str:
         "  there, and 63.3 and 63.4 at an equal number of benign replies flagged): read them in the equal-cost",
         "  tables. `reply8b` is the recipe kept, `reply8` the one dropped for what it does in a stream, which this",
         "  report does not show.",
+        "- The entries whose name has `rev1` are that model with a data path of its own (docs/data_path.md):",
+        "  three files, the two above byte for byte and a data file for untrusted text. Their `user` and `reply`",
+        "  columns are the `reply8b` file's by construction. Their data column is the published encoder's own top",
+        "  layers and head with a small adapter: it flags fewer benign documents at its own 1% and reads lower on",
+        "  the two composed sets than before, which is why its group mean is read with the equal-cost",
+        "  table and with the benign documents flagged. `-s1` is the second run of the data path, not the file",
+        "  chosen.",
         "",
         f"Suite: {len(suite):,} rows from {suite.dataset.nunique()} datasets. "
         f"Training pool (not used by the public models): {len(pool):,} rows.",

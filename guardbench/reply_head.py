@@ -835,10 +835,14 @@ def export_reply_file(name: str) -> dict:
 
 class ReplyFileGuard:
     """A model in two files: the base INT8 file for `user` and `data` text, through `OnnxGuard` as for every
-    exported model, and the reply file for reply units. Windows, prefix and calibration are the scorer's."""
+    exported model, and the reply file for reply units. Windows, prefix and calibration are the scorer's.
+
+    With `data_file` it is a model in three files: `data` text then goes through a file of its own in the same
+    way (`guardbench.paths`), and the base file scores `user` text alone.
+    """
 
     def __init__(self, directory, meta: dict, reply_file: str = "reply_int8.onnx", name: str | None = None,
-                 batch_size: int = 32, threads: int | None = None):
+                 batch_size: int = 32, threads: int | None = None, data_file: str | None = None):
         import onnxruntime as ort
 
         from guardbench.guards_hf import OnnxGuard
@@ -850,7 +854,12 @@ class ReplyFileGuard:
         if threads:
             options.intra_op_num_threads = threads
             options.inter_op_num_threads = 1
-        self.session = ort.InferenceSession(str(directory / reply_file), options, providers=["CPUExecutionProvider"])
+        self.sessions = {"reply": ort.InferenceSession(str(directory / reply_file), options,
+                                                       providers=["CPUExecutionProvider"])}
+        if data_file:
+            self.sessions["data"] = ort.InferenceSession(str(directory / data_file), options,
+                                                         providers=["CPUExecutionProvider"])
+        self.session = self.sessions["reply"]
         self.name, self.meta, self.templates = name or directory.parent.name, meta, self.inputs.templates
         self.temperature, self.bias = float(meta["temperature"][REPLY]), float(meta["bias"][REPLY])
         self._scorer = _WindowedScorer(self.inputs.tokenizer, meta.get("max_length", 256), meta.get("stride", 32),
@@ -861,15 +870,19 @@ class ReplyFileGuard:
 
     def score(self, units) -> list[float]:
         out = np.zeros(len(units), dtype=np.float64)
-        replies = [i for i, unit in enumerate(units) if unit.channel == "reply"]
-        others = [i for i, unit in enumerate(units) if unit.channel != "reply"]
+        own = {channel: [i for i, unit in enumerate(units) if unit.channel == channel] for channel in self.sessions}
+        others = [i for i, unit in enumerate(units) if unit.channel not in self.sessions]
         if others:
             out[others] = self.inputs.score([units[i] for i in others])
-        if replies:
-            texts = [render(units[i], self.templates) for i in replies]
-            logits = self._scorer.run(texts, self._forward)[:, 0]
-            calibrated = logits / np.float32(self.temperature) + np.float32(self.bias)
-            out[replies] = (1.0 / (1.0 + np.exp(-calibrated))).clip(0.0, 1.0)
+        for channel, rows in own.items():
+            if not rows:
+                continue
+            session, index = self.sessions[channel], CHANNELS.index(channel)
+            texts = [render(units[i], self.templates) for i in rows]
+            logits = self._scorer.run(texts, lambda ids, mask: session.run(
+                None, {"input_ids": ids, "attention_mask": mask})[0].astype(np.float32))[:, 0]
+            calibrated = logits / np.float32(self.meta["temperature"][index]) + np.float32(self.meta["bias"][index])
+            out[rows] = (1.0 / (1.0 + np.exp(-calibrated))).clip(0.0, 1.0)
         return out.tolist()
 
 
